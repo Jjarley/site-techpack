@@ -135,7 +135,7 @@ var s = { lines: [
   { id: 2, name: "Pantalon large en lin", offer: "S", sizes: 0 },
   { id: 3, name: "Veste doublée en laine", offer: "A", sizes: 1 }
 ], nextId: 4, corrections: 1, tr: true, ex: false, disc: 10, first: true, delay: 20, sent: false };
-var P = { E: 390, S: 690, A: 1190 }, N = { E: "Essentiel", S: "Standard", A: "Atelier" };
+var P = { E: 300, S: 690, A: 1190 }, N = { E: "Essentiel", S: "Standard", A: "Atelier" };
 function fmt(v){ return Math.round(v).toLocaleString("fr-FR") + " €"; }
 function esc(t){ return String(t).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 function $(id){ return document.getElementById(id); }
