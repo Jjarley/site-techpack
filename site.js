@@ -1,6 +1,6 @@
 (function(){
 function setErr(el, m){ var sp = document.getElementById("err-" + el.getAttribute("data-req")); if (sp) sp.textContent = m; el.setAttribute("aria-invalid", m ? "true" : "false"); el.style.borderBottom = m ? "2px solid #9A3B24" : "1px solid #1B1410"; el.style.background = m ? "#FBF1EE" : "transparent"; }
-var SZ = { sys: "num", picked: [], base: "" }, SZL = { num: ["32","34","36","38","40","42","44","46","48","50"], alpha: ["XXS","XS","S","M","L","XL","XXL","3XL"] };
+var SZ = { sys: "num", picked: [], base: "", offre: "S", unlocked: 0 }, INCL = { E: 4, S: 5, A: 6 }, PRICE = { E: 300, S: 690, A: 1190 }, ONAME = { E: "Essentiel", S: "Standard", A: "Atelier" }, SZL = { num: ["32","34","36","38","40","42","44","46","48","50"], alpha: ["XXS","XS","S","M","L","XL","XXL","3XL"] };
 var SZP = { num: [["34 \u2192 40",1,4],["36 \u2192 42",2,5],["38 \u2192 46",3,7]], alpha: [["XS \u2192 L",1,4],["S \u2192 XL",2,5],["XS \u2192 XL",1,5]] };
 function szSorted(){ return SZL[SZ.sys].filter(function(z){ return SZ.picked.indexOf(z) >= 0; }); }
 function szRender(){
@@ -8,7 +8,15 @@ function szRender(){
   var all = SZL[SZ.sys], sorted = szSorted();
   if (sorted.indexOf(SZ.base) < 0) SZ.base = sorted.length ? sorted[Math.floor((sorted.length - 1) / 2)] : "";
   document.querySelectorAll('[data-action="size-sys"]').forEach(function(b){ var on = b.getAttribute("data-sys") === SZ.sys; b.setAttribute("aria-checked", on ? "true" : "false"); b.style.background = on ? "#1B1410" : "transparent"; b.style.color = on ? "#FFFFFF" : "#1B1410"; });
-  box.innerHTML = all.map(function(z){ var on = SZ.picked.indexOf(z) >= 0; return '<button type="button" role="checkbox" aria-checked="' + on + '" data-action="size-toggle" data-z="' + z + '" style="min-width:52px;min-height:40px;padding:0 10px;border:1px solid #1B1410;font:inherit;font-size:13px;font-weight:700;cursor:pointer;background:' + (on ? "#1B1410;color:#FFFFFF" : "#FFFFFF;color:#1B1410") + '">' + z + '</button>'; }).join("");
+  var maxS = INCL[SZ.offre] + SZ.unlocked, full = sorted.length >= maxS;
+  box.innerHTML = all.map(function(z){ var on = SZ.picked.indexOf(z) >= 0, dis = !on && full;
+    return '<button type="button" role="checkbox" aria-checked="' + on + '" aria-disabled="' + dis + '"' + (dis ? ' title="Indisponible : votre formule ' + ONAME[SZ.offre] + ' inclut ' + INCL[SZ.offre] + ' tailles"' : '') + ' data-action="size-toggle" data-z="' + z + '" style="min-width:52px;min-height:40px;padding:0 10px;font:inherit;font-size:13px;font-weight:700;' + (dis ? 'border:1px dashed #CFC3B4;cursor:not-allowed;background:#F4F1EC;color:#B5AA9C;text-decoration:line-through' : 'border:1px solid #1B1410;cursor:pointer;background:' + (on ? "#1B1410;color:#FFFFFF" : "#FFFFFF;color:#1B1410")) + '">' + z + '</button>'; }).join("");
+  document.getElementById("size-help").textContent = "Votre formule " + ONAME[SZ.offre] + " inclut " + INCL[SZ.offre] + " tailles. Cochez au moins 4 tailles (cliquez \u00e0 nouveau pour retirer).";
+  var up = document.getElementById("size-upsell"); up.hidden = !(full && maxS < all.length);
+  document.getElementById("upsell-text").textContent = SZ.unlocked ? "Vous avez atteint " + maxS + " tailles. Besoin d'une autre ?" : "Votre formule " + ONAME[SZ.offre] + " inclut " + INCL[SZ.offre] + " tailles. Besoin d'une taille de plus ?";
+  document.getElementById("size-extra").hidden = !SZ.unlocked; document.getElementById("extra-count").textContent = SZ.unlocked;
+  document.querySelectorAll('[data-action="offer"]').forEach(function(b){ var on = b.getAttribute("data-o") === SZ.offre; b.setAttribute("aria-checked", on ? "true" : "false"); b.style.background = on ? "#1B1410" : "transparent"; b.style.color = on ? "#FFFFFF" : "#1B1410"; });
+  recalc();
   document.getElementById("size-presets").innerHTML = "S\u00e9lections rapides :" + SZP[SZ.sys].map(function(p, i){ return '<button type="button" data-action="size-preset" data-i="' + i + '" style="min-height:32px;padding:0 10px;border:1px solid #DDD3C4;background:#FFFFFF;font:inherit;font-size:12px;cursor:pointer">' + p[0] + '</button>'; }).join("") + '<button type="button" data-action="size-clear" style="min-height:32px;padding:0 10px;border:0;background:transparent;font:inherit;font-size:12px;text-decoration:underline;cursor:pointer">Effacer</button>';
   document.getElementById("size-base").innerHTML = sorted.map(function(z){ return '<option' + (z === SZ.base ? " selected" : "") + '>' + z + '</option>'; }).join("");
   document.getElementById("size-summary").textContent = sorted.length ? sorted.length + (sorted.length > 1 ? " tailles : " : " taille : ") + sorted.join(" \u00b7 ") + (SZ.base ? " \u2014 base " + SZ.base : "") : "Choisir les tailles\u2026";
@@ -17,6 +25,16 @@ function szRender(){
 }
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", szRender); else szRender();
 document.addEventListener("change", function(e){ if (e.target.id === "size-base"){ SZ.base = e.target.value; SZ.baseUser = true; szRender(); } });
+function recalc(){
+  var c = document.getElementById("count"); if (!c) return; var n = parseInt(c.textContent,10) || 1;
+  var fb = document.getElementById("first"); var first = fb.getAttribute("aria-checked") === "true";
+  var extra = Math.max(0, szSorted().length - INCL[SZ.offre]);
+  var gross = PRICE[SZ.offre] + (n-1)*Math.round(PRICE[SZ.offre]*0.6) + n*40*extra; var ht = first ? gross*0.9 : gross;
+  var fmt = function(v){ return Math.round(v).toLocaleString("fr-FR") + " \u20ac"; };
+  document.getElementById("recap").textContent = ONAME[SZ.offre] + " \u00b7 " + n + (n>1 ? " mod\u00e8les" : " mod\u00e8le") + (extra ? " \u00b7 " + extra + (extra > 1 ? " tailles en plus" : " taille en plus") : "") + " \u00b7 " + fmt(ht) + " HT" + (first ? " (\u221210 % inclus)" : "");
+  document.getElementById("ttc").textContent = fmt(Math.round(ht*1.2)) + " TTC";
+  var xm = document.getElementById("xmodel"); if (xm) xm.textContent = Math.round(PRICE[SZ.offre]*0.6) + " \u20ac HT en " + ONAME[SZ.offre];
+}
 function formReady(){ var ok = szSorted().length >= 4 || !document.getElementById("size-chips"); document.querySelectorAll("[data-req]").forEach(function(el){ var v = (el.value || "").trim(); if (!v || (el.getAttribute("data-req") === "email" && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v))) ok = false; }); var cb = document.getElementById("cgv"); if (cb && cb.getAttribute("aria-checked") !== "true") ok = false; return ok; }
 function syncSend(){ var sb = document.getElementById("send-btn"); if (!sb) return; var ok = formReady(); sb.style.opacity = ok ? "1" : "0.45"; sb.setAttribute("aria-disabled", ok ? "false" : "true"); if (ok){ var fe = document.getElementById("form-error"); if (fe) fe.textContent = ""; } }
 document.addEventListener("input", function(e){ var el = e.target.closest && e.target.closest("[data-req]"); if (el && (el.value || "").trim()) setErr(el, ""); syncSend(); });
@@ -37,9 +55,9 @@ document.addEventListener("click", function(e){
     syncSend();
     if (on){ var h = document.getElementById("cgv-hint"); if (h) h.textContent = ""; }
   } else if(a === "size-sys"){ SZ.sys = t.getAttribute("data-sys"); SZ.picked = []; SZ.base = ""; SZ.baseUser = false; szRender();
-  } else if(a === "size-toggle"){ var z = t.getAttribute("data-z"), k = SZ.picked.indexOf(z); if (k >= 0) SZ.picked.splice(k, 1); else SZ.picked.push(z); if (!SZ.baseUser) SZ.base = ""; szRender();
-  } else if(a === "size-preset"){ var pr = SZP[SZ.sys][+t.getAttribute("data-i")]; SZ.picked = SZL[SZ.sys].slice(pr[1], pr[2] + 1); SZ.base = ""; szRender();
-  } else if(a === "size-clear"){ SZ.picked = []; SZ.base = ""; szRender();
+  } else if(a === "size-toggle"){ var z = t.getAttribute("data-z"), k = SZ.picked.indexOf(z); if (k < 0 && szSorted().length >= INCL[SZ.offre] + SZ.unlocked) return; if (k >= 0) SZ.picked.splice(k, 1); else SZ.picked.push(z); if (!SZ.baseUser) SZ.base = ""; szRender();
+  } else if(a === "size-preset"){ var pr = SZP[SZ.sys][+t.getAttribute("data-i")]; SZ.picked = SZL[SZ.sys].slice(pr[1], pr[2] + 1); SZ.base = ""; SZ.unlocked = Math.max(SZ.unlocked, SZ.picked.length - INCL[SZ.offre]); szRender();
+  } else if(a === "size-clear"){ SZ.picked = []; SZ.base = ""; SZ.unlocked = 0; szRender();
   } else if(a === "send-quote"){
     var cb = document.getElementById("cgv"); var bad = null;
     var nsz = szSorted().length, et = document.getElementById("err-tailles");
@@ -65,11 +83,10 @@ document.addEventListener("click", function(e){
     if (a === "plus") n = Math.min(n+1,20); else if (a === "minus") n = Math.max(n-1,1); else first = !first;
     fb.setAttribute("aria-checked", first ? "true" : "false"); fb.textContent = first ? "Oui" : "Non";
     fb.style.background = first ? "#1B1410" : "transparent"; fb.style.color = first ? "#FFFFFF" : "#1B1410";
-    var gross = 690 + (n-1)*414; var ht = first ? gross*0.9 : gross;
-    var fmt = function(v){ return Math.round(v).toLocaleString("fr-FR") + " €"; };
-    c.textContent = n;
-    document.getElementById("recap").textContent = "Standard · " + n + (n>1 ? " modèles" : " modèle") + " · " + fmt(ht) + " HT" + (first ? " (−10 % inclus)" : "");
-    document.getElementById("ttc").textContent = fmt(Math.round(ht*1.2)) + " TTC";
+    c.textContent = n; recalc();
+  } else if(a === "offer"){ SZ.offre = t.getAttribute("data-o"); SZ.unlocked = Math.max(0, szSorted().length - INCL[SZ.offre]); szRender();
+  } else if(a === "size-add"){ SZ.unlocked++; szRender();
+  } else if(a === "size-remove"){ SZ.unlocked = Math.max(0, SZ.unlocked - 1); var mx = INCL[SZ.offre] + SZ.unlocked; var keep = szSorted().slice(0, mx); SZ.picked = keep; szRender();
   }
 });
 var pw = document.getElementById("promo-wrap");
