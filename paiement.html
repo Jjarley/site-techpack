@@ -52,7 +52,7 @@ h1{margin:0;font-family:Unbounded,sans-serif;font-weight:300;font-size:64px;line
 <main class="wrap">
 <p class="lbl" style="margin-bottom:8px">Étape 3 · Accepter et payer</p>
 <h1>Paiement</h1>
-<p class="intro">Votre devis est accepté. Choisissez comment régler : votre projet démarre dès le paiement, et votre espace client s'ouvre aussitôt.</p>
+<p class="intro">Votre devis est accepté. Réglez l'acompte de 50 % pour lancer votre projet : votre espace client s'ouvre aussitôt.</p>
 <div id="form-part">
 <div class="grid">
 <section class="card" aria-labelledby="recap-t">
@@ -65,34 +65,36 @@ h1{margin:0;font-family:Unbounded,sans-serif;font-weight:300;font-size:64px;line
 <div class="ln strong"><span>Total HT</span><span>621,00 €</span></div>
 <div class="ln"><span>TVA 20 %</span><span>124,20 €</span></div>
 <div class="ln total"><span>Total TTC</span><span>745,20 €</span></div>
+<div class="ln strong"><span>Acompte 50 % à régler aujourd'hui</span><span>372,60 €</span></div>
+<div class="ln"><span>Solde à la livraison</span><span>372,60 €</span></div>
 </div>
-<p class="sub" style="margin-top:14px">Livraison du tech pack sous 10 jours ouvrés après le paiement. Fichiers PDF et Excel, en français.</p>
+<p class="sub" style="margin-top:14px">Livraison du tech pack sous 10 jours ouvrés après le paiement de l'acompte. Fichiers PDF et Excel, en français.</p>
 <p class="sub">Lancement prévu chez votre fournisseur : mars 2027.</p>
 </section>
 <section class="card" aria-labelledby="pay-t">
 <h2 id="pay-t" style="font-size:20px">Mode de paiement</h2>
 <div class="opts" role="radiogroup" aria-label="Mode de paiement">
 <button type="button" class="opt" role="radio" aria-checked="true" style="border-color:#1B1410;background:#F8F5F0" data-mode="1">
-<span class="o1"><span class="rad" style="border:4.5px solid #1B1410"></span>En 1 fois</span>
-<span class="o2">745,20 € aujourd'hui</span>
-<span class="o3">Sans frais</span>
+<span class="o1"><span class="rad" style="border:4.5px solid #1B1410"></span>Solde en 1 fois</span>
+<span class="o2">372,60 € aujourd'hui</span>
+<span class="o3">Acompte de 50 % aujourd'hui, puis 372,60 € à la livraison. Sans frais.</span>
 </button>
 <button type="button" class="opt" role="radio" aria-checked="false" style="" data-mode="3">
 <span class="o1"><span class="rad" style=""></span>En 3 fois</span>
-<span class="o2">3 × 255,85 €</span>
-<span class="o3">Frais de paiement fractionné : <b class="hyp">[3 %]</b> soit 22,36 € · total 767,56 €</span>
+<span class="o2">372,60 € aujourd'hui</span>
+<span class="o3">Acompte de 50 % aujourd'hui, puis le solde en 2 fois : 2 × 191,89 €. Frais : <b class="hyp">[3 %]</b> du solde, soit 11,18 € · total 756,38 €</span>
 </button>
 </div>
 <div class="sched" data-show3 style="display:none">
 <p class="lbl" style="margin-bottom:6px">Échéancier</p>
-<div class="ln"><span>Aujourd'hui · 06/12/2026</span><span>255,86 €</span></div>
-<div class="ln"><span>06/01/2027</span><span>255,85 €</span></div>
-<div class="ln"><span>06/02/2027</span><span>255,85 €</span></div>
-<div class="ln strong"><span>Total payé</span><span>767,56 €</span></div>
-<p class="sub" style="margin:8px 0 0">Prélevé automatiquement sur la même carte. Le dossier est livré dès le 1er paiement.</p>
+<div class="ln"><span>Aujourd'hui · acompte 50 %</span><span>372,60 €</span></div>
+<div class="ln"><span>À la livraison · vers le 18/12/2026</span><span>191,89 €</span></div>
+<div class="ln"><span>18/01/2027</span><span>191,89 €</span></div>
+<div class="ln strong"><span>Total payé</span><span>756,38 €</span></div>
+<p class="sub" style="margin:8px 0 0">Les 2 paiements du solde sont prélevés automatiquement sur la même carte. Le dossier est livré au 2e paiement.</p>
 <div class="chk"><button type="button" role="checkbox" class="box" aria-checked="false" aria-labelledby="acc-l" style="background:#fff;color:#1B1410" data-acc></button><p id="acc-l">J'accepte l'échéancier et les frais du paiement en 3 fois <span style="color:#9A3B24">*</span></p></div>
 </div>
-<button type="button" class="pay" aria-disabled="false" style="" data-pay>Payer 745,20 €</button>
+<button type="button" class="pay" aria-disabled="false" style="" data-pay>Payer l'acompte de 372,60 €</button>
 <p class="err" data-err></p>
 <p class="secure">🔒 Paiement par carte sur la page sécurisée de notre prestataire de paiement. Vos données bancaires ne passent jamais par ce site.</p>
 </section>
@@ -126,7 +128,7 @@ function sync(){
   o1.querySelector(".rad").style.cssText = three ? "" : RON; o3.querySelector(".rad").style.cssText = three ? RON : "";
   q("[data-show3]").style.display = three ? "" : "none";
   var b = q("[data-acc]"); b.setAttribute("aria-checked", acc ? "true" : "false"); b.textContent = acc ? "✓" : ""; b.style.background = acc ? "#1B1410" : "#fff"; b.style.color = acc ? "#fff" : "#1B1410";
-  var p = q("[data-pay]"); p.textContent = three ? "Payer 255,86 € aujourd'hui" : "Payer 745,20 €"; p.style.opacity = ok ? "1" : "0.45"; p.setAttribute("aria-disabled", ok ? "false" : "true");
+  var p = q("[data-pay]"); p.textContent = "Payer l'acompte de 372,60 €"; p.style.opacity = ok ? "1" : "0.45"; p.setAttribute("aria-disabled", ok ? "false" : "true");
   if (ok) q("[data-err]").textContent = "";
 }
 document.addEventListener("click", function(e){
@@ -134,7 +136,7 @@ document.addEventListener("click", function(e){
   if (e.target.closest("[data-acc]")){ acc = !acc; sync(); return; }
   if (e.target.closest("[data-pay]")){
     if (mode === 3 && !acc){ q("[data-err]").textContent = "Cochez la case pour accepter l'échéancier et les frais."; return; }
-    q("[data-donetext]").textContent = mode === 3 ? "Votre 1er paiement de 255,86 € est confirmé. Les 2 suivants (255,85 €) seront prélevés le 06/01 et le 06/02/2027." : "Votre paiement de 745,20 € est confirmé.";
+    q("[data-donetext]").textContent = mode === 3 ? "Votre acompte de 372,60 € est confirmé. Le solde sera prélevé en 2 fois (191,89 €) : à la livraison, puis le 18/01/2027." : "Votre acompte de 372,60 € est confirmé. Le solde de 372,60 € sera à régler à la livraison.";
     document.getElementById("form-part").hidden = true; document.getElementById("done-part").hidden = false; window.scrollTo(0,0);
   }
 });
