@@ -9,6 +9,19 @@ document.addEventListener("click", function(e){
     var ok = a === "validate";
     document.querySelectorAll('[data-show="pending"]').forEach(function(el){ el.hidden = ok; });
     document.querySelectorAll('[data-show="done"]').forEach(function(el){ el.hidden = !ok; });
+  } else if(a === "cgv"){
+    var on = t.getAttribute("aria-checked") !== "true";
+    t.setAttribute("aria-checked", on ? "true" : "false"); t.textContent = on ? "\u2713" : "";
+    t.style.background = on ? "#1B1410" : "#FFFFFF"; t.style.color = on ? "#FFFFFF" : "#1B1410";
+    var sb = document.getElementById("send-btn"); if (sb){ sb.style.opacity = on ? "1" : "0.45"; sb.setAttribute("aria-disabled", on ? "false" : "true"); }
+    if (on){ var h = document.getElementById("cgv-hint"); if (h) h.textContent = ""; }
+  } else if(a === "send-quote"){
+    var cb = document.getElementById("cgv");
+    if (cb && cb.getAttribute("aria-checked") !== "true"){
+      var h2 = document.getElementById("cgv-hint"); if (h2) h2.textContent = "Cochez cette case pour envoyer votre demande."; cb.focus(); return;
+    }
+    document.querySelectorAll('[data-show="pending"]').forEach(function(el){ el.hidden = true; });
+    document.querySelectorAll('[data-show="done"]').forEach(function(el){ el.hidden = false; });
   } else if(a === "close-promo"){
     var w = document.getElementById("promo-wrap"); if (w) w.hidden = true;
     try { sessionStorage.setItem("promo-vu", "1"); } catch(err) {}

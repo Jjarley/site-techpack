@@ -104,7 +104,12 @@ html{scroll-behavior:smooth}
 <div style="display: flex; justify-content: space-between; border-top: 1px solid #1B1410; border-bottom: 1px solid #1B1410; padding: 12px 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase"><span>Estimation · <span id="recap">Standard · 1 modèle · 621 € HT (−10 % inclus)</span></span><strong id="ttc">745 € TTC</strong></div>
 <p style="margin: 8px 0 0; font-size: 12px; color: #6B5D50">Estimation indicative. Le prix définitif figure dans votre devis.</p>
 <div data-show="pending">
-<button type="button" data-action="validate" style="display: block; box-sizing: border-box; margin-top: 16px; width: 100%; min-height: 52px; background: #1B1410; color: #FFFFFF; border: 0; padding: 18px; font: inherit; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800; cursor: pointer">Envoyer ma demande de devis →</button>
+<div style="display: flex; align-items: flex-start; gap: 10px; margin-top: 16px">
+<button type="button" role="checkbox" id="cgv" aria-checked="false" aria-labelledby="cgv-label" data-action="cgv" style="flex: none; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; padding: 0; border: 1.5px solid #1B1410; font: inherit; font-size: 18px; font-weight: 800; cursor: pointer; background: #FFFFFF; color: #1B1410"></button>
+<p id="cgv-label" style="margin: 0; padding-top: 12px; font-size: 13px; line-height: 1.45">J'accepte les <a href="#cgv" style="color: #1B1410; text-decoration: underline">Conditions Générales de Vente</a> et la <a href="#confidentialite" style="color: #1B1410; text-decoration: underline">Politique de confidentialité</a> <span style="color: #7A5230" aria-hidden="true">*</span><span style="position: absolute; width: 1px; height: 1px; overflow: hidden">(obligatoire)</span></p>
+</div>
+<p id="cgv-hint" style="margin: 6px 0 0 54px; font-size: 12px; color: #9A3B24; min-height: 1em"></p>
+<button type="button" id="send-btn" aria-disabled="true" data-action="send-quote" style="display: block; box-sizing: border-box; margin-top: 8px; width: 100%; min-height: 52px; background: #1B1410; opacity: 0.45; color: #FFFFFF; border: 0; padding: 18px; font: inherit; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800; cursor: pointer">Envoyer ma demande de devis →</button>
 <p style="margin: 10px 0 0; font-size: 12px; color: #6B5D50; text-align: center">Gratuit et sans engagement. Aucun paiement à cette étape.</p>
 </div>
 <div data-show="done" hidden>
@@ -214,6 +219,7 @@ html{scroll-behavior:smooth}
 <a href="commande.html" style="text-decoration: none; color: #1B1410; border: 1px solid #1B1410; padding: 6px 10px; font-size: 11px; font-weight: 600">Parler à Charley</a>
 <a href="offres.html" style="text-decoration: none; color: #1B1410; border: 1px solid #1B1410; padding: 6px 10px; font-size: 11px; font-weight: 600">Comparer les offres</a>
 </div>
+<a href="https://claude.ai/artifact/RxbGiJUx9sybnyKETnj4VY" target="_blank" rel="noopener" style="align-self: stretch; text-align: center; text-decoration: none; background: #7A5230; color: #F2EEE7; padding: 10px 12px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 800">Essayer l'assistant en vrai (démo IA) ↗</a>
 </div>
 <form style="display: flex; border-top: 1px solid #1B1410">
 <label style="flex: 1; display: flex"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden">Votre message</span><input type="text" placeholder="Écrivez votre question…" style="flex: 1; border: 0; padding: 14px 16px; font: inherit"></label>
