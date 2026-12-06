@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devis (espace atelier) · [Studio]</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;600&amp;family=Manrope:wght@400;600;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F2EEE7}
+.pill{border:1px solid #1B1410;padding:0 12px;min-height:36px;font:inherit;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;font-weight:800;cursor:pointer}
+.pill.on{background:#1B1410;color:#F2EEE7}.pill.off{background:transparent;color:#1B1410}
+.step-btn{width:36px;height:36px;border:1px solid #1B1410;background:transparent;font:inherit;font-size:16px;cursor:pointer}
+.fld{border:0;border-bottom:1px solid #1B1410;background:transparent;padding:6px 0;font:inherit;font-size:15px;width:100%;min-width:0}
+.lbl{margin:0;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;font-weight:800;color:#6B5D50}
+.card{background:#FFFFFF;border:1px solid #DDD3C4;padding:28px}
+.card h2{margin:0 0 20px;font-family:Unbounded,sans-serif;font-weight:400;font-size:22px;text-transform:uppercase}
+.row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid #DDD3C4;padding:14px 0}
+.row .t{margin:0;font-weight:600}.row .s{margin:0;font-size:12px;color:#6B5D50}
+.num{min-width:32px;text-align:center;font-family:Unbounded,sans-serif}
+.btn-o{flex:1;min-height:44px;background:transparent;border:1px solid #1B1410;font:inherit;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;font-weight:800;cursor:pointer}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+a{color:#1B1410}a:hover{color:#7A5230}
+:root{--ease-out:cubic-bezier(0.23,1,0.32,1)}
+a,button{transition:color 180ms var(--ease-out),background-color 180ms var(--ease-out),border-color 180ms var(--ease-out),transform 160ms var(--ease-out)}
+a:active,button:active{transform:scale(0.97)}
+:focus-visible{outline:2px solid #7A5230;outline-offset:3px}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.rise{animation:rise 720ms var(--ease-out) both}
+.lift{transition:transform 240ms var(--ease-out),box-shadow 240ms var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.lift:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(27,20,16,0.12)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}
+@media (max-width: 760px){h1{font-size:36px!important}}
+</style>
+</head>
+<body>
+<div style="background:#F2EEE7;color:#1B1410;font-family:Manrope,system-ui,sans-serif;font-size:14px;line-height:1.6;overflow:hidden">
+
+<header style="background:#1B1410;color:#F2EEE7">
+<div style="max-width:1360px;margin:0 auto;padding:16px 40px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;font-size:12px;letter-spacing:0.14em;text-transform:uppercase">
+<div style="display:flex;align-items:center;gap:16px"><span style="font-family:Unbounded,sans-serif;font-size:16px;letter-spacing:0.04em">[STUDIO]</span><span style="border:1px solid #7A5230;color:#E6C9A8;padding:4px 10px;font-size:10px;font-weight:800">Espace atelier · visible par vous seule</span></div>
+<nav aria-label="Espace atelier" style="display:flex;flex-wrap:wrap;gap:28px">
+<a href="#demandes" style="color:#CFC3B4;text-decoration:none">Demandes <span style="background:#7A5230;color:#FFFFFF;padding:1px 6px;font-weight:800">2</span></a>
+<a href="#devis" style="color:#F2EEE7;text-decoration:none;font-weight:800">Devis</a>
+<a href="#devis" style="color:#CFC3B4;text-decoration:none">Projets</a>
+<a href="#devis" style="color:#CFC3B4;text-decoration:none">Clients</a>
+</nav>
+<div style="display:flex;align-items:center;gap:12px"><span aria-hidden="true" style="width:34px;height:34px;border-radius:50%;background:#F2EEE7;color:#1B1410;display:inline-flex;align-items:center;justify-content:center;font-weight:800">CH</span><a href="index.html" style="color:#CFC3B4;text-decoration:none">Voir le site</a></div>
+</div>
+</header>
+
+<section id="devis" style="max-width:1360px;margin:0 auto;padding:48px 40px 96px">
+<p class="lbl" style="margin-bottom:8px">Devis / Nouveau</p>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:40px">
+<h1 class="rise" style="margin:0;font-family:Unbounded,sans-serif;font-weight:300;font-size:56px;line-height:1;text-transform:uppercase">Devis D-2026-014</h1>
+<p style="margin:0;font-size:13px;color:#6B5D50">Brouillon enregistré automatiquement · <span id="status">pas encore envoyé</span></p>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start">
+<div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:40px">
+
+<div id="demandes" class="card">
+<h2>1. Demande du client</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:16px 32px;font-size:13px">
+<div><p class="lbl">Marque</p><p style="margin:0;font-weight:600">Maison Ondine</p></div>
+<div><p class="lbl">Contact</p><p style="margin:0">Léa M. · [e-mail du client]</p></div>
+<div><p class="lbl">Reçue le</p><p style="margin:0">6 déc. · via « Sur devis »</p></div>
+</div>
+<p style="margin:16px 0 0;padding:14px 16px;background:#F2EEE7;font-size:13px">« Capsule de 3 pièces en lin et laine pour un premier atelier au Portugal, 60 pièces par modèle. Dossiers en anglais. J'ai des croquis et un prototype de la chemise. »</p>
+<p style="margin:12px 0 0;font-size:12px;color:#6B5D50">Pièces jointes : croquis_capsule.pdf · proto_chemise.jpg</p>
+</div>
+
+<div class="card">
+<h2>2. Pièces</h2>
+<div id="lines"></div>
+<button type="button" data-a="add" style="margin-top:8px;min-height:44px;padding:0;border:0;background:transparent;font:inherit;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;font-weight:800;cursor:pointer">+ Ajouter une pièce</button>
+</div>
+
+<div class="card">
+<h2>3. Options et conditions</h2>
+<div class="row"><div><p class="t">Séries de corrections en plus</p><p class="s">90 € HT la série</p></div>
+<div style="display:flex;align-items:center;gap:8px"><button type="button" class="step-btn" aria-label="Moins" data-a="corr-">−</button><span class="num" id="corr"></span><button type="button" class="step-btn" aria-label="Plus" data-a="corr+">+</button></div></div>
+<div class="row"><div><p class="t">Dossier traduit FR ⇄ EN</p><p class="s">60 € HT par pièce</p></div>
+<button type="button" class="pill" id="tr" data-a="tr"></button></div>
+<div class="row"><div><p class="t">Livraison express</p><p class="s">+ 30 %, délai divisé par deux</p></div>
+<button type="button" class="pill" id="ex" data-a="ex"></button></div>
+<div class="row"><div><p class="t">Remise</p><p class="s">Tarif dégressif dès 3 pièces, par pas de 5 %</p></div>
+<div style="display:flex;align-items:center;gap:8px"><button type="button" class="step-btn" aria-label="Moins" data-a="disc-">−</button><span class="num" id="disc"></span><button type="button" class="step-btn" aria-label="Plus" data-a="disc+">+</button></div></div>
+<div class="row"><div><p class="t">Délai de livraison</p><p class="s">Jours ouvrés après le paiement</p></div>
+<div style="display:flex;gap:6px" id="delays"></div></div>
+<label style="display:block;border-top:1px solid #DDD3C4;padding-top:14px"><span style="display:block;font-weight:600;margin-bottom:6px">Message au client</span><textarea rows="3" style="width:100%;box-sizing:border-box;border:1px solid #DDD3C4;padding:10px;font:inherit;font-size:13px;background:#FFFFFF">Bonjour Léa, voici le devis pour votre capsule. Le prototype de la chemise me servira à vérifier les mesures. Je reste disponible pour un appel.</textarea></label>
+</div>
+</div>
+
+<aside style="flex:1 1 440px;min-width:0">
+<p class="lbl" style="margin-bottom:12px">Aperçu envoyé au client</p>
+<div class="lift" style="background:#FFFFFF;border:1px solid #DDD3C4;box-shadow:0 14px 30px rgba(27,20,16,0.08);padding:32px">
+<div style="display:flex;justify-content:space-between;align-items:start;gap:16px;border-bottom:2px solid #1B1410;padding-bottom:16px">
+<div><p style="margin:0;font-family:Unbounded,sans-serif;font-size:16px">[STUDIO]</p><p style="margin:2px 0 0;font-size:11px;color:#6B5D50">Industrialisation du vêtement</p></div>
+<div style="text-align:right"><p style="margin:0;font-family:Unbounded,sans-serif;font-size:14px">DEVIS D-2026-014</p><p style="margin:2px 0 0;font-size:11px;color:#6B5D50">6 déc. 2026 · valable 30 jours</p></div>
+</div>
+<p style="margin:16px 0;font-size:12px">Pour : <strong>Maison Ondine</strong>, Léa M.</p>
+<div style="font-size:12px">
+<div style="display:grid;grid-template-columns:minmax(0,1fr) 90px 90px;gap:8px;padding:6px 0;border-bottom:1px solid #1B1410;letter-spacing:0.16em;text-transform:uppercase;font-weight:800;font-size:10px"><span>Pièce</span><span>Offre</span><span style="text-align:right">HT</span></div>
+<div id="pv-lines"></div>
+<div id="pv-extras"></div>
+<div style="display:flex;justify-content:space-between;padding:12px 0 4px;font-weight:800"><span>Total HT</span><span id="ht"></span></div>
+<div style="display:flex;justify-content:space-between;padding:4px 0;color:#6B5D50"><span>TVA 20 %</span><span id="tva"></span></div>
+<div style="display:flex;justify-content:space-between;padding:10px 0;border-top:2px solid #1B1410;margin-top:6px;font-family:Unbounded,sans-serif;font-size:18px"><span>TOTAL TTC</span><span id="ttc"></span></div>
+<p style="margin:8px 0 0;color:#4A3D32">Acompte de 50 % à la commande : <strong id="dep"></strong>. Solde à la livraison. Délai : <strong id="dly"></strong> après le paiement de l'acompte.</p>
+</div>
+</div>
+<div id="notsent" style="display:flex;flex-direction:column;gap:8px;margin-top:20px">
+<button type="button" data-a="send" style="min-height:52px;background:#1B1410;color:#F2EEE7;border:0;font:inherit;letter-spacing:0.16em;text-transform:uppercase;font-weight:800;font-size:12px;cursor:pointer">Envoyer le devis au client →</button>
+<div style="display:flex;gap:8px"><button type="button" class="btn-o">Télécharger le PDF</button><button type="button" class="btn-o">Dupliquer</button></div>
+</div>
+<div id="sent" class="rise" hidden style="margin-top:20px;background:#2E1E14;color:#F2EEE7;padding:20px">
+<p style="margin:0 0 6px;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;font-weight:800;color:#E6C9A8">Devis envoyé</p>
+<p style="margin:0 0 12px;font-size:13px">Léa reçoit un e-mail avec le devis en PDF et un lien pour accepter et payer l'acompte en ligne. Son espace client s'ouvre dès le paiement.</p>
+<button type="button" data-a="unsend" style="min-height:44px;padding:0;background:transparent;color:#CFC3B4;border:0;font:inherit;font-size:12px;text-decoration:underline;cursor:pointer">Annuler l'envoi</button>
+</div>
+<p style="margin:16px 0 0;font-size:12px;color:#6B5D50">Les prix de base viennent de vos offres. Tous les montants restent modifiables avant l'envoi.</p>
+</aside>
+</div>
+</section>
+</div>
+<script>
+(function(){
+var s = { lines: [
+  { id: 1, name: "Chemise oversize en lin", offer: "S", sizes: 0 },
+  { id: 2, name: "Pantalon large en lin", offer: "S", sizes: 0 },
+  { id: 3, name: "Veste doublée en laine", offer: "A", sizes: 1 }
+], nextId: 4, corrections: 1, tr: true, ex: false, disc: 10, delay: 20, sent: false };
+var P = { E: 390, S: 690, A: 1190 }, N = { E: "Essentiel", S: "Standard", A: "Atelier" };
+function fmt(v){ return Math.round(v).toLocaleString("fr-FR") + " €"; }
+function esc(t){ return String(t).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function $(id){ return document.getElementById(id); }
+function find(id){ for (var i=0;i<s.lines.length;i++) if (s.lines[i].id===id) return s.lines[i]; }
+function pill(on){ return "pill " + (on ? "on" : "off"); }
+function render(){
+  var linesHtml = "", pvHtml = "", total = 0;
+  s.lines.forEach(function(l, i){
+    var price = P[l.offer] + l.sizes * 40; total += price;
+    var detail = l.sizes ? "+ " + l.sizes + (l.sizes > 1 ? " tailles" : " taille") + " en plus" : "Gradation incluse";
+    var offers = ["E","S","A"].map(function(k){ return '<button type="button" class="' + pill(l.offer===k) + '" data-a="offer" data-id="' + l.id + '" data-k="' + k + '">' + N[k] + '</button>'; }).join("");
+    linesHtml += '<div style="border-top:1px solid #DDD3C4;padding:18px 0;display:flex;flex-direction:column;gap:12px">'
+      + '<div style="display:flex;gap:16px;align-items:center">'
+      + '<span style="font-family:Unbounded,sans-serif;font-size:20px;font-weight:300;color:#6B5D50">' + String(i+1).padStart(2,"0") + '</span>'
+      + '<label style="flex:1;min-width:0"><span class="sr">Nom de la pièce</span><input class="fld" data-id="' + l.id + '" value="' + esc(l.name) + '"></label>'
+      + '<strong style="white-space:nowrap;font-family:Unbounded,sans-serif;font-size:16px;font-weight:400">' + fmt(price) + '</strong>'
+      + '<button type="button" aria-label="Retirer la pièce" data-a="remove" data-id="' + l.id + '" style="width:36px;height:36px;border:0;background:transparent;color:#6B5D50;font:inherit;font-size:16px;cursor:pointer">✕</button></div>'
+      + '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding-left:40px">'
+      + '<div style="display:flex;flex-wrap:wrap;gap:6px">' + offers + '</div>'
+      + '<div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#6B5D50">Tailles en plus (+40 €)'
+      + '<button type="button" class="step-btn" aria-label="Une taille de moins" data-a="size-" data-id="' + l.id + '">−</button>'
+      + '<span style="min-width:24px;text-align:center;color:#1B1410;font-family:Unbounded,sans-serif">' + l.sizes + '</span>'
+      + '<button type="button" class="step-btn" aria-label="Une taille de plus" data-a="size+" data-id="' + l.id + '">+</button></div></div></div>';
+    pvHtml += '<div style="display:grid;grid-template-columns:minmax(0,1fr) 90px 90px;gap:8px;padding:8px 0;border-bottom:1px solid #DDD3C4"><span>' + esc(l.name) + '<span style="display:block;color:#6B5D50;font-size:11px">' + detail + '</span></span><span>' + N[l.offer] + '</span><span style="text-align:right">' + fmt(price) + '</span></div>';
+  });
+  var corr = s.corrections * 90, tr = s.tr ? 60 * s.lines.length : 0;
+  var base = total + corr + tr, ex = s.ex ? base * 0.3 : 0, disc = (base + ex) * s.disc / 100;
+  var ht = base + ex - disc, tva = ht * 0.2, ttc = ht + tva;
+  var extras = [];
+  if (corr) extras.push([s.corrections + (s.corrections > 1 ? " séries" : " série") + " de corrections en plus", fmt(corr)]);
+  if (tr) extras.push(["Traduction FR ⇄ EN, " + s.lines.length + " pièces", fmt(tr)]);
+  if (ex) extras.push(["Livraison express (+ 30 %)", fmt(ex)]);
+  if (disc) extras.push(["Remise " + s.disc + " %", "− " + fmt(disc)]);
+  $("lines").innerHTML = linesHtml;
+  $("pv-lines").innerHTML = pvHtml;
+  $("pv-extras").innerHTML = extras.map(function(x){ return '<div style="display:grid;grid-template-columns:minmax(0,1fr) 90px;gap:8px;padding:8px 0;border-bottom:1px solid #DDD3C4"><span>' + x[0] + '</span><span style="text-align:right">' + x[1] + '</span></div>'; }).join("");
+  $("corr").textContent = s.corrections;
+  $("tr").textContent = s.tr ? "Oui" : "Non"; $("tr").className = pill(s.tr);
+  $("ex").textContent = s.ex ? "Oui" : "Non"; $("ex").className = pill(s.ex);
+  $("disc").textContent = s.disc + " %";
+  $("delays").innerHTML = [15,20,30].map(function(d){ return '<button type="button" class="' + pill(s.delay===d) + '" data-a="delay" data-d="' + d + '">' + d + ' j</button>'; }).join("");
+  $("ht").textContent = fmt(ht); $("tva").textContent = fmt(tva); $("ttc").textContent = fmt(ttc); $("dep").textContent = fmt(ttc / 2);
+  $("dly").textContent = (s.ex ? Math.ceil(s.delay / 2) : s.delay) + " jours ouvrés";
+  $("status").textContent = s.sent ? "envoyé au client" : "pas encore envoyé";
+  $("notsent").hidden = s.sent; $("sent").hidden = !s.sent;
+}
+document.addEventListener("click", function(e){
+  var t = e.target.closest("[data-a]"); if (!t) return;
+  var a = t.getAttribute("data-a"), l = find(parseInt(t.getAttribute("data-id"), 10));
+  if (a === "add") { s.lines.push({ id: s.nextId++, name: "Nouvelle pièce", offer: "S", sizes: 0 }); }
+  else if (a === "remove") { if (s.lines.length > 1) s.lines = s.lines.filter(function(x){ return x !== l; }); }
+  else if (a === "offer") { l.offer = t.getAttribute("data-k"); }
+  else if (a === "size+") { l.sizes = Math.min(l.sizes + 1, 10); }
+  else if (a === "size-") { l.sizes = Math.max(l.sizes - 1, 0); }
+  else if (a === "corr+") { s.corrections = Math.min(s.corrections + 1, 5); }
+  else if (a === "corr-") { s.corrections = Math.max(s.corrections - 1, 0); }
+  else if (a === "tr") { s.tr = !s.tr; }
+  else if (a === "ex") { s.ex = !s.ex; }
+  else if (a === "disc+") { s.disc = Math.min(s.disc + 5, 30); }
+  else if (a === "disc-") { s.disc = Math.max(s.disc - 5, 0); }
+  else if (a === "delay") { s.delay = parseInt(t.getAttribute("data-d"), 10); }
+  else if (a === "send") { s.sent = true; }
+  else if (a === "unsend") { s.sent = false; }
+  else return;
+  render();
+});
+document.addEventListener("change", function(e){
+  if (!e.target.matches("input.fld")) return;
+  var l = find(parseInt(e.target.getAttribute("data-id"), 10)); if (l) { l.name = e.target.value; render(); }
+});
+render();
+})();
+</script>
+</body>
+</html>
