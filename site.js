@@ -1,4 +1,6 @@
 (function(){
+function setErr(el, m){ var sp = document.getElementById("err-" + el.getAttribute("data-req")); if (sp) sp.textContent = m; el.setAttribute("aria-invalid", m ? "true" : "false"); el.style.borderBottom = m ? "2px solid #9A3B24" : "1px solid #1B1410"; el.style.background = m ? "#FBF1EE" : "transparent"; }
+document.addEventListener("input", function(e){ var el = e.target.closest && e.target.closest("[data-req]"); if (el && (el.value || "").trim()) setErr(el, ""); });
 document.addEventListener("click", function(e){
   var t = e.target.closest("[data-action]"); if(!t) return;
   var a = t.getAttribute("data-action");
@@ -16,10 +18,17 @@ document.addEventListener("click", function(e){
     var sb = document.getElementById("send-btn"); if (sb){ sb.style.opacity = on ? "1" : "0.45"; sb.setAttribute("aria-disabled", on ? "false" : "true"); }
     if (on){ var h = document.getElementById("cgv-hint"); if (h) h.textContent = ""; }
   } else if(a === "send-quote"){
-    var cb = document.getElementById("cgv");
-    if (cb && cb.getAttribute("aria-checked") !== "true"){
-      var h2 = document.getElementById("cgv-hint"); if (h2) h2.textContent = "Cochez cette case pour envoyer votre demande."; cb.focus(); return;
-    }
+    var cb = document.getElementById("cgv"); var bad = null;
+    var MSG = {piece: "Indiquez le type de pi\u00e8ce.", tailles: "Indiquez la taille de base et les tailles vis\u00e9es.", langue: "Indiquez la langue du dossier.", nom: "Indiquez votre nom et votre marque.", email: "Indiquez votre e-mail."};
+    document.querySelectorAll("[data-req]").forEach(function(el){
+      var k = el.getAttribute("data-req"); var v = (el.value || "").trim(); var m = "";
+      if (!v) m = MSG[k]; else if (k === "email" && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) m = "Cet e-mail n'est pas valide (ex. vous@marque.com).";
+      setErr(el, m); if (m && !bad) bad = el;
+    });
+    var cgvOk = !cb || cb.getAttribute("aria-checked") === "true";
+    var h2 = document.getElementById("cgv-hint"); if (h2) h2.textContent = cgvOk ? "" : "Cochez cette case pour envoyer votre demande.";
+    var fe = document.getElementById("form-error"); if (fe) fe.textContent = (bad || !cgvOk) ? "Merci de remplir les champs obligatoires marqu\u00e9s d'un *." : "";
+    if (bad || !cgvOk){ (bad || cb).focus(); return; }
     document.querySelectorAll('[data-show="pending"]').forEach(function(el){ el.hidden = true; });
     document.querySelectorAll('[data-show="done"]').forEach(function(el){ el.hidden = false; });
   } else if(a === "close-promo"){
