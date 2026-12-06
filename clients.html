@@ -59,6 +59,7 @@ tr.r:hover{background:#F8F5F0}tr.r[aria-selected="true"]{background:#E6DED2}
 <a href="devis.html#demandes" style="color:#CFC3B4;text-decoration:none">Demandes <span style="background:#7A5230;color:#FFFFFF;padding:1px 6px;font-weight:800">2</span></a>
 <a href="devis.html" style="color:#CFC3B4;text-decoration:none">Devis</a>
 <a href="clients.html" aria-current="page" style="color:#F2EEE7;text-decoration:none;font-weight:800">Clients</a>
+<a href="messagerie.html" style="color:#CFC3B4;text-decoration:none">Messages <span style="background:#7A5230;color:#FFFFFF;padding:1px 6px;font-weight:800">3</span></a>
 </nav>
 <div style="display:flex;align-items:center;gap:12px"><span aria-hidden="true" style="width:34px;height:34px;border-radius:50%;background:#F2EEE7;color:#1B1410;display:inline-flex;align-items:center;justify-content:center;font-weight:800">CH</span><a href="index.html" style="color:#CFC3B4;text-decoration:none">Voir le site</a></div>
 </div>
@@ -147,7 +148,7 @@ function detail(){
 <p class="lbl">Avancement du projet</p>
 <ol class="steps">${steps}</ol>
 <p class="note">${esc(c.note)}</p>
-<div class="actions">${relance?'<button type="button" class="main">Relancer par e-mail</button>':''}<a href="devis.html">Ouvrir le devis</a><a href="espace-client.html">Espace client</a></div>`;
+<div class="actions">${relance?'<button type="button" class="main">Relancer par e-mail</button>':''}<a href="messagerie.html?c=${c.id}">Écrire au client</a><a href="devis.html">Ouvrir le devis</a><a href="espace-client.html">Espace client</a></div>`;
 }
 function render(){ kpis(); filters(); rows(); detail(); }
 document.addEventListener("click", e=>{

@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Messagerie (espace atelier) · [Studio]</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;600&amp;family=Manrope:wght@400;600;800&amp;display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1B1410;--cream:#F2EEE7;--brown:#7A5230;--line:#DDD3C4;--mute:#6B5D50;--red:#9A3B24;--ease-out:cubic-bezier(0.23,1,0.32,1)}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Manrope,system-ui,sans-serif;font-size:14px;line-height:1.55}
+a{color:var(--ink)}a:hover{color:var(--brown)}
+:focus-visible{outline:2px solid var(--brown);outline-offset:2px}
+.warn{margin:0;background:#3A1F14;color:#F2EEE7;font-size:12px;padding:8px 40px;text-align:center}
+.wrap{max-width:1360px;margin:0 auto;padding:40px 40px 72px}
+.lbl{margin:0;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--mute)}
+h1{margin:0;font-family:Unbounded,sans-serif;font-weight:300;font-size:48px;line-height:1;text-transform:uppercase}
+.app{display:grid;grid-template-columns:300px minmax(0,1fr) 300px;height:760px;background:#fff;border:1px solid var(--ink);margin-top:28px}
+@media (max-width:1100px){.app{grid-template-columns:260px minmax(0,1fr)}.ctx{display:none}}
+@media (max-width:720px){.app{grid-template-columns:1fr;height:auto}.list{max-height:260px}.wrap{padding:24px 12px}h1{font-size:30px}}
+.list{border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.list .top{padding:14px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.search{border:0;border-bottom:1px solid var(--ink);padding:6px 0;font:inherit;font-size:13px;background:transparent}
+.tabs{display:flex;gap:6px}.tab{font:inherit;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;border:1px solid var(--ink);background:transparent;padding:6px 8px;cursor:pointer}
+.tab[aria-pressed="true"]{background:var(--ink);color:var(--cream)}
+.convs{overflow-y:auto;flex:1}
+.conv{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:#fff;padding:12px 14px;font:inherit;cursor:pointer;transition:background-color 160ms var(--ease-out)}
+.conv:hover{background:#F8F5F0}.conv[aria-current="true"]{background:#E6DED2;box-shadow:inset 3px 0 0 var(--brown)}
+.conv .l1{display:flex;justify-content:space-between;gap:8px;font-weight:800}.conv .l1 span{font-weight:400;font-size:12px;color:var(--mute)}
+.conv .l2{font-size:12px;color:var(--mute);margin-top:1px}.conv .l3{font-size:12px;margin-top:4px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.unread{background:var(--red);color:#fff;font-size:10px;font-weight:800;padding:1px 6px;border-radius:9px;margin-left:6px}
+.st{display:inline-block;font-size:9px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;border:1px solid var(--line);padding:1px 5px;margin-top:5px;color:var(--mute)}
+.st.todo{border-color:var(--red);color:var(--red)}
+.thread{display:flex;flex-direction:column;min-height:0;min-width:0}
+.thead{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.thead h2{margin:0;font-family:Unbounded,sans-serif;font-weight:400;font-size:17px;text-transform:uppercase}
+.live{font-size:11px;color:var(--mute);display:flex;align-items:center;gap:6px}.live i{width:8px;height:8px;border-radius:50%;background:#3F7A4A;display:inline-block}
+.msgs{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:8px;background:var(--cream)}
+.day{align-self:center;font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--mute);margin:8px 0 2px}
+.b{max-width:72%;padding:10px 12px;font-size:14px;white-space:pre-wrap}
+.b small{display:block;font-size:10px;margin-top:4px;opacity:.7}
+.b.client{align-self:flex-start;background:#fff;border:1px solid var(--line)}
+.b.moi{align-self:flex-end;background:#2E1E14;color:var(--cream)}
+.b.sys{align-self:center;background:transparent;border:1px dashed var(--mute);color:var(--mute);font-size:12px;max-width:90%;text-align:center}
+.file{display:inline-flex;gap:6px;align-items:center;margin-top:6px;border:1px solid var(--line);padding:5px 8px;font-size:12px;background:var(--cream)}
+.typing{align-self:flex-start;font-size:12px;color:var(--mute);font-style:italic}
+.compose{border-top:1px solid var(--ink);padding:10px 14px;display:flex;flex-direction:column;gap:8px}
+.quick{display:flex;flex-wrap:wrap;gap:6px}.chip{font:inherit;font-size:11px;border:1px solid var(--line);background:#fff;padding:5px 8px;cursor:pointer}.chip:hover{border-color:var(--ink)}
+.chip.ai{border-color:var(--brown);color:var(--brown);font-weight:800}
+.row{display:flex;gap:8px;align-items:flex-end}
+textarea{flex:1;border:1px solid var(--line);padding:10px;font:inherit;font-size:14px;resize:none;min-height:44px;max-height:140px;background:#fff}
+.send{background:var(--ink);color:var(--cream);border:0;padding:0 18px;min-height:46px;font:inherit;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;cursor:pointer}
+.att{border:1px solid var(--ink);background:transparent;min-height:46px;width:46px;font-size:18px;cursor:pointer}
+.hint{font-size:11px;color:var(--brown);margin:0}
+.ctx{border-left:1px solid var(--line);padding:18px;overflow-y:auto;font-size:13px}
+.ctx h3{margin:4px 0 2px;font-family:Unbounded,sans-serif;font-weight:400;font-size:16px;text-transform:uppercase}
+.dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:14px 0}.dl dt{color:var(--mute)}.dl dd{margin:0;font-weight:600}
+.badge{display:inline-block;padding:2px 7px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;border:1px solid var(--ink)}
+.bar{display:flex;gap:2px;margin:6px 0 2px}.bar i{flex:1;height:5px;background:var(--line)}.bar i.on{background:var(--brown)}
+.links{display:flex;flex-direction:column;gap:6px;margin-top:14px}.links a{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;border:1px solid var(--ink);padding:9px 10px;text-decoration:none;text-align:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<p class="warn">Données fictives · démonstration. Les messages ne partent pas vraiment : une vraie messagerie demandera une connexion et un serveur.</p>
+<header style="background:#1B1410;color:#F2EEE7">
+<div style="max-width:1360px;margin:0 auto;padding:16px 40px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;font-size:12px;letter-spacing:0.14em;text-transform:uppercase">
+<div style="display:flex;align-items:center;gap:16px"><span style="font-family:Unbounded,sans-serif;font-size:16px;letter-spacing:0.04em">[STUDIO]</span><span style="border:1px solid #7A5230;color:#E6C9A8;padding:4px 10px;font-size:10px;font-weight:800">Espace atelier · visible par vous seule</span></div>
+<nav aria-label="Espace atelier" style="display:flex;flex-wrap:wrap;gap:28px">
+<a href="devis.html#demandes" style="color:#CFC3B4;text-decoration:none">Demandes <span style="background:#7A5230;color:#FFFFFF;padding:1px 6px;font-weight:800">2</span></a>
+<a href="devis.html" style="color:#CFC3B4;text-decoration:none">Devis</a>
+<a href="clients.html" style="color:#CFC3B4;text-decoration:none">Clients</a>
+<a href="messagerie.html" aria-current="page" style="color:#F2EEE7;text-decoration:none;font-weight:800">Messages <span style="background:#7A5230;color:#FFFFFF;padding:1px 6px;font-weight:800">3</span></a>
+</nav>
+<div style="display:flex;align-items:center;gap:12px"><span aria-hidden="true" style="width:34px;height:34px;border-radius:50%;background:#F2EEE7;color:#1B1410;display:inline-flex;align-items:center;justify-content:center;font-weight:800">CH</span><a href="index.html" style="color:#CFC3B4;text-decoration:none">Voir le site</a></div>
+</div>
+</header>
+<main class="wrap">
+<p class="lbl" style="margin-bottom:8px">Espace atelier / Messages</p>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px">
+<h1>Messagerie</h1>
+<p style="margin:0;font-size:13px;color:var(--mute)">Une conversation par commande · le client écrit depuis son espace client</p>
+</div>
+<div class="app">
+<section class="list" aria-label="Conversations">
+<div class="top">
+<label class="sr" for="q">Rechercher une conversation</label><input id="q" class="search" type="search" placeholder="Rechercher un client…">
+<div class="tabs" role="group" aria-label="Filtrer"><button type="button" class="tab" data-t="tous">Toutes</button><button type="button" class="tab" data-t="nonlus">Non lues</button><button type="button" class="tab" data-t="traiter">À traiter</button></div>
+</div>
+<div class="convs" id="convs"></div>
+</section>
+<section class="thread" aria-label="Conversation">
+<div class="thead"><div><h2 id="t-name"></h2><p class="lbl" id="t-sub" style="margin-top:2px"></p></div><span class="live"><i></i>En ligne</span></div>
+<div class="msgs" id="msgs" aria-live="polite"></div>
+<div class="compose">
+<div class="quick" id="quick"></div>
+<p class="hint" id="aihint" hidden>✦ Brouillon proposé par l'IA à partir de la commande : relisez-le avant d'envoyer.</p>
+<div class="row">
+<button type="button" class="att" aria-label="Joindre un fichier">+</button>
+<label class="sr" for="draft">Votre réponse</label><textarea id="draft" rows="2" placeholder="Écrire au client… (Entrée pour envoyer, Maj+Entrée pour aller à la ligne)"></textarea>
+<button type="button" class="send" id="send">Envoyer</button>
+</div>
+</div>
+</section>
+<aside class="ctx" id="ctx" aria-label="Commande liée"></aside>
+</div>
+</main>
+<script>
+const CLIENTS = [
+ {id:"brume", marque:"Brume", contact:"Paul R.", email:"paul@brume-exemple.fr", ville:"Lyon", piece:"Pantalon à pinces", offre:"Standard", modeles:1, ht:621, premiere:true, devis:"À faire", devisNo:"—", paiement:"Pas encore facturé", pay:"none", etape:0, etapeLabel:"Demande reçue", recu:"06/12/2026", livraison:"—", lancement:"Avril 2027", dernier:"06/12 · demande reçue par le formulaire", note:"Patron existant en DXF. Taille de base 40.", groupe:"devis"},
+ {id:"ondine", marque:"Maison Ondine", contact:"Léa M.", email:"lea@ondine-exemple.fr", ville:"Paris", piece:"Robe portefeuille", offre:"Standard", modeles:1, ht:621, premiere:true, devis:"Envoyé le 05/12", devisNo:"D-2026-014", paiement:"En attente (devis non accepté)", pay:"wait", etape:0, etapeLabel:"Devis envoyé", recu:"04/12/2026", livraison:"Sous 10 j ouvrés après paiement", lancement:"Mars 2027", dernier:"05/12 · devis envoyé par e-mail", note:"Crêpe de viscose 140 g/m². Tailles 34 à 42.", groupe:"devis"},
+ {id:"verveine", marque:"Maison Verveine", contact:"Sarah K.", email:"sarah@verveine-exemple.fr", ville:"Bordeaux", piece:"Chemise ×2 modèles", offre:"Standard", modeles:2, ht:1104, premiere:false, devis:"Accepté le 25/11", devisNo:"D-2026-011", paiement:"En retard · lien envoyé le 25/11", pay:"late", etape:0, etapeLabel:"Attente du paiement", recu:"20/11/2026", livraison:"—", lancement:"Février 2027", dernier:"25/11 · lien de paiement envoyé", note:"Relancer : le lancement de février approche.", groupe:"relance"},
+ {id:"sauge", marque:"Atelier Sauge", contact:"Inès B.", email:"ines@sauge-exemple.fr", ville:"Nantes", piece:"Veste doublée", offre:"Atelier", modeles:1, ht:1071, premiere:true, devis:"Accepté le 27/11", devisNo:"D-2026-012", paiement:"Payé le 28/11 · facture F-2026-031", pay:"paid", etape:2, etapeLabel:"Dessins techniques", recu:"24/11/2026", livraison:"18/12/2026", lancement:"Février 2027", dernier:"04/12 · version 1 des dessins à valider", note:"Entoilage thermocollant sur devants. Appel de cadrage fait le 01/12.", groupe:"cours"},
+ {id:"lune", marque:"Lune Rousse", contact:"Camille D.", email:"camille@lunerousse-exemple.fr", ville:"Marseille", piece:"Collection 6 pièces", offre:"Sur devis", modeles:6, ht:4800, premiere:false, devis:"Accepté le 18/11", devisNo:"D-2026-009", paiement:"Acompte 50 % reçu le 19/11 · solde 2 400 € HT à la livraison", pay:"part", etape:1, etapeLabel:"Cadrage terminé", recu:"12/11/2026", livraison:"20/01/2027", lancement:"Mai 2027", dernier:"02/12 · appel de cadrage", note:"Normalisation du barème sur les 6 pièces. Tailles XS à XL.", groupe:"cours"},
+ {id:"oro", marque:"Oro Studio", contact:"Nadia F.", email:"nadia@oro-exemple.fr", ville:"Lille", piece:"Jupe droite (express)", offre:"Essentiel", modeles:1, ht:351, premiere:true, devis:"Accepté le 26/11", devisNo:"D-2026-013", paiement:"Payé le 26/11 · facture F-2026-030", pay:"paid", etape:6, etapeLabel:"Corrections", recu:"25/11/2026", livraison:"09/12/2026", lancement:"Janvier 2027", dernier:"05/12 · corrections demandées", note:"Option express (+30 %). Marge courte avant le lancement : à surveiller.", groupe:"cours"},
+ {id:"nord", marque:"Nord Studio", contact:"Hugo P.", email:"hugo@nord-exemple.fr", ville:"Rennes", piece:"T-shirt ×3 modèles", offre:"Essentiel", modeles:3, ht:660, premiere:false, devis:"Accepté le 10/11", devisNo:"D-2026-007", paiement:"Payé le 10/11 · facture F-2026-027", pay:"paid", etape:7, etapeLabel:"Dossier livré", recu:"07/11/2026", livraison:"Livré le 02/12/2026", lancement:"Janvier 2027", dernier:"02/12 · tech pack livré", note:"Client fidèle : proposer le tarif dégressif pour la prochaine collection.", groupe:"livre"},
+ {id:"koen", marque:"Kōen Paris", contact:"Yuki T.", email:"yuki@koen-exemple.fr", ville:"Paris", piece:"Manteau", offre:"Atelier", modeles:1, ht:1071, premiere:true, devis:"Sans réponse depuis le 14/11", devisNo:"D-2026-008", paiement:"Pas facturé", pay:"none", etape:0, etapeLabel:"Archivé", recu:"10/11/2026", livraison:"—", lancement:"Non précisé", dernier:"21/11 · relance sans réponse", note:"Archivé après 2 relances.", groupe:"archive"}
+];
+const STEPS = ["Cadrage","Dessins techniques","Validation","Barème et gradation","Nomenclature et montage","Corrections","Livraison"];
+const CONVS = [
+ {id:"oro", unread:2, statut:"À traiter", last:"10:42",
+  msgs:[
+   {from:"moi", d:"Jeudi 04/12", h:"17:05", t:"Bonjour Nadia, la version 1 du dossier est dans votre espace client. Vous pouvez valider ou annoter chaque page."},
+   {from:"sys", d:"Vendredi 05/12", h:"09:30", t:"Nadia a demandé des corrections sur 2 pages (étape 6 · Corrections)."},
+   {from:"client", d:"Aujourd'hui", h:"10:38", t:"Bonjour Charley ! Petite question : la fente dos peut-elle passer de 18 à 20 cm ? Mon atelier trouve la jupe un peu serrée pour marcher."},
+   {from:"client", d:"Aujourd'hui", h:"10:42", t:"Je vous mets la photo du proto.", file:"proto_jupe_dos.jpg"}
+  ],
+  suggestion:"Bonjour Nadia, oui, c'est tout à fait possible. Je passe la fente dos à 20 cm et j'ajuste la parementure et le barème en conséquence. Vous aurez la version corrigée dans votre espace client avant la livraison prévue le 09/12.",
+  reply:"Parfait, merci beaucoup ! J'attends la nouvelle version."},
+ {id:"verveine", unread:1, statut:"À traiter", last:"Hier",
+  msgs:[
+   {from:"moi", d:"Mardi 25/11", h:"14:20", t:"Bonjour Sarah, merci d'avoir accepté le devis D-2026-011. Voici votre lien de paiement sécurisé. Le projet démarre dès réception."},
+   {from:"client", d:"Hier", h:"18:03", t:"Bonjour, désolée pour le retard ! Est-ce que je peux payer en deux fois ?"}
+  ],
+  suggestion:"Bonjour Sarah, pas de souci. Je peux vous proposer un paiement en deux fois : 50 % pour démarrer le projet, et 50 % à la livraison du tech pack. Je vous envoie le nouveau lien de paiement. Votre lancement est prévu en février : en démarrant cette semaine, nous gardons la marge de 3 à 4 semaines conseillée.",
+  reply:"Super, merci ! Je règle l'acompte ce soir."},
+ {id:"sauge", unread:0, statut:"En attente client", last:"04/12",
+  msgs:[
+   {from:"client", d:"Lundi 01/12", h:"11:15", t:"Merci pour l'appel de cadrage, c'était très clair."},
+   {from:"moi", d:"Jeudi 04/12", h:"16:40", t:"Bonjour Inès, la version 1 des dessins techniques de la veste est en ligne. Merci de me dire si l'emplacement des poches passepoilées vous convient."},
+   {from:"sys", d:"Jeudi 04/12", h:"16:41", t:"Document ajouté : Dessins techniques V1 (PDF, 6 planches)."}
+  ],
+  suggestion:"Bonjour Inès, je me permets de vous relancer : avez-vous pu regarder les dessins techniques V1 ? Votre validation me permet de lancer le barème et la gradation, pour une livraison le 18/12.",
+  reply:"Oui pardon ! Tout me va, je valide."},
+ {id:"lune", unread:0, statut:"Répondu", last:"02/12",
+  msgs:[
+   {from:"client", d:"Mardi 02/12", h:"10:02", t:"On peut ajouter une 7e pièce à la collection ?"},
+   {from:"moi", d:"Mardi 02/12", h:"10:30", t:"Oui, bien sûr. Je vous envoie un avenant au devis avec le tarif dégressif appliqué."}
+  ],
+  suggestion:"Bonjour Camille, l'avenant au devis pour la 7e pièce est prêt dans votre espace client. Le tarif dégressif est appliqué et la livraison reste prévue le 20/01.",
+  reply:"Merci, je regarde ça."},
+ {id:"ondine", unread:0, statut:"En attente client", last:"05/12",
+  msgs:[
+   {from:"sys", d:"Jeudi 04/12", h:"09:12", t:"Nouvelle demande de devis reçue (robe portefeuille, offre Standard)."},
+   {from:"moi", d:"Vendredi 05/12", h:"15:00", t:"Bonjour Léa, votre devis D-2026-014 est prêt : 621 € HT avec l'offre de bienvenue −10 %. Vous pouvez l'accepter en ligne."}
+  ],
+  suggestion:"Bonjour Léa, avez-vous pu consulter votre devis ? Je reste disponible pour un appel rapide si vous avez des questions sur le contenu du dossier.",
+  reply:"Oui, je l'accepte demain matin !"}
+];
+const QUICK = ["Bien reçu, je regarde et je reviens vers vous aujourd'hui.","Pouvez-vous m'envoyer une photo du détail concerné ?","Je vous propose un appel de 15 min : quel créneau vous arrange ?","Votre dossier avance bien, je vous tiens au courant."];
+
+const PAY = {paid:["Payé","background:#1B1410;color:#fff"], part:["Acompte reçu","background:#E6DED2;border-color:#7A5230"], wait:["En attente","background:#fff"], late:["En retard","background:#9A3B24;border-color:#9A3B24;color:#fff"], none:["Pas facturé","border-color:#DDD3C4;color:#6B5D50"]};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const eur = v => Math.round(v).toLocaleString("fr-FR") + " €";
+const client = id => CLIENTS.find(c=>c.id===id);
+let cur = "oro", tab = "tous", q = "", typing = false; const replied = {};
+const now = () => { const d=new Date(); return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"); };
+function list(){
+  const t=q.trim().toLowerCase();
+  const items = CONVS.filter(c=> (tab==="tous" || (tab==="nonlus" && c.unread) || (tab==="traiter" && c.statut==="À traiter")) && (!t || (client(c.id).marque+" "+client(c.id).contact+" "+client(c.id).piece).toLowerCase().includes(t)));
+  document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-pressed", b.dataset.t===tab));
+  document.getElementById("convs").innerHTML = items.map(c=>{ const k=client(c.id); const last=c.msgs[c.msgs.length-1];
+    return `<button type="button" class="conv" data-c="${c.id}" aria-current="${c.id===cur}"><div class="l1">${esc(k.marque)}${c.unread?`<b class="unread">${c.unread}</b>`:""}<span style="margin-left:auto">${esc(c.last)}</span></div><div class="l2">${esc(k.piece)} · ${esc(k.devisNo)}</div><div class="l3">${last.from==="moi"?"Vous : ":""}${esc(last.t)}</div><span class="st ${c.statut==="À traiter"?"todo":""}">${esc(c.statut)}</span></button>`; }).join("") || '<p style="padding:14px;color:#6B5D50;font-size:13px">Aucune conversation.</p>';
+}
+function thread(){
+  const c=CONVS.find(x=>x.id===cur), k=client(cur);
+  document.getElementById("t-name").textContent = k.marque + " · " + k.contact;
+  document.getElementById("t-sub").textContent = k.piece + " · " + k.offre + " · " + k.devisNo;
+  let day="", h="";
+  c.msgs.forEach(m=>{ if(m.d!==day){ day=m.d; h+=`<p class="day">${esc(day)}</p>`; }
+    h += `<div class="b ${m.from}">${esc(m.t)}${m.file?`<br><span class="file">📎 ${esc(m.file)}</span>`:""}${m.from!=="sys"?`<small>${m.from==="moi"?"Vous":esc(k.contact)} · ${esc(m.h)}${m.from==="moi"?" · lu":""}</small>`:""}</div>`; });
+  if(typing) h += `<p class="typing">${esc(k.contact)} est en train d'écrire…</p>`;
+  const box=document.getElementById("msgs"); box.innerHTML=h; box.scrollTop=box.scrollHeight;
+  document.getElementById("quick").innerHTML = `<button type="button" class="chip ai" data-ai="1">✦ Suggérer une réponse</button>` + QUICK.map((x,i)=>`<button type="button" class="chip" data-qr="${i}">${esc(x.length>38?x.slice(0,36)+"…":x)}</button>`).join("");
+}
+function ctx(){
+  const k=client(cur), p=PAY[k.pay]; let bar=""; for(let i=1;i<=7;i++) bar+=`<i class="${i<=k.etape?"on":""}"></i>`;
+  document.getElementById("ctx").innerHTML = `<p class="lbl">Commande liée</p><h3>${esc(k.marque)}</h3><p style="margin:0;font-size:12px;color:#6B5D50">${esc(k.email)}</p>
+<dl class="dl"><dt>Pièce</dt><dd>${esc(k.piece)}</dd><dt>Offre</dt><dd>${esc(k.offre)}</dd><dt>Montant</dt><dd>${eur(k.ht)} HT</dd><dt>Paiement</dt><dd><span class="badge" style="${p[1]}">${p[0]}</span></dd><dt>Livraison</dt><dd>${esc(k.livraison)}</dd><dt>Lancement</dt><dd>${esc(k.lancement)}</dd></dl>
+<p class="lbl">Avancement</p><div class="bar">${bar}</div><p style="margin:0;font-size:12px">${k.etape?k.etape+"/7 · ":""}${esc(k.etapeLabel)}</p>
+<p style="margin:14px 0 0;background:#F2EEE7;border-left:3px solid #7A5230;padding:8px 10px;font-size:12px">${esc(k.note)}</p>
+<div class="links"><a href="clients.html">Fiche client</a><a href="devis.html">Devis</a><a href="espace-client.html">Voir son espace client</a></div>`;
+}
+function render(){ list(); thread(); ctx(); }
+function send(){
+  const ta=document.getElementById("draft"); const txt=ta.value.trim(); if(!txt) return;
+  const c=CONVS.find(x=>x.id===cur); c.msgs.push({from:"moi", d:"Aujourd'hui", h:now(), t:txt}); c.last=now(); c.statut="Répondu"; c.unread=0;
+  ta.value=""; document.getElementById("aihint").hidden=true; render();
+  if(!replied[cur]){ replied[cur]=true; const id=cur;
+    setTimeout(()=>{ typing = id===cur; thread(); }, 900);
+    setTimeout(()=>{ typing=false; c.msgs.push({from:"client", d:"Aujourd'hui", h:now(), t:c.reply}); c.last=now(); if(id!==cur){ c.unread=1; c.statut="À traiter"; } render(); }, 3200); }
+}
+document.addEventListener("click", e=>{
+  const cv=e.target.closest("[data-c]"); if(cv){ cur=cv.dataset.c; const c=CONVS.find(x=>x.id===cur); c.unread=0; typing=false; document.getElementById("draft").value=""; document.getElementById("aihint").hidden=true; render(); return; }
+  const tb=e.target.closest("[data-t]"); if(tb){ tab=tb.dataset.t; list(); return; }
+  const qr=e.target.closest("[data-qr]"); if(qr){ const ta=document.getElementById("draft"); ta.value = (ta.value?ta.value+" ":"") + QUICK[+qr.dataset.qr]; ta.focus(); return; }
+  if(e.target.closest("[data-ai]")){ const ta=document.getElementById("draft"); ta.value = CONVS.find(x=>x.id===cur).suggestion; document.getElementById("aihint").hidden=false; ta.focus(); return; }
+  if(e.target.closest("#send")) send();
+});
+document.getElementById("draft").addEventListener("keydown", e=>{ if(e.key==="Enter" && !e.shiftKey){ e.preventDefault(); send(); } });
+document.getElementById("q").addEventListener("input", e=>{ q=e.target.value; list(); });
+const p=new URLSearchParams(location.search).get("c"); if(p && CONVS.some(x=>x.id===p)) cur=p;
+CONVS.find(x=>x.id===cur).unread=0;
+render();
+</script>
+</body>
+</html>
