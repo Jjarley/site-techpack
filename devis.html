@@ -143,9 +143,11 @@ function find(id){ for (var i=0;i<s.lines.length;i++) if (s.lines[i].id===id) re
 function pill(on){ return "pill " + (on ? "on" : "off"); }
 function render(){
   var linesHtml = "", pvHtml = "", total = 0;
+  var seen = {};
   s.lines.forEach(function(l, i){
-    var price = P[l.offer] + l.sizes * 40; total += price;
-    var detail = l.sizes ? "+ " + l.sizes + (l.sizes > 1 ? " tailles" : " taille") + " en plus" : "Gradation incluse";
+    var extra = !!seen[l.offer]; seen[l.offer] = true;
+    var price = (extra ? Math.round(P[l.offer] * 0.6) : P[l.offer]) + l.sizes * 40; total += price;
+    var detail = (extra ? "Modèle supplémentaire (60 %) · " : "") + (l.sizes ? "+ " + l.sizes + (l.sizes > 1 ? " tailles" : " taille") + " en plus" : "Gradation incluse");
     var offers = ["E","S","A"].map(function(k){ return '<button type="button" class="' + pill(l.offer===k) + '" data-a="offer" data-id="' + l.id + '" data-k="' + k + '">' + N[k] + '</button>'; }).join("");
     linesHtml += '<div style="border-top:1px solid #DDD3C4;padding:18px 0;display:flex;flex-direction:column;gap:12px">'
       + '<div style="display:flex;gap:16px;align-items:center">'

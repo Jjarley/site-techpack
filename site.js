@@ -18,7 +18,7 @@ document.addEventListener("click", function(e){
     if (a === "plus") n = Math.min(n+1,20); else if (a === "minus") n = Math.max(n-1,1); else first = !first;
     fb.setAttribute("aria-checked", first ? "true" : "false"); fb.textContent = first ? "Oui" : "Non";
     fb.style.background = first ? "#1B1410" : "transparent"; fb.style.color = first ? "#FFFFFF" : "#1B1410";
-    var gross = 690 + (n-1)*350; var ht = first ? gross*0.9 : gross;
+    var gross = 690 + (n-1)*414; var ht = first ? gross*0.9 : gross;
     var fmt = function(v){ return Math.round(v).toLocaleString("fr-FR") + " €"; };
     c.textContent = n;
     document.getElementById("recap").textContent = "Standard · " + n + (n>1 ? " modèles" : " modèle") + " · " + fmt(ht) + " HT" + (first ? " (−10 % inclus)" : "");
