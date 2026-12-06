@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suivi clients (espace atelier) · [Studio]</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;600&amp;family=Manrope:wght@400;600;800&amp;display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1B1410;--cream:#F2EEE7;--brown:#7A5230;--line:#DDD3C4;--mute:#6B5D50;--red:#9A3B24;--ease-out:cubic-bezier(0.23,1,0.32,1)}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Manrope,system-ui,sans-serif;font-size:14px;line-height:1.55}
+a{color:var(--ink)}a:hover{color:var(--brown)}
+:focus-visible{outline:2px solid var(--brown);outline-offset:3px}
+.wrap{max-width:1360px;margin:0 auto;padding:48px 40px 96px}
+.lbl{margin:0;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--mute)}
+h1{margin:0;font-family:Unbounded,sans-serif;font-weight:300;font-size:56px;line-height:1;text-transform:uppercase}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:32px 0}
+.kpi{background:#fff;padding:18px 20px}.kpi .v{margin:6px 0 0;font-family:Unbounded,sans-serif;font-size:26px;font-weight:400}.kpi .s{margin:2px 0 0;font-size:12px;color:var(--mute)}
+.kpi.alert .v{color:var(--red)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;align-items:center}
+.pill{border:1px solid var(--ink);padding:0 14px;min-height:38px;font:inherit;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;cursor:pointer;background:transparent;color:var(--ink);transition:background-color 180ms var(--ease-out),color 180ms var(--ease-out)}
+.pill[aria-pressed="true"]{background:var(--ink);color:var(--cream)}
+.search{margin-left:auto;border:0;border-bottom:1px solid var(--ink);background:transparent;padding:8px 0;font:inherit;min-width:220px}
+.layout{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start}
+.tablewrap{flex:999 1 760px;min-width:0;overflow-x:auto;background:#fff;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;min-width:820px}
+th{font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--mute);text-align:left;padding:12px 14px;border-bottom:1px solid var(--ink);white-space:nowrap}
+td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;font-size:13px}
+tr.r{cursor:pointer;transition:background-color 160ms var(--ease-out)}
+tr.r:hover{background:#F8F5F0}tr.r[aria-selected="true"]{background:#E6DED2}
+.m{margin:0;font-weight:700}.sub{margin:0;font-size:12px;color:var(--mute)}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.badge{display:inline-block;padding:3px 8px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;white-space:nowrap;border:1px solid var(--ink)}
+.b-paid{background:var(--ink);color:#fff}.b-part{background:#E6DED2;border-color:var(--brown);color:#4A2F18}.b-wait{background:#fff;color:var(--ink)}.b-late{background:var(--red);border-color:var(--red);color:#fff}.b-none{background:transparent;border-color:var(--line);color:var(--mute)}
+.bar{display:flex;gap:2px;margin:4px 0 2px;width:112px}.bar i{flex:1;height:5px;background:var(--line)}.bar i.on{background:var(--brown)}
+.detail{flex:0 1 340px;box-sizing:border-box;background:#fff;border:1px solid var(--ink);padding:24px;position:sticky;top:16px}
+.detail h2{margin:4px 0 2px;font-family:Unbounded,sans-serif;font-weight:400;font-size:22px;text-transform:uppercase}
+.dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:18px 0;font-size:13px}.dl dt{color:var(--mute)}.dl dd{margin:0;font-weight:600}
+.steps{list-style:none;margin:8px 0 18px;padding:0;font-size:13px}.steps li{display:flex;gap:10px;align-items:center;padding:4px 0}
+.steps .dot{width:14px;height:14px;border:1.5px solid var(--ink);flex:none;display:inline-flex;align-items:center;justify-content:center;font-size:9px;font-weight:800}
+.steps .done .dot{background:var(--ink);color:#fff}.steps .now{font-weight:800}.steps .now .dot{border-color:var(--brown);background:var(--brown)}
+.note{background:var(--cream);border-left:3px solid var(--brown);padding:10px 12px;font-size:13px;margin:0 0 18px}
+.actions{display:flex;flex-wrap:wrap;gap:8px}.actions a,.actions button{font:inherit;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;border:1px solid var(--ink);padding:10px 12px;text-decoration:none;background:transparent;color:var(--ink);cursor:pointer}
+.actions .main{background:var(--ink);color:var(--cream)}
+.warn{margin:0;background:#3A1F14;color:#F2EEE7;font-size:12px;padding:8px 40px;text-align:center}
+.empty{padding:28px;color:var(--mute);text-align:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:760px){.wrap{padding:28px 16px 64px}h1{font-size:34px}.search{margin-left:0;width:100%}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<p class="warn">Données fictives · page de démonstration. Avant d'y mettre de vrais clients, cette page devra être protégée par une connexion.</p>
+<header style="background:#1B1410;color:#F2EEE7">
+<div style="max-width:1360px;margin:0 auto;padding:16px 40px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;font-size:12px;letter-spacing:0.14em;text-transform:uppercase">
+<div style="display:flex;align-items:center;gap:16px"><span style="font-family:Unbounded,sans-serif;font-size:16px;letter-spacing:0.04em">[STUDIO]</span><span style="border:1px solid #7A5230;color:#E6C9A8;padding:4px 10px;font-size:10px;font-weight:800">Espace atelier · visible par vous seule</span></div>
+<nav aria-label="Espace atelier" style="display:flex;flex-wrap:wrap;gap:28px">
+<a href="devis.html#demandes" style="color:#CFC3B4;text-decoration:none">Demandes <span style="background:#7A5230;color:#FFFFFF;padding:1px 6px;font-weight:800">2</span></a>
+<a href="devis.html" style="color:#CFC3B4;text-decoration:none">Devis</a>
+<a href="clients.html" aria-current="page" style="color:#F2EEE7;text-decoration:none;font-weight:800">Clients</a>
+</nav>
+<div style="display:flex;align-items:center;gap:12px"><span aria-hidden="true" style="width:34px;height:34px;border-radius:50%;background:#F2EEE7;color:#1B1410;display:inline-flex;align-items:center;justify-content:center;font-weight:800">CH</span><a href="index.html" style="color:#CFC3B4;text-decoration:none">Voir le site</a></div>
+</div>
+</header>
+<main class="wrap">
+<p class="lbl" style="margin-bottom:8px">Espace atelier / Clients</p>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px">
+<h1>Suivi clients</h1>
+<p style="margin:0;font-size:13px;color:var(--mute)">Montants HT · mis à jour le 06/12/2026</p>
+</div>
+<div class="kpis" id="kpis"></div>
+<div class="filters" role="group" aria-label="Filtrer les clients" id="filters"></div>
+<div class="layout">
+<div class="tablewrap">
+<table>
+<caption class="sr">Liste des clients, cliquez sur une ligne pour voir le détail</caption>
+<thead><tr><th>Client</th><th>Pièce · offre</th><th class="num">Montant HT</th><th>Devis</th><th>Paiement</th><th>Avancement</th><th>Livraison · lancement</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+</div>
+<aside class="detail" id="detail" aria-live="polite"></aside>
+</div>
+</main>
+<script>
+const CLIENTS = [
+ {id:"brume", marque:"Brume", contact:"Paul R.", email:"paul@brume-exemple.fr", ville:"Lyon", piece:"Pantalon à pinces", offre:"Standard", modeles:1, ht:621, premiere:true, devis:"À faire", devisNo:"—", paiement:"Pas encore facturé", pay:"none", etape:0, etapeLabel:"Demande reçue", recu:"06/12/2026", livraison:"—", lancement:"Avril 2027", dernier:"06/12 · demande reçue par le formulaire", note:"Patron existant en DXF. Taille de base 40.", groupe:"devis"},
+ {id:"ondine", marque:"Maison Ondine", contact:"Léa M.", email:"lea@ondine-exemple.fr", ville:"Paris", piece:"Robe portefeuille", offre:"Standard", modeles:1, ht:621, premiere:true, devis:"Envoyé le 05/12", devisNo:"D-2026-014", paiement:"En attente (devis non accepté)", pay:"wait", etape:0, etapeLabel:"Devis envoyé", recu:"04/12/2026", livraison:"Sous 10 j ouvrés après paiement", lancement:"Mars 2027", dernier:"05/12 · devis envoyé par e-mail", note:"Crêpe de viscose 140 g/m². Tailles 34 à 42.", groupe:"devis"},
+ {id:"verveine", marque:"Maison Verveine", contact:"Sarah K.", email:"sarah@verveine-exemple.fr", ville:"Bordeaux", piece:"Chemise ×2 modèles", offre:"Standard", modeles:2, ht:1104, premiere:false, devis:"Accepté le 25/11", devisNo:"D-2026-011", paiement:"En retard · lien envoyé le 25/11", pay:"late", etape:0, etapeLabel:"Attente du paiement", recu:"20/11/2026", livraison:"—", lancement:"Février 2027", dernier:"25/11 · lien de paiement envoyé", note:"Relancer : le lancement de février approche.", groupe:"relance"},
+ {id:"sauge", marque:"Atelier Sauge", contact:"Inès B.", email:"ines@sauge-exemple.fr", ville:"Nantes", piece:"Veste doublée", offre:"Atelier", modeles:1, ht:1071, premiere:true, devis:"Accepté le 27/11", devisNo:"D-2026-012", paiement:"Payé le 28/11 · facture F-2026-031", pay:"paid", etape:2, etapeLabel:"Dessins techniques", recu:"24/11/2026", livraison:"18/12/2026", lancement:"Février 2027", dernier:"04/12 · version 1 des dessins à valider", note:"Entoilage thermocollant sur devants. Appel de cadrage fait le 01/12.", groupe:"cours"},
+ {id:"lune", marque:"Lune Rousse", contact:"Camille D.", email:"camille@lunerousse-exemple.fr", ville:"Marseille", piece:"Collection 6 pièces", offre:"Sur devis", modeles:6, ht:4800, premiere:false, devis:"Accepté le 18/11", devisNo:"D-2026-009", paiement:"Acompte 50 % reçu le 19/11 · solde 2 400 € HT à la livraison", pay:"part", etape:1, etapeLabel:"Cadrage terminé", recu:"12/11/2026", livraison:"20/01/2027", lancement:"Mai 2027", dernier:"02/12 · appel de cadrage", note:"Normalisation du barème sur les 6 pièces. Tailles XS à XL.", groupe:"cours"},
+ {id:"oro", marque:"Oro Studio", contact:"Nadia F.", email:"nadia@oro-exemple.fr", ville:"Lille", piece:"Jupe droite (express)", offre:"Essentiel", modeles:1, ht:351, premiere:true, devis:"Accepté le 26/11", devisNo:"D-2026-013", paiement:"Payé le 26/11 · facture F-2026-030", pay:"paid", etape:6, etapeLabel:"Corrections", recu:"25/11/2026", livraison:"09/12/2026", lancement:"Janvier 2027", dernier:"05/12 · corrections demandées", note:"Option express (+30 %). Marge courte avant le lancement : à surveiller.", groupe:"cours"},
+ {id:"nord", marque:"Nord Studio", contact:"Hugo P.", email:"hugo@nord-exemple.fr", ville:"Rennes", piece:"T-shirt ×3 modèles", offre:"Essentiel", modeles:3, ht:660, premiere:false, devis:"Accepté le 10/11", devisNo:"D-2026-007", paiement:"Payé le 10/11 · facture F-2026-027", pay:"paid", etape:7, etapeLabel:"Dossier livré", recu:"07/11/2026", livraison:"Livré le 02/12/2026", lancement:"Janvier 2027", dernier:"02/12 · tech pack livré", note:"Client fidèle : proposer le tarif dégressif pour la prochaine collection.", groupe:"livre"},
+ {id:"koen", marque:"Kōen Paris", contact:"Yuki T.", email:"yuki@koen-exemple.fr", ville:"Paris", piece:"Manteau", offre:"Atelier", modeles:1, ht:1071, premiere:true, devis:"Sans réponse depuis le 14/11", devisNo:"D-2026-008", paiement:"Pas facturé", pay:"none", etape:0, etapeLabel:"Archivé", recu:"10/11/2026", livraison:"—", lancement:"Non précisé", dernier:"21/11 · relance sans réponse", note:"Archivé après 2 relances.", groupe:"archive"}
+];
+const STEPS = ["Cadrage","Dessins techniques","Validation","Barème et gradation","Nomenclature et montage","Corrections","Livraison"];
+
+const PAY = {paid:["Payé","b-paid"], part:["Acompte reçu","b-part"], wait:["En attente","b-wait"], late:["En retard","b-late"], none:["Pas facturé","b-none"]};
+const FILTERS = [["tous","Tous"],["relance","À relancer"],["devis","Devis"],["cours","En cours"],["livre","Livrés"],["archive","Archivés"]];
+const eur = v => Math.round(v).toLocaleString("fr-FR") + " €";
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let filter = "tous", q = "", sel = "verveine";
+
+function kpis(){
+  let enc=0, reste=0; CLIENTS.forEach(c=>{ if(c.pay==="paid") enc+=c.ht; if(c.pay==="part"){enc+=c.ht/2; reste+=c.ht/2;} if(c.pay==="late") reste+=c.ht; });
+  const n = g => CLIENTS.filter(c=>c.groupe===g).length;
+  const k = [["Encaissé","",eur(enc),"acomptes compris"],["Reste à encaisser","",eur(reste),"soldes et retards"],["Devis en attente","",String(n("devis")),"à faire ou envoyés"],["Projets en cours","",String(n("cours")),"payés, en production"],["À relancer","alert",String(n("relance")),"paiement en retard"]];
+  document.getElementById("kpis").innerHTML = k.map(x=>`<div class="kpi ${x[1]}"><p class="lbl">${x[0]}</p><p class="v">${x[2]}</p><p class="s">${x[3]}</p></div>`).join("");
+}
+function filters(){
+  document.getElementById("filters").innerHTML = FILTERS.map(([id,l])=>{ const n = id==="tous" ? CLIENTS.length : CLIENTS.filter(c=>c.groupe===id).length; return `<button type="button" class="pill" data-f="${id}" aria-pressed="${filter===id}">${l} · ${n}</button>`; }).join("") +
+   `<label class="sr" for="q">Rechercher un client</label><input id="q" class="search" type="search" placeholder="Rechercher une marque, une pièce…" value="${esc(q)}">`;
+  document.getElementById("q").addEventListener("input", e=>{ q=e.target.value; rows(); });
+}
+function bar(c){ let h=""; for(let i=1;i<=7;i++) h+=`<i class="${i<=c.etape?"on":""}"></i>`; return `<div class="bar" aria-hidden="true">${h}</div>`; }
+function visible(){ const t=q.trim().toLowerCase(); return CLIENTS.filter(c=>(filter==="tous"||c.groupe===filter) && (!t || (c.marque+" "+c.contact+" "+c.piece+" "+c.offre).toLowerCase().includes(t))); }
+function rows(){
+  const list = visible();
+  document.getElementById("rows").innerHTML = list.length ? list.map(c=>{ const p=PAY[c.pay];
+    return `<tr class="r" tabindex="0" data-id="${c.id}" aria-selected="${c.id===sel}">
+<td><p class="m">${esc(c.marque)}</p><p class="sub">${esc(c.contact)}</p></td>
+<td>${esc(c.piece)}<p class="sub">${esc(c.offre)}${c.modeles>1?" · "+c.modeles+" modèles":""}${c.premiere?" · −10\u00a0%":""}</p></td>
+<td class="num">${eur(c.ht)}</td>
+<td>${esc(c.devis)}<p class="sub" style="white-space:nowrap">${esc(c.devisNo)}</p></td>
+<td><span class="badge ${p[1]}">${p[0]}</span></td>
+<td>${c.etape?bar(c):""}<span class="sub">${c.etape?c.etape+"/7 · ":""}${esc(c.etapeLabel)}</span></td>
+<td>${esc(c.livraison)}<p class="sub">Lancement : ${esc(c.lancement)}</p></td></tr>`; }).join("") : `<tr><td colspan="7" class="empty">Aucun client dans ce filtre.</td></tr>`;
+}
+function detail(){
+  const c = CLIENTS.find(x=>x.id===sel); const el=document.getElementById("detail");
+  if(!c){ el.innerHTML='<p class="sub">Choisissez un client dans la liste.</p>'; return; }
+  const p=PAY[c.pay];
+  const steps = STEPS.map((s,i)=>{ const n=i+1; const cls = n<=c.etape ? "done" : (n===c.etape+1 && c.pay!=="none" && c.pay!=="late" && c.pay!=="wait" ? "now" : ""); return `<li class="${cls}"><span class="dot">${n<=c.etape?"✓":""}</span>${n}. ${s}</li>`; }).join("");
+  const relance = c.pay==="late" || c.groupe==="devis";
+  el.innerHTML = `<p class="lbl">${esc(c.devisNo)} · reçu le ${esc(c.recu)}</p>
+<h2>${esc(c.marque)}</h2><p class="sub">${esc(c.contact)} · ${esc(c.email)} · ${esc(c.ville)}</p>
+<dl class="dl">
+<dt>Pièce</dt><dd>${esc(c.piece)}</dd>
+<dt>Offre</dt><dd>${esc(c.offre)}${c.premiere?" · 1re commande −10 %":""}</dd>
+<dt>Montant</dt><dd>${eur(c.ht)} HT · ${eur(c.ht*1.2)} TTC</dd>
+<dt>Devis</dt><dd>${esc(c.devis)}</dd>
+<dt>Paiement</dt><dd><span class="badge ${p[1]}">${p[0]}</span><br><span style="font-weight:400">${esc(c.paiement)}</span></dd>
+<dt>Livraison</dt><dd>${esc(c.livraison)}</dd>
+<dt>Lancement</dt><dd>${esc(c.lancement)} chez le fournisseur</dd>
+<dt>Dernier échange</dt><dd style="font-weight:400">${esc(c.dernier)}</dd>
+</dl>
+<p class="lbl">Avancement du projet</p>
+<ol class="steps">${steps}</ol>
+<p class="note">${esc(c.note)}</p>
+<div class="actions">${relance?'<button type="button" class="main">Relancer par e-mail</button>':''}<a href="devis.html">Ouvrir le devis</a><a href="espace-client.html">Espace client</a></div>`;
+}
+function render(){ kpis(); filters(); rows(); detail(); }
+document.addEventListener("click", e=>{
+  const f=e.target.closest("[data-f]"); if(f){ filter=f.dataset.f; document.querySelectorAll("[data-f]").forEach(b=>b.setAttribute("aria-pressed", b.dataset.f===filter)); rows(); return; }
+  const r=e.target.closest("tr.r"); if(r){ sel=r.dataset.id; rows(); detail(); }
+});
+document.addEventListener("keydown", e=>{ const r=e.target.closest && e.target.closest("tr.r"); if(r && (e.key==="Enter"||e.key===" ")){ e.preventDefault(); sel=r.dataset.id; rows(); detail(); document.querySelector(`tr.r[data-id="${sel}"]`)?.focus(); } });
+render();
+</script>
+</body>
+</html>
