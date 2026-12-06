@@ -25,6 +25,8 @@ a:active,button:active{transform:scale(0.97)}
 .row{transition:background-color 220ms var(--ease-out)}.arrow{display:inline-block;transition:transform 220ms var(--ease-out)}
 @media (hover:hover) and (pointer:fine){.zoom:hover img{transform:scale(1.03)}.u:hover{background-size:100% 1px}.btn-light:hover{background-color:#E6DED2!important}.row:hover{background-color:#3A2A1F}.row:hover .arrow{transform:translateX(6px)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@keyframes promoIn{from{opacity:0;transform:translateY(16px) scale(0.97)}to{opacity:1;transform:none}}
+.promo{transform-origin:bottom left;animation:promoIn 420ms var(--ease-out) 600ms both}
 </style>
 <style>
 :root{--ease-out:cubic-bezier(0.23,1,0.32,1)}
@@ -72,13 +74,6 @@ html{scroll-behavior:smooth}
 <a href="offres.html" style="display: inline-block; text-decoration: none; color: #F2EEE7; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800; border-bottom: 2px solid #F2EEE7; padding: 14px 0 6px">Voir les offres →</a>
 </div>
 </div>
-</div>
-</section>
-<section aria-label="Offre de bienvenue" style="background: #7A5230; color: #FFFFFF">
-<div style="max-width: 1280px; margin: 0 auto; padding: 20px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 32px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase">
-<p style="margin: 0; display: flex; align-items: baseline; gap: 14px"><strong style="font-family: Unbounded, sans-serif; font-size: 22px; font-weight: 400; letter-spacing: 0">−10 %</strong><span>sur votre première commande</span></p>
-<p style="margin: 0; color: #F2E6D8">Appliqué automatiquement à votre premier devis</p>
-<a href="commande.html" style="display: inline-flex; align-items: center; min-height: 44px; color: #FFFFFF; font-weight: 800; text-decoration: none">Demander un devis →</a>
 </div>
 </section>
 
@@ -218,6 +213,15 @@ html{scroll-behavior:smooth}
 </div>
 <p style="max-width: 1280px; margin: 0 auto; padding: 0 40px 32px; font-size: 11px; letter-spacing: 0; text-transform: none; color: #A89A8B">Photos via Wikimedia Commons : <a class="u" href="https://commons.wikimedia.org/wiki/File:Griffe_patrons.jpg" style="color: #A89A8B; text-decoration: none">Hélène Rival</a> (CC BY-SA 4.0) · <a class="u" href="https://commons.wikimedia.org/wiki/File:Vest_(jasje)_(ST2013)_Pattern_-_MoMu_Antwerp.jpg" style="color: #A89A8B; text-decoration: none">patron de Stefanie Christy, MoMu Anvers</a> (CC BY-SA 4.0) · <a class="u" href="https://commons.wikimedia.org/wiki/File:Fabric_swatches.jpg" style="color: #A89A8B; text-decoration: none">Thegreatmutata</a> (CC0)</p>
 </footer>
+<div id="promo-wrap" hidden>
+<div class="promo" role="dialog" aria-modal="false" aria-labelledby="promo-titre" style="position: fixed; left: 24px; bottom: 24px; z-index: 60; width: 340px; max-width: calc(100% - 48px); box-sizing: border-box; background: #2E1E14; color: #F2EEE7; box-shadow: 0 18px 40px rgba(27,20,16,0.28); padding: 28px 28px 24px">
+<button type="button" aria-label="Fermer l'offre" data-action="close-promo" style="position: absolute; top: 6px; right: 6px; width: 44px; height: 44px; background: transparent; border: 0; color: #CFC3B4; font: inherit; font-size: 16px; cursor: pointer">✕</button>
+<p style="margin: 0 0 10px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800; color: #E6C9A8">Offre de bienvenue</p>
+<p id="promo-titre" style="margin: 0 0 8px; font-family: Unbounded, sans-serif; font-weight: 300; font-size: 52px; line-height: 1">−10 %</p>
+<p style="margin: 0 0 20px; font-size: 14px; line-height: 1.5">sur votre première commande, appliqué automatiquement à votre premier devis. Cumulable avec le tarif dégressif.</p>
+<a class="btn-light" href="commande.html" style="display: flex; align-items: center; justify-content: center; min-height: 48px; background: #F2EEE7; color: #1B1410; text-decoration: none; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800">Demander un devis →</a>
+</div>
+</div>
 <div style="position: fixed; right: 16px; bottom: 16px; z-index: 50">
 <div class="assistant">
 

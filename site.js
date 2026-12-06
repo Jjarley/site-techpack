@@ -9,6 +9,9 @@ document.addEventListener("click", function(e){
     var ok = a === "validate";
     document.querySelectorAll('[data-show="pending"]').forEach(function(el){ el.hidden = ok; });
     document.querySelectorAll('[data-show="done"]').forEach(function(el){ el.hidden = !ok; });
+  } else if(a === "close-promo"){
+    var w = document.getElementById("promo-wrap"); if (w) w.hidden = true;
+    try { sessionStorage.setItem("promo-vu", "1"); } catch(err) {}
   } else if(a === "plus" || a === "minus" || a === "first"){
     var c = document.getElementById("count"); var n = parseInt(c.textContent,10) || 1;
     var fb = document.getElementById("first"); var first = fb.getAttribute("aria-checked") === "true";
@@ -22,6 +25,9 @@ document.addEventListener("click", function(e){
     document.getElementById("ttc").textContent = fmt(Math.round(ht*1.2)) + " TTC";
   }
 });
+var pw = document.getElementById("promo-wrap");
+if (pw) { var seen = false; try { seen = sessionStorage.getItem("promo-vu") === "1"; } catch(err) {} if (!seen) pw.hidden = false; }
+document.addEventListener("keydown", function(e){ if (e.key === "Escape" && pw && !pw.hidden) { pw.hidden = true; try { sessionStorage.setItem("promo-vu", "1"); } catch(err) {} } });
 document.querySelectorAll("form").forEach(function(f){ f.addEventListener("submit", function(e){ e.preventDefault(); }); });
 if (location.search.indexOf("apercu=1") !== -1) { var a = document.querySelector(".assistant"); if (a) a.parentNode.style.display = "none"; }
 })();
