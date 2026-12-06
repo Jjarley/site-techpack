@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Commande et contact · [Studio]</title>
+<title>Demande de devis et contact · [Studio]</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;600&amp;family=Manrope:wght@400;600;800&amp;display=swap" rel="stylesheet">
@@ -52,10 +52,10 @@ html{scroll-behavior:smooth}
 
 <section id="commande" style="max-width: 1280px; margin: 0 auto; padding: 32px 40px 96px; position: relative">
 <img src="images/silhouette-nb.jpg" alt="Silhouette en noir et blanc, débardeur et pantalon large" style="position: absolute; right: 40px; top: 40px; width: 420px; height: 900px; object-fit: cover; object-position: 50% 0; display: block">
-<h1 class="rise" style="position: relative; margin: 80px 0 64px; font-family: Unbounded, sans-serif; font-weight: 400; font-size: 96px; line-height: 1; text-transform: uppercase; mix-blend-mode: multiply">Commander<br>un dossier</h1>
+<h1 class="rise" style="position: relative; margin: 80px 0 64px; font-family: Unbounded, sans-serif; font-weight: 400; font-size: 96px; line-height: 1; text-transform: uppercase; mix-blend-mode: multiply">Demander<br>un devis</h1>
 
 <div style="position: relative; display: flex; flex-wrap: wrap; gap: 56px; max-width: 760px">
-<p style="margin: 0; flex: 1 1 200px; font-size: 13px">Choisissez votre offre, décrivez votre pièce, payez en ligne. Vous recevez la date de livraison par e-mail.</p>
+<p style="margin: 0; flex: 1 1 200px; font-size: 13px">Choisissez votre offre et décrivez votre pièce. Vous recevez un devis gratuit sous 48 h. Vous payez en ligne seulement après l'avoir accepté.</p>
 <form style="flex: 999 1 420px; display: flex; flex-direction: column; gap: 22px">
 <fieldset style="border: 0; padding: 0; margin: 0">
 <legend style="font-family: Unbounded, sans-serif; font-size: 18px; text-transform: uppercase; margin-bottom: 12px">1. Offre</legend>
@@ -81,9 +81,24 @@ html{scroll-behavior:smooth}
 <label style="border: 1px dashed #6B5D50; padding: 20px; text-align: center; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase">Déposer croquis, références, fiches matières<input type="file" multiple style="display: block; margin: 10px auto 0; font-size: 12px"></label>
 </fieldset>
 <fieldset style="border: 0; padding: 0; margin: 0">
-<legend style="font-family: Unbounded, sans-serif; font-size: 18px; text-transform: uppercase; margin-bottom: 12px">3. Paiement</legend>
-<div style="display: flex; justify-content: space-between; border-top: 1px solid #1B1410; border-bottom: 1px solid #1B1410; padding: 12px 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase"><span id="recap">Standard · 1 modèle · 690 € HT</span><strong id="ttc">828 € TTC</strong></div>
-<a href="espace-client.html" style="display: block; box-sizing: border-box; margin-top: 16px; width: 100%; background: #1B1410; color: #FFFFFF; padding: 18px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800; text-align: center; text-decoration: none">Payer en ligne →</a>
+<legend style="font-family: Unbounded, sans-serif; font-size: 18px; text-transform: uppercase; margin-bottom: 12px">3. Vos coordonnées</legend>
+<div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px">
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 800">Nom et marque<input type="text" placeholder="Ex. Léa M., Maison Ondine" style="border: 0; border-bottom: 1px solid #1B1410; padding: 8px 0; font: inherit; font-weight: 400; text-transform: none; letter-spacing: 0"></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 800">E-mail<input type="email" placeholder="vous@marque.com" style="border: 0; border-bottom: 1px solid #1B1410; padding: 8px 0; font: inherit; font-weight: 400; text-transform: none; letter-spacing: 0"></label>
+</div>
+<div style="display: flex; justify-content: space-between; border-top: 1px solid #1B1410; border-bottom: 1px solid #1B1410; padding: 12px 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase"><span>Estimation · <span id="recap">Standard · 1 modèle · 690 € HT</span></span><strong id="ttc">828 € TTC</strong></div>
+<p style="margin: 8px 0 0; font-size: 12px; color: #6B5D50">Estimation indicative. Le prix définitif figure dans votre devis.</p>
+<div data-show="pending">
+<button type="button" data-action="validate" style="display: block; box-sizing: border-box; margin-top: 16px; width: 100%; min-height: 52px; background: #1B1410; color: #FFFFFF; border: 0; padding: 18px; font: inherit; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800; cursor: pointer">Envoyer ma demande de devis →</button>
+<p style="margin: 10px 0 0; font-size: 12px; color: #6B5D50; text-align: center">Gratuit et sans engagement. Aucun paiement à cette étape.</p>
+</div>
+<div data-show="done" hidden>
+<div class="rise" style="margin-top: 16px; background: #2E1E14; color: #F2EEE7; padding: 20px">
+<p style="margin: 0 0 6px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800; color: #E6C9A8">Demande envoyée</p>
+<p style="margin: 0 0 10px; font-size: 13px">Merci ! Vous recevez votre devis par e-mail sous 48 h. Vous pourrez l'accepter et payer en ligne en un clic : votre espace client s'ouvre alors.</p>
+<a href="espace-client.html" style="color: #F2EEE7; font-size: 12px; font-weight: 800; text-decoration: underline">Voir un exemple d'espace client →</a>
+</div>
+</div>
 </fieldset>
 </form>
 </div>
@@ -92,11 +107,11 @@ html{scroll-behavior:smooth}
 <section style="background: #F2EEE7">
 <div style="max-width: 1280px; margin: 0 auto; padding: 100px 40px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 48px">
-<h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 400; font-size: 48px; line-height: 1; text-transform: uppercase">Après<br>le paiement</h2>
-<p style="margin: 0; max-width: 360px; font-size: 14px">Exemple pour l'offre Standard, livrée sous 10 jours ouvrés.</p>
+<h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 400; font-size: 48px; line-height: 1; text-transform: uppercase">Après votre<br>demande</h2>
+<p style="margin: 0; max-width: 360px; font-size: 14px">Exemple pour l'offre Standard, livrée sous 10 jours ouvrés après l'acceptation du devis.</p>
 </div>
 <ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0">
-<li style="border-left: 1px solid #1B1410; padding: 0 20px 0 20px"><p style="margin: 0; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 800; color: #7A5230">Jour 0</p><p style="margin: 8px 0 4px; font-weight: 800">Confirmation</p><p style="margin: 0; font-size: 13px; color: #4A4038">Facture, date de livraison et accès à l'espace client par e-mail.</p></li>
+<li style="border-left: 1px solid #1B1410; padding: 0 20px 0 20px"><p style="margin: 0; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 800; color: #7A5230">Sous 48 h</p><p style="margin: 8px 0 4px; font-weight: 800">Devis, puis paiement</p><p style="margin: 0; font-size: 13px; color: #4A4038">Devis détaillé par e-mail. Vous l'acceptez et payez en ligne : le projet démarre.</p></li>
 <li style="border-left: 1px solid #1B1410; padding: 0 20px"><p style="margin: 0; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 800; color: #7A5230">Jour 1</p><p style="margin: 8px 0 4px; font-weight: 800">Cadrage</p><p style="margin: 0; font-size: 13px; color: #4A4038">Questions sur le brief, appel de 20 minutes si besoin.</p></li>
 <li style="border-left: 1px solid #1B1410; padding: 0 20px"><p style="margin: 0; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 800; color: #7A5230">Jour 7</p><p style="margin: 8px 0 4px; font-weight: 800">Version 1</p><p style="margin: 0; font-size: 13px; color: #4A4038">Dossier complet à relire, commentaires directement sur les pages.</p></li>
 <li style="border-left: 1px solid #1B1410; padding: 0 20px"><p style="margin: 0; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 800; color: #7A5230">Jours 8 à 9</p><p style="margin: 8px 0 4px; font-weight: 800">Corrections</p><p style="margin: 0; font-size: 13px; color: #4A4038">Deux séries incluses, intégrées sous 48 h chacune.</p></li>
@@ -125,7 +140,7 @@ html{scroll-behavior:smooth}
 
 <section style="background: #1B1410; color: #F2EEE7">
 <div style="max-width: 1280px; margin: 0 auto; padding: 64px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px">
-<a href="#commande" style="display: inline-block; padding: 12px 0; font-family: Unbounded, sans-serif; font-size: 22px; text-transform: uppercase; text-decoration: none; color: #F2EEE7">Commander un dossier ↑</a>
+<a href="#commande" style="display: inline-block; padding: 12px 0; font-family: Unbounded, sans-serif; font-size: 22px; text-transform: uppercase; text-decoration: none; color: #F2EEE7">Demander un devis ↑</a>
 <p style="margin: 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #CFC3B4">CGV | Mentions légales | Confidentialité</p>
 </div>
 </section>
@@ -149,7 +164,7 @@ html{scroll-behavior:smooth}
 <p style="margin: 0; align-self: flex-end; background: #2E1E14; color: #F2EEE7; padding: 10px 12px; max-width: 85%">J'ai déjà un patron, ça change quelque chose ?</p>
 <p style="margin: 0; align-self: flex-start; background: #FFFFFF; border: 1px solid #DDD3C4; padding: 10px 12px; max-width: 85%">Tant mieux : joignez-le au brief (PDF ou DXF). Il servira à vérifier les mesures. Voulez-vous réserver un appel de cadrage avec Charley ?</p>
 <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px">
-<a href="commande.html" style="text-decoration: none; color: #1B1410; border: 1px solid #1B1410; padding: 6px 10px; font-size: 11px; font-weight: 600">Commander l'offre Atelier</a>
+<a href="commande.html" style="text-decoration: none; color: #1B1410; border: 1px solid #1B1410; padding: 6px 10px; font-size: 11px; font-weight: 600">Demander un devis Atelier</a>
 <a href="commande.html" style="text-decoration: none; color: #1B1410; border: 1px solid #1B1410; padding: 6px 10px; font-size: 11px; font-weight: 600">Parler à Charley</a>
 <a href="offres.html" style="text-decoration: none; color: #1B1410; border: 1px solid #1B1410; padding: 6px 10px; font-size: 11px; font-weight: 600">Comparer les offres</a>
 </div>
