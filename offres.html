@@ -23,6 +23,7 @@ a:active,button:active{transform:scale(0.97)}
 .zoom{overflow:hidden}.zoom img{transition:transform 700ms var(--ease-out)}
 @media (hover:hover) and (pointer:fine){.btn-light:hover{background-color:#E6DED2!important}.zoom:hover img{transform:scale(1.03)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.to-top{transition:transform 200ms var(--ease-out),background-color 180ms var(--ease-out)}@media (hover:hover) and (pointer:fine){.to-top:hover{transform:translateY(-3px);background-color:#E6DED2!important}}
 </style>
 <style>
 :root{--ease-out:cubic-bezier(0.23,1,0.32,1)}
@@ -33,13 +34,22 @@ button:active{transform:scale(0.97)}
 .panel{transform-origin:bottom right;animation:panelIn 240ms var(--ease-out) both}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
+:root{--ease-out:cubic-bezier(0.23,1,0.32,1)}
+button{transition:background-color 180ms var(--ease-out),color 180ms var(--ease-out),transform 160ms var(--ease-out)}
+button:active{transform:scale(0.97)}
+:focus-visible{outline:2px solid #7A5230;outline-offset:3px}
+@keyframes barIn{from{opacity:0;transform:translateY(100%)}to{opacity:1;transform:none}}
+.cookie-bar{animation:barIn 420ms var(--ease-out) 300ms both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.to-top{opacity:0;pointer-events:none}.to-top.show{opacity:1;pointer-events:auto}
+
 [hidden]{display:none!important}
 .assistant > div{padding:0!important}
 html{scroll-behavior:smooth}
 @media (max-width: 760px){h1{font-size:44px!important} h2{font-size:30px!important}}</style>
 </head>
 <body>
-<div style="background: #F2EEE7; color: #1B1410; font-family: Manrope, system-ui, sans-serif; font-size: 15px; line-height: 1.6">
+<div id="haut" style="background: #F2EEE7; color: #1B1410; font-family: Manrope, system-ui, sans-serif; font-size: 15px; line-height: 1.6">
 
 <section class="hero-offres" style="color: #F2EEE7; min-height: 820px; display: flex; flex-direction: column">
 <header style="width: 100%; max-width: 1280px; margin: 0 auto; padding: 24px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase">
@@ -187,6 +197,37 @@ html{scroll-behavior:smooth}
 </div>
 <p style="max-width: 1280px; margin: 0 auto; padding: 0 40px 32px; font-size: 11px; letter-spacing: 0; text-transform: none; color: #A89A8B">Photo du buste via Wikimedia Commons : <a href="https://commons.wikimedia.org/wiki/File:Dress_form_IMGP0821.jpg" style="color: #A89A8B">Nikodem Nijaki</a> (CC BY-SA 3.0)</p>
 </footer>
+<a href="#haut" aria-label="Revenir en haut de page" class="to-top" style="position: fixed; right: 24px; bottom: 96px; z-index: 55; width: 48px; height: 48px; border-radius: 50%; background: #F2EEE7; color: #1B1410; border: 1px solid #1B1410; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 18px; box-shadow: 0 8px 20px rgba(27,20,16,0.15)">↑</a>
+<div style="position: fixed; left: 0; right: 0; bottom: 0; z-index: 70">
+
+
+<div style="font-family: Manrope, system-ui, sans-serif; color: #1B1410; font-size: 13px; line-height: 1.5">
+<div id="cookie-wrap" hidden>
+<section class="cookie-bar" aria-label="Gestion des cookies" style="background: #FFFFFF; border-top: 1px solid #1B1410; box-shadow: 0 -10px 30px rgba(27,20,16,0.10); position: relative">
+<button type="button" aria-label="Continuer sans accepter" data-action="cookie-refuse" style="position: absolute; top: 4px; right: 8px; width: 44px; height: 44px; border: 0; background: transparent; color: #6B5D50; font: inherit; font-size: 16px; cursor: pointer">✕</button>
+<div style="max-width: 1280px; margin: 0 auto; padding: 22px 64px 22px 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 40px">
+<p style="margin: 0; flex: 1 1 520px; min-width: 0; max-width: 760px">Ce site utilise des cookies nécessaires à son fonctionnement et, avec votre accord, des cookies de mesure d'audience et de personnalisation. Vous pouvez changer d'avis à tout moment. <a href="#cookies" style="color: #1B1410; font-weight: 600">Politique de cookies</a></p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" data-action="cookie-settings" style="min-height: 44px; padding: 0 20px; font: inherit; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 800; cursor: pointer; border: 1px solid #1B1410; background: transparent; color: #1B1410; border-color: transparent; text-decoration: underline">Paramétrer</button>
+<button type="button" data-action="cookie-refuse" style="min-height: 44px; padding: 0 20px; font: inherit; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 800; cursor: pointer; border: 1px solid #1B1410; background: #1B1410; color: #F2EEE7">Tout refuser</button>
+<button type="button" data-action="cookie-accept" style="min-height: 44px; padding: 0 20px; font: inherit; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 800; cursor: pointer; border: 1px solid #1B1410; background: #1B1410; color: #F2EEE7">Tout accepter</button>
+</div>
+</div>
+<div id="cookie-settings" hidden>
+<div style="border-top: 1px solid #DDD3C4; background: #F2EEE7">
+<div style="max-width: 1280px; margin: 0 auto; padding: 20px 40px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 16px 32px; align-items: start">
+<div><p style="margin: 0 0 4px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800">Nécessaires</p><p style="margin: 0 0 8px; font-size: 12px; color: #4A3D32">Navigation, demande de devis, espace client. Toujours actifs.</p><span style="font-size: 11px; font-weight: 800; color: #6B5D50">TOUJOURS ACTIFS</span></div>
+<div><p style="margin: 0 0 4px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800">Mesure d'audience</p><p style="margin: 0 0 8px; font-size: 12px; color: #4A3D32">Statistiques anonymes de visite pour améliorer le site.</p><button type="button" role="switch" aria-checked="false" data-action="cookie-toggle" data-key="stats" style="min-height: 44px; padding: 0 20px; font: inherit; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 800; cursor: pointer; border: 1px solid #1B1410; min-width: 72px; background: transparent; color: #1B1410">Non</button></div>
+<div><p style="margin: 0 0 4px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800">Personnalisation</p><p style="margin: 0 0 8px; font-size: 12px; color: #4A3D32">Se souvenir de vos préférences, comme la langue.</p><button type="button" role="switch" aria-checked="false" data-action="cookie-toggle" data-key="perso" style="min-height: 44px; padding: 0 20px; font: inherit; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 800; cursor: pointer; border: 1px solid #1B1410; min-width: 72px; background: transparent; color: #1B1410">Non</button></div>
+<div style="align-self: end"><button type="button" data-action="cookie-save" style="min-height: 44px; padding: 0 20px; font: inherit; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 800; cursor: pointer; border: 1px solid #1B1410; width: 100%; background: #7A5230; border-color: #7A5230; color: #FFFFFF">Enregistrer mes choix</button></div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+
+</div>
 <div style="position: fixed; right: 16px; bottom: 16px; z-index: 50">
 <div class="assistant">
 
