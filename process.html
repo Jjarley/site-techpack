@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le process · [Studio]</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;600&amp;family=Manrope:wght@400;600;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F2EEE7}
+a{color:#1B1410}a:hover{color:#7A5230}
+.hero-process{background:linear-gradient(rgba(27,20,16,0.6),rgba(27,20,16,0.6)),url(images/machine.jpg) center 55%/cover no-repeat}
+.frame{background:#E6DED2;position:relative;overflow:hidden;height:380px;display:flex;align-items:center;justify-content:center}
+.card{background:#FFFFFF;border:1px solid #DDD3C4;box-shadow:0 10px 24px rgba(27,20,16,0.08)}
+.chip{display:inline-block;border:1px solid #1B1410;padding:4px 10px;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;font-weight:800}
+:root{--ease-out:cubic-bezier(0.23,1,0.32,1)}
+a,button,summary{transition:color 180ms var(--ease-out),background-color 180ms var(--ease-out),border-color 180ms var(--ease-out),transform 160ms var(--ease-out)}
+a:active,button:active{transform:scale(0.97)}
+:focus-visible{outline:2px solid #7A5230;outline-offset:3px}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.rise{animation:rise 720ms var(--ease-out) both}.d1{animation-delay:90ms}.d2{animation-delay:180ms}.d3{animation-delay:270ms}
+.lift{transition:transform 240ms var(--ease-out),box-shadow 240ms var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.lift:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(27,20,16,0.12)}.offre:hover{background-color:#E6DED2}}
+.offre{transition:background-color 220ms var(--ease-out)}
+.zoom{overflow:hidden}.zoom img{transition:transform 700ms var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.btn-light:hover{background-color:#E6DED2!important}.zoom:hover img{transform:scale(1.03)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+:root{--ease-out:cubic-bezier(0.23,1,0.32,1)}
+button{transition:background-color 180ms var(--ease-out),transform 160ms var(--ease-out)}
+button:active{transform:scale(0.97)}
+:focus-visible{outline:2px solid #7A5230;outline-offset:3px}
+@keyframes panelIn{from{opacity:0;transform:scale(0.96) translateY(8px)}to{opacity:1;transform:none}}
+.panel{transform-origin:bottom right;animation:panelIn 240ms var(--ease-out) both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+[hidden]{display:none!important}
+.assistant > div{padding:0!important}
+html{scroll-behavior:smooth}
+@media (max-width: 760px){h1{font-size:44px!important} h2{font-size:30px!important}}</style>
+</head>
+<body>
+<div style="background: #F2EEE7; color: #1B1410; font-family: Manrope, system-ui, sans-serif; font-size: 15px; line-height: 1.6; overflow: hidden">
+
+<section class="hero-process" style="color: #F2EEE7; min-height: 760px; display: flex; flex-direction: column">
+<header style="width: 100%; max-width: 1280px; margin: 0 auto; padding: 24px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase">
+<a href="index.html" style="font-family: Unbounded, sans-serif; font-size: 16px; letter-spacing: 0.04em; text-decoration: none; color: #F2EEE7">[STUDIO]</a>
+<nav aria-label="Navigation principale" style="display: flex; flex-wrap: wrap; gap: 36px">
+<a href="offres.html" style="text-decoration: none; color: #F2EEE7">Offres</a>
+<a href="process.html" style="text-decoration: none; color: #F2EEE7; font-weight: 800">Le process</a>
+<a href="index.html" style="text-decoration: none; color: #F2EEE7">L'atelier</a>
+<a href="commande.html" style="text-decoration: none; color: #F2EEE7">Contact</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 24px">
+<a href="espace-client.html" style="text-decoration: none; color: #F2EEE7; border: 1px solid currentColor; padding: 8px 14px">Espace client</a>
+<span><a href="#fr" style="text-decoration: none; font-weight: 800; color: #F2EEE7">FR</a> | <a href="#en" style="text-decoration: none; color: #CFC3B4">EN</a></span>
+<a class="btn-light" href="commande.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; box-sizing: border-box; background: #F2EEE7; color: #1B1410; text-decoration: none; font-weight: 800">Commander un dossier</a>
+</div>
+</header>
+<div style="flex: 1; width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 40px 64px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between">
+<p style="margin: 64px 0 0; text-align: center; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800">[Studio] · De la commande au tech pack</p>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 24px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800">
+<span>10 étapes</span>
+<h1 class="rise" style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 300; font-size: 72px; line-height: 1.05; text-align: center; text-transform: uppercase">Le process<br>pas à pas</h1>
+<span>100 % en ligne</span>
+</div>
+<p class="rise d2" style="margin: 0 auto; max-width: 900px; text-align: center; font-size: 15px; line-height: 1.9; letter-spacing: 0.12em; text-transform: uppercase"><strong>Brief</strong> en ligne | <strong>paiement</strong> sécurisé | <strong>suivi</strong> dans votre espace client | <strong>livraison</strong> PDF et Excel</p>
+</div>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 96px 40px 32px; display: flex; flex-wrap: wrap; gap: 56px; align-items: start">
+<div style="flex: 1 1 380px; min-width: 0">
+<h2 style="margin: 0 0 20px; font-family: Unbounded, sans-serif; font-weight: 400; font-size: 48px; line-height: 1; text-transform: uppercase">De la commande<br>à la série</h2>
+<p style="margin: 0; max-width: 420px">Voici, étape par étape, comment se passe une commande, avec l'exemple d'une robe portefeuille en offre Standard. Les durées entre crochets sont indicatives.</p>
+</div>
+<ol style="flex: 1 1 520px; min-width: 0; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); column-gap: 32px"><li><a href="#etape-01" style="display: block; padding: 14px 0; border-top: 1px solid #1B1410; text-decoration: none"><span style="font-family: Unbounded, sans-serif; font-weight: 300">01</span> <span style="font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 800">Choisir son offre</span></a></li><li><a href="#etape-02" style="display: block; padding: 14px 0; border-top: 1px solid #1B1410; text-decoration: none"><span style="font-family: Unbounded, sans-serif; font-weight: 300">02</span> <span style="font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 800">Remplir le brief</span></a></li><li><a href="#etape-03" style="display: block; padding: 14px 0; border-top: 1px solid #1B1410; text-decoration: none"><span style="font-family: Unbounded, sans-serif; font-weight: 300">03</span> <span style="font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 800">Payer en ligne</span></a></li><li><a href="#etape-04" style="display: block; padding: 14px 0; border-top: 1px solid #1B1410; text-decoration: none"><span style="font-family: Unbounded, sans-serif; font-weight: 300">04</span> <span style="font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 800">Appel de cadrage</span></a></li><li><a href="#etape-05" style="display: block; padding: 14px 0; border-top: 1px solid #1B1410; text-decoration: none"><span style="font-family: Unbounded, sans-serif; font-weight: 300">05</span> <span style="font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 800">Dessins techniques</span></a></li><li><a href="#etape-06" style="display: block; padding: 14px 0; border-top: 1px solid #1B1410; text-decoration: none"><span style="font-family: Unbounded, sans-serif; font-weight: 300">06</span> <span style="font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 800">Valider dans l'espace client</span></a></li><li><a href="#etape-07" style="display: block; padding: 14px 0; border-top: 1px solid #1B1410; text-decoration: none"><span style="font-family: Unbounded, sans-serif; font-weight: 300">07</span> <span style="font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 800">Barème et gradation</span></a></li><li><a href="#etape-08" style="display: block; padding: 14px 0; border-top: 1px solid #1B1410; text-decoration: none"><span style="font-family: Unbounded, sans-serif; font-weight: 300">08</span> <span style="font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 800">Nomenclature et montage</span></a></li><li><a href="#etape-09" style="display: block; padding: 14px 0; border-top: 1px solid #1B1410; text-decoration: none"><span style="font-family: Unbounded, sans-serif; font-weight: 300">09</span> <span style="font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 800">Relecture et corrections</span></a></li><li><a href="#etape-10" style="display: block; padding: 14px 0; border-top: 1px solid #1B1410; text-decoration: none"><span style="font-family: Unbounded, sans-serif; font-weight: 300">10</span> <span style="font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 800">Livraison du tech pack</span></a></li></ol>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 32px 40px 96px">
+<article id="etape-01" style="border-top: 1px solid #1B1410; padding: 64px 0; display: flex; flex-direction: row; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 420px; min-width: 0">
+<div style="display: flex; align-items: baseline; gap: 20px; margin-bottom: 16px"><span style="font-family: Unbounded, sans-serif; font-size: 56px; font-weight: 300; line-height: 1">01</span><span class="chip" style="border-color: #6B5D50; color: #6B5D50">5 min</span></div>
+<h2 style="margin: 0 0 16px; font-family: Unbounded, sans-serif; font-weight: 400; font-size: 34px; line-height: 1.1; text-transform: uppercase">Choisir son offre</h2>
+<p style="margin: 0 0 28px; max-width: 480px">Chaque offre a un prix fixe selon la complexité de la pièce. Vous hésitez ? L'assistant ou un message suffit pour trouver la bonne.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 16px; max-width: 520px; font-size: 13px">
+<div style="border-top: 1px solid #1B1410; padding-top: 10px"><p style="margin: 0 0 4px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800; font-size: 11px">Vous</p><p style="margin: 0">Vous comparez les offres et choisissez vos options.</p></div>
+<div style="border-top: 1px solid #7A5230; padding-top: 10px"><p style="margin: 0 0 4px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800; font-size: 11px; color: #7A5230">Charley</p><p style="margin: 0">Je réponds à vos questions avant la commande.</p></div>
+</div>
+</div>
+<div class="frame" style="flex: 1 1 560px; min-width: 0"><div class="card lift" style="width: 440px; padding: 8px 24px">
+<div style="display: flex; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid #DDD3C4"><span style="font-family: Unbounded, sans-serif; font-size: 15px">ESSENTIEL</span><span>390 € HT</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 12px; margin: 0 -12px; background: #1B1410; color: #F2EEE7"><span style="font-family: Unbounded, sans-serif; font-size: 15px">STANDARD ✓</span><span style="font-weight: 800">690 € HT</span></div>
+<div style="display: flex; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid #DDD3C4"><span style="font-family: Unbounded, sans-serif; font-size: 15px">ATELIER</span><span>1 190 € HT</span></div>
+<div style="display: flex; justify-content: space-between; padding: 14px 0"><span style="font-family: Unbounded, sans-serif; font-size: 15px">COLLECTION</span><span>Sur devis</span></div>
+</div></div>
+</article><article id="etape-02" style="border-top: 1px solid #1B1410; padding: 64px 0; display: flex; flex-direction: row-reverse; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 420px; min-width: 0">
+<div style="display: flex; align-items: baseline; gap: 20px; margin-bottom: 16px"><span style="font-family: Unbounded, sans-serif; font-size: 56px; font-weight: 300; line-height: 1">02</span><span class="chip" style="border-color: #6B5D50; color: #6B5D50">15 min</span></div>
+<h2 style="margin: 0 0 16px; font-family: Unbounded, sans-serif; font-weight: 400; font-size: 34px; line-height: 1.1; text-transform: uppercase">Remplir le brief</h2>
+<p style="margin: 0 0 28px; max-width: 480px">Un formulaire court : la pièce, les matières, les tailles. Vous joignez vos croquis, photos ou patrons, même dessinés à la main.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 16px; max-width: 520px; font-size: 13px">
+<div style="border-top: 1px solid #1B1410; padding-top: 10px"><p style="margin: 0 0 4px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800; font-size: 11px">Vous</p><p style="margin: 0">Vous décrivez la pièce et envoyez vos fichiers.</p></div>
+<div style="border-top: 1px solid #7A5230; padding-top: 10px"><p style="margin: 0 0 4px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800; font-size: 11px; color: #7A5230">Charley</p><p style="margin: 0">Je relis le brief et vous signale ce qui manque.</p></div>
+</div>
+</div>
+<div class="frame" style="flex: 1 1 560px; min-width: 0"><div style="display: flex; gap: 16px; align-items: stretch">
+<div class="card zoom" style="width: 190px; height: 300px"><img src="images/silhouette-annotee.jpg" alt="Croquis annoté envoyé avec le brief" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+<div class="card" style="width: 270px; padding: 18px 20px; font-size: 13px">
+<p style="font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #6B5D50; margin: 0 0 4px">Pièce</p><p style="margin: 0 0 10px; border-bottom: 1px solid #DDD3C4; padding-bottom: 6px">Robe portefeuille</p>
+<p style="font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #6B5D50; margin: 0 0 4px">Matière</p><p style="margin: 0 0 10px; border-bottom: 1px solid #DDD3C4; padding-bottom: 6px">Crêpe de viscose, 140 g/m²</p>
+<p style="font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #6B5D50; margin: 0 0 4px">Taille de base · tailles visées</p><p style="margin: 0 0 12px; border-bottom: 1px solid #DDD3C4; padding-bottom: 6px">38 · du 34 au 42</p>
+<p style="font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #6B5D50; margin: 0 0 4px">Fichiers joints</p><p style="margin: 0; font-size: 12px">croquis_robe.pdf ✓<br>photos_reference.zip ✓</p>
+</div></div></div>
+</article><article id="etape-03" style="border-top: 1px solid #1B1410; padding: 64px 0; display: flex; flex-direction: row; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 420px; min-width: 0">
+<div style="display: flex; align-items: baseline; gap: 20px; margin-bottom: 16px"><span style="font-family: Unbounded, sans-serif; font-size: 56px; font-weight: 300; line-height: 1">03</span><span class="chip" style="border-color: #6B5D50; color: #6B5D50">2 min</span></div>
+<h2 style="margin: 0 0 16px; font-family: Unbounded, sans-serif; font-weight: 400; font-size: 34px; line-height: 1.1; text-transform: uppercase">Payer en ligne</h2>
+<p style="margin: 0 0 28px; max-width: 480px">Paiement sécurisé par carte. Vous recevez la facture et l'accès à votre espace client par e-mail, avec la date de livraison prévue.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 16px; max-width: 520px; font-size: 13px">
+<div style="border-top: 1px solid #1B1410; padding-top: 10px"><p style="margin: 0 0 4px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800; font-size: 11px">Vous</p><p style="margin: 0">Vous réglez la commande.</p></div>
+<div style="border-top: 1px solid #7A5230; padding-top: 10px"><p style="margin: 0 0 4px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800; font-size: 11px; color: #7A5230">Charley</p><p style="margin: 0">Je confirme la date de livraison.</p></div>
+</div>
+</div>
+<div class="frame" style="flex: 1 1 560px; min-width: 0"><div style="display: flex; gap: 16px; align-items: flex-start">
+<div class="card lift" style="width: 250px; padding: 20px; font-size: 13px">
+<p style="margin: 0 0 12px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800">Récapitulatif</p>
+<div style="display: flex; justify-content: space-between; padding: 6px 0">Offre Standard<span>690 €</span></div>
+<div style="display: flex; justify-content: space-between; padding: 6px 0">Taille gradée en plus<span>40 €</span></div>
+<div style="display: flex; justify-content: space-between; padding: 10px 0 14px; border-top: 1px solid #1B1410; margin-top: 6px; font-weight: 800">Total HT<span>730 €</span></div>
+<div style="border: 1px solid #DDD3C4; padding: 10px; font-size: 12px; color: #6B5D50">•••• •••• •••• 4242 · 08/28</div>
+<div style="margin-top: 12px; background: #1B1410; color: #F2EEE7; text-align: center; padding: 12px; font-size: 11px; letter-spacing: 0.16em; font-weight: 800">PAYER 730 € →</div>
+</div>
+<div class="card" style="width: 200px; padding: 16px; font-size: 12px; margin-top: 60px">
+<p style="font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #6B5D50; margin: 0 0 4px">E-mail · à l'instant</p>
+<p style="margin: 0 0 6px; font-weight: 800">Commande confirmée</p>
+<p style="margin: 0; color: #4A3D32">Facture jointe. Votre espace client est ouvert : suivez votre projet ici →</p>
+</div></div></div>
+</article><article id="etape-04" style="border-top: 1px solid #1B1410; padding: 64px 0; display: flex; flex-direction: row-reverse; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 420px; min-width: 0">
+<div style="display: flex; align-items: baseline; gap: 20px; margin-bottom: 16px"><span style="font-family: Unbounded, sans-serif; font-size: 56px; font-weight: 300; line-height: 1">04</span><span class="chip" style="border-color: #6B5D50; color: #6B5D50">20 min</span></div>
+<h2 style="margin: 0 0 16px; font-family: Unbounded, sans-serif; font-weight: 400; font-size: 34px; line-height: 1.1; text-transform: uppercase">Appel de cadrage</h2>
+<p style="margin: 0 0 28px; max-width: 480px">Un appel en visio pour fixer la taille de base, la gradation, les matières et l'atelier visé. Le compte rendu arrive dans votre espace.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 16px; max-width: 520px; font-size: 13px">
+<div style="border-top: 1px solid #1B1410; padding-top: 10px"><p style="margin: 0 0 4px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800; font-size: 11px">Vous</p><p style="margin: 0">Vous présentez votre pièce et vos contraintes.</p></div>
+<div style="border-top: 1px solid #7A5230; padding-top: 10px"><p style="margin: 0 0 4px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800; font-size: 11px; color: #7A5230">Charley</p><p style="margin: 0">Je pose les choix techniques et les note.</p></div>
+</div>
+</div>
+<div class="frame" style="flex: 1 1 560px; min-width: 0"><div style="display: flex; gap: 16px; align-items: center">
+<div class="card zoom" style="width: 200px; height: 300px"><img src="images/silhouette-nb.jpg" alt="Silhouette de référence étudiée pendant l'appel" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+<div class="card lift" style="width: 250px; padding: 20px; font-size: 13px">
+<p style="margin: 0 0 12px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800">Compte rendu · appel 20 min</p>
+<p style="margin: 0 0 8px">✓ Taille de base : 38</p>
+<p style="margin: 0 0 8px">✓ Gradation : 34 → 42, pas de 4 cm</p>
+<p style="margin: 0 0 8px">✓ Lien de taille intérieur ajouté</p>
+<p style="margin: 0 0 8px">✓ Atelier visé : petite série, 60 pièces</p>
+<p style="margin: 0; color: #7A5230">→ Fiche tissu à envoyer</p>
+</div></div></div>
+</article><article id="etape-05" style="border-top: 1px solid #1B1410; padding: 64px 0; display: flex; flex-direction: row; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 420px; min-width: 0">
+<div style="display: flex; align-items: baseline; gap: 20px; margin-bottom: 16px"><span style="font-family: Unbounded, sans-serif; font-size: 56px; font-weight: 300; line-height: 1">05</span><span class="chip" style="border-color: #6B5D50; color: #6B5D50">[2 à 3 jours]</span></div>
+<h2 style="margin: 0 0 16px; font-family: Unbounded, sans-serif; font-weight: 400; font-size: 34px; line-height: 1.1; text-transform: uppercase">Dessins techniques</h2>
+<p style="margin: 0 0 28px; max-width: 480px">Les vues à plat face et dos, et les vues de détail : poches, fermetures, finitions. C'est la base de tout le dossier.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 16px; max-width: 520px; font-size: 13px">
+<div style="border-top: 1px solid #1B1410; padding-top: 10px"><p style="margin: 0 0 4px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800; font-size: 11px">Vous</p><p style="margin: 0">Vous relisez les dessins.</p></div>
+<div style="border-top: 1px solid #7A5230; padding-top: 10px"><p style="margin: 0 0 4px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800; font-size: 11px; color: #7A5230">Charley</p><p style="margin: 0">Je dessine chaque vue à l'échelle.</p></div>
+</div>
+</div>
+<div class="frame" style="flex: 1 1 560px; min-width: 0"><div class="card lift" style="width: 505px; height: 288px; overflow: hidden"><div style="width: 1123px; height: 640px; transform: scale(0.45); transform-origin: top left"><iframe src="docs/Robe03Description.html" title="Aperçu du document" width="1123" height="640" loading="lazy" tabindex="-1" aria-hidden="true" scrolling="no" style="border: 0; display: block; pointer-events: none"></iframe></div></div></div>
+</article><article id="etape-06" style="border-top: 1px solid #1B1410; padding: 64px 0; display: flex; flex-direction: row-reverse; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 420px; min-width: 0">
+<div style="display: flex; align-items: baseline; gap: 20px; margin-bottom: 16px"><span style="font-family: Unbounded, sans-serif; font-size: 56px; font-weight: 300; line-height: 1">06</span><span class="chip" style="border-color: #6B5D50; color: #6B5D50">[24 h]</span></div>
+<h2 style="margin: 0 0 16px; font-family: Unbounded, sans-serif; font-weight: 400; font-size: 34px; line-height: 1.1; text-transform: uppercase">Valider dans l'espace client</h2>
+<p style="margin: 0 0 28px; max-width: 480px">À chaque livrable, vous validez en un clic ou demandez une correction. Vous voyez à tout moment l'étape en cours et la suivante.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 16px; max-width: 520px; font-size: 13px">
+<div style="border-top: 1px solid #1B1410; padding-top: 10px"><p style="margin: 0 0 4px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800; font-size: 11px">Vous</p><p style="margin: 0">Vous validez ou commentez.</p></div>
+<div style="border-top: 1px solid #7A5230; padding-top: 10px"><p style="margin: 0 0 4px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800; font-size: 11px; color: #7A5230">Charley</p><p style="margin: 0">Je corrige et je passe à l'étape suivante.</p></div>
+</div>
+</div>
+<div class="frame" style="flex: 1 1 560px; min-width: 0"><div class="card lift" style="width: 518px; height: 334px; overflow: hidden"><div style="width: 1440px; height: 3000px; transform: scale(0.36) translateY(-560px); transform-origin: top left"><iframe src="espace-client.html?apercu=1" title="Aperçu de l'espace client" width="1440" height="3000" loading="lazy" tabindex="-1" aria-hidden="true" scrolling="no" style="border: 0; display: block; pointer-events: none"></iframe></div></div></div>
+</article><article id="etape-07" style="border-top: 1px solid #1B1410; padding: 64px 0; display: flex; flex-direction: row; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 420px; min-width: 0">
+<div style="display: flex; align-items: baseline; gap: 20px; margin-bottom: 16px"><span style="font-family: Unbounded, sans-serif; font-size: 56px; font-weight: 300; line-height: 1">07</span><span class="chip" style="border-color: #6B5D50; color: #6B5D50">[2 jours]</span></div>
+<h2 style="margin: 0 0 16px; font-family: Unbounded, sans-serif; font-weight: 400; font-size: 34px; line-height: 1.1; text-transform: uppercase">Barème et gradation</h2>
+<p style="margin: 0 0 28px; max-width: 480px">Les points de mesure fléchés, les tolérances et les mesures de chaque taille, prêts à être contrôlés par l'atelier.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 16px; max-width: 520px; font-size: 13px">
+<div style="border-top: 1px solid #1B1410; padding-top: 10px"><p style="margin: 0 0 4px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800; font-size: 11px">Vous</p><p style="margin: 0">Vous vérifiez les mesures clés.</p></div>
+<div style="border-top: 1px solid #7A5230; padding-top: 10px"><p style="margin: 0 0 4px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800; font-size: 11px; color: #7A5230">Charley</p><p style="margin: 0">Je mesure, je gradue et je fixe les tolérances.</p></div>
+</div>
+</div>
+<div class="frame" style="flex: 1 1 560px; min-width: 0"><div class="card lift" style="width: 505px; height: 288px; overflow: hidden"><div style="width: 1123px; height: 640px; transform: scale(0.45); transform-origin: top left"><iframe src="docs/Robe05Mesures.html" title="Aperçu du document" width="1123" height="640" loading="lazy" tabindex="-1" aria-hidden="true" scrolling="no" style="border: 0; display: block; pointer-events: none"></iframe></div></div></div>
+</article><article id="etape-08" style="border-top: 1px solid #1B1410; padding: 64px 0; display: flex; flex-direction: row-reverse; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 420px; min-width: 0">
+<div style="display: flex; align-items: baseline; gap: 20px; margin-bottom: 16px"><span style="font-family: Unbounded, sans-serif; font-size: 56px; font-weight: 300; line-height: 1">08</span><span class="chip" style="border-color: #6B5D50; color: #6B5D50">[2 jours]</span></div>
+<h2 style="margin: 0 0 16px; font-family: Unbounded, sans-serif; font-weight: 400; font-size: 34px; line-height: 1.1; text-transform: uppercase">Nomenclature et montage</h2>
+<p style="margin: 0 0 28px; max-width: 480px">Tous les composants avec leurs références et consommations, puis l'ordre de montage et les types de coutures.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 16px; max-width: 520px; font-size: 13px">
+<div style="border-top: 1px solid #1B1410; padding-top: 10px"><p style="margin: 0 0 4px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800; font-size: 11px">Vous</p><p style="margin: 0">Vous confirmez les fournisseurs connus.</p></div>
+<div style="border-top: 1px solid #7A5230; padding-top: 10px"><p style="margin: 0 0 4px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800; font-size: 11px; color: #7A5230">Charley</p><p style="margin: 0">Je liste chaque composant et décris le montage.</p></div>
+</div>
+</div>
+<div class="frame" style="flex: 1 1 560px; min-width: 0"><div class="card lift" style="width: 505px; height: 288px; overflow: hidden"><div style="width: 1123px; height: 640px; transform: scale(0.45); transform-origin: top left"><iframe src="docs/Robe04Nomenclature.html" title="Aperçu du document" width="1123" height="640" loading="lazy" tabindex="-1" aria-hidden="true" scrolling="no" style="border: 0; display: block; pointer-events: none"></iframe></div></div></div>
+</article><article id="etape-09" style="border-top: 1px solid #1B1410; padding: 64px 0; display: flex; flex-direction: row; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 420px; min-width: 0">
+<div style="display: flex; align-items: baseline; gap: 20px; margin-bottom: 16px"><span style="font-family: Unbounded, sans-serif; font-size: 56px; font-weight: 300; line-height: 1">09</span><span class="chip" style="border-color: #6B5D50; color: #6B5D50">[1 à 2 jours]</span></div>
+<h2 style="margin: 0 0 16px; font-family: Unbounded, sans-serif; font-weight: 400; font-size: 34px; line-height: 1.1; text-transform: uppercase">Relecture et corrections</h2>
+<p style="margin: 0 0 28px; max-width: 480px">Vous relisez le dossier complet. Deux séries de corrections sont incluses dans l'offre Standard.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 16px; max-width: 520px; font-size: 13px">
+<div style="border-top: 1px solid #1B1410; padding-top: 10px"><p style="margin: 0 0 4px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800; font-size: 11px">Vous</p><p style="margin: 0">Vous annotez ce qui doit changer.</p></div>
+<div style="border-top: 1px solid #7A5230; padding-top: 10px"><p style="margin: 0 0 4px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800; font-size: 11px; color: #7A5230">Charley</p><p style="margin: 0">J'intègre vos retours et je vérifie la cohérence.</p></div>
+</div>
+</div>
+<div class="frame" style="flex: 1 1 560px; min-width: 0"><div class="card lift" style="width: 472px; height: 333px; overflow: hidden"><div style="width: 1123px; height: 794px; transform: scale(0.42); transform-origin: top left"><iframe src="docs/CommentairesProto.html" title="Aperçu du document" width="1123" height="794" loading="lazy" tabindex="-1" aria-hidden="true" scrolling="no" style="border: 0; display: block; pointer-events: none"></iframe></div></div></div>
+</article><article id="etape-10" style="border-top: 1px solid #1B1410; padding: 64px 0; display: flex; flex-direction: row-reverse; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 420px; min-width: 0">
+<div style="display: flex; align-items: baseline; gap: 20px; margin-bottom: 16px"><span style="font-family: Unbounded, sans-serif; font-size: 56px; font-weight: 300; line-height: 1">10</span><span class="chip" style="border-color: #6B5D50; color: #6B5D50">Jour J</span></div>
+<h2 style="margin: 0 0 16px; font-family: Unbounded, sans-serif; font-weight: 400; font-size: 34px; line-height: 1.1; text-transform: uppercase">Livraison du tech pack</h2>
+<p style="margin: 0 0 28px; max-width: 480px">Le dossier final, en PDF pour l'atelier et en Excel modifiable pour vous, en français et en anglais. Vous pouvez l'envoyer au fournisseur.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 16px; max-width: 520px; font-size: 13px">
+<div style="border-top: 1px solid #1B1410; padding-top: 10px"><p style="margin: 0 0 4px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800; font-size: 11px">Vous</p><p style="margin: 0">Vous téléchargez et envoyez à votre atelier.</p></div>
+<div style="border-top: 1px solid #7A5230; padding-top: 10px"><p style="margin: 0 0 4px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800; font-size: 11px; color: #7A5230">Charley</p><p style="margin: 0">Je reste disponible pour les questions de l'atelier.</p></div>
+</div>
+</div>
+<div class="frame" style="flex: 1 1 560px; min-width: 0"><div style="display: flex; flex-direction: column; align-items: center; gap: 16px"><div class="card lift" style="width: 472px; height: 269px; overflow: hidden"><div style="width: 1123px; height: 640px; transform: scale(0.42); transform-origin: top left"><iframe src="docs/Robe01Couverture.html" title="Aperçu du document" width="1123" height="640" loading="lazy" tabindex="-1" aria-hidden="true" scrolling="no" style="border: 0; display: block; pointer-events: none"></iframe></div></div><div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center"><span class="chip">PDF atelier</span><span class="chip">Excel modifiable</span><span class="chip">FR / EN</span></div></div></div>
+</article>
+</section>
+
+<section style="background: #2E1E14; color: #F2EEE7">
+<div style="max-width: 1280px; margin: 0 auto; padding: 96px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 40px">
+<div style="min-width: 0"><h2 style="margin: 0 0 16px; font-family: Unbounded, sans-serif; font-weight: 300; font-size: 52px; line-height: 1.05; text-transform: uppercase">Prêt à lancer<br>votre pièce ?</h2><p style="margin: 0; color: #CFC3B4">Comptez [10 jours ouvrés] entre le paiement et la livraison pour une offre Standard.</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a class="btn-light" href="commande.html" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; box-sizing: border-box; background: #F2EEE7; color: #1B1410; text-decoration: none; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800">Commander un dossier</a>
+<a href="offres.html" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; box-sizing: border-box; border: 1px solid #CFC3B4; color: #F2EEE7; text-decoration: none; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800">Voir les offres</a>
+</div>
+</div>
+</section>
+<section style="background: #1B1410; color: #F2EEE7">
+<div style="max-width: 1280px; margin: 0 auto; padding: 48px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px">
+<p style="margin: 0; font-family: Unbounded, sans-serif; font-size: 16px">[STUDIO]</p>
+<p style="margin: 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #CFC3B4">CGV | Mentions légales | Confidentialité</p>
+</div>
+</section>
+<div style="position: fixed; right: 16px; bottom: 16px; z-index: 50">
+<div class="assistant">
+
+<div style="font-family: Manrope, system-ui, sans-serif; color: #1B1410; font-size: 13px; line-height: 1.5; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; padding: 8px; box-sizing: border-box">
+<div class="as-panel" hidden>
+<section class="panel" aria-label="Assistant IA" style="width: 360px; background: #FFFFFF; border: 1px solid #1B1410; box-shadow: 0 18px 40px rgba(27,20,16,0.18); display: flex; flex-direction: column">
+<div style="background: #1B1410; color: #F2EEE7; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<div>
+<p style="margin: 0; font-family: Unbounded, sans-serif; font-size: 13px; text-transform: uppercase">Assistant [Studio]</p>
+<p style="margin: 2px 0 0; font-size: 11px; color: #CFC3B4">Assistant IA · répond en français et en anglais</p>
+</div>
+<button type="button" aria-label="Fermer l'assistant" data-action="toggle-assistant" style="background: transparent; border: 1px solid #6B5D50; color: #F2EEE7; width: 44px; height: 44px; cursor: pointer; font: inherit; font-size: 16px">✕</button>
+</div>
+<div style="padding: 16px; display: flex; flex-direction: column; gap: 10px; background: #F2EEE7">
+<p style="margin: 0; align-self: flex-start; background: #FFFFFF; border: 1px solid #DDD3C4; padding: 10px 12px; max-width: 85%">Bonjour, je réponds à vos questions sur les offres, les délais et le brief. Pour un devis, Charley vous répond en personne.</p>
+<p style="margin: 0; align-self: flex-end; background: #2E1E14; color: #F2EEE7; padding: 10px 12px; max-width: 85%">Je lance une veste doublée en 5 tailles. Quelle offre me faut-il ?</p>
+<p style="margin: 0; align-self: flex-start; background: #FFFFFF; border: 1px solid #DDD3C4; padding: 10px 12px; max-width: 85%">Pour une veste doublée, c'est l'offre <strong>Atelier</strong> (1 190 € HT) : dessins techniques, barème gradé jusqu'à 6 tailles, nomenclature avec doublure et entoilage, gamme de montage. Livraison sous 15 jours ouvrés.</p>
+<p style="margin: 0; align-self: flex-end; background: #2E1E14; color: #F2EEE7; padding: 10px 12px; max-width: 85%">J'ai déjà un patron, ça change quelque chose ?</p>
+<p style="margin: 0; align-self: flex-start; background: #FFFFFF; border: 1px solid #DDD3C4; padding: 10px 12px; max-width: 85%">Tant mieux : joignez-le au brief (PDF ou DXF). Il servira à vérifier les mesures. Voulez-vous réserver un appel de cadrage avec Charley ?</p>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px">
+<a href="commande.html" style="text-decoration: none; color: #1B1410; border: 1px solid #1B1410; padding: 6px 10px; font-size: 11px; font-weight: 600">Commander l'offre Atelier</a>
+<a href="commande.html" style="text-decoration: none; color: #1B1410; border: 1px solid #1B1410; padding: 6px 10px; font-size: 11px; font-weight: 600">Parler à Charley</a>
+<a href="offres.html" style="text-decoration: none; color: #1B1410; border: 1px solid #1B1410; padding: 6px 10px; font-size: 11px; font-weight: 600">Comparer les offres</a>
+</div>
+</div>
+<form style="display: flex; border-top: 1px solid #1B1410">
+<label style="flex: 1; display: flex"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden">Votre message</span><input type="text" placeholder="Écrivez votre question…" style="flex: 1; border: 0; padding: 14px 16px; font: inherit"></label>
+<button type="button" style="background: #1B1410; color: #F2EEE7; border: 0; padding: 0 18px; min-height: 48px; font: inherit; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 800; cursor: pointer">Envoyer</button>
+</form>
+<p style="margin: 0; padding: 8px 16px; font-size: 10px; color: #6B5D50; border-top: 1px solid #DDD3C4">Vous échangez avec une IA. Les prix et délais affichés sont confirmés à la commande.</p>
+</section>
+</div>
+<button type="button" data-action="toggle-assistant" aria-label="Ouvrir l'assistant" style="display: flex; align-items: center; gap: 10px; background: #1B1410; color: #F2EEE7; border: 0; border-radius: 28px; padding: 0 20px 0 16px; height: 56px; font: inherit; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 800; cursor: pointer; box-shadow: 0 10px 24px rgba(27,20,16,0.25)">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F2EEE7" stroke-width="1.6" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path><path d="M8 10h8M8 13h5"></path></svg>
+Une question ?
+</button>
+</div>
+</div>
+</div>
+</div>
+<script src="site.js"></script>
+</body>
+</html>

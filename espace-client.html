@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espace client · [Studio]</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;600&amp;family=Manrope:wght@400;600;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+.seg{height:6px;background:#DDD3C4}.seg.on{background:#1B1410}.seg.now{background:#7A5230}
+.tag{display:inline-block;padding:4px 10px;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;font-weight:800;white-space:nowrap}
+.step{transition:background-color 220ms var(--ease-out)}@media (hover:hover) and (pointer:fine){.step:hover{background-color:#F2EEE7}}
+a{color:#1B1410}a:hover{color:#7A5230}
+:root{--ease-out:cubic-bezier(0.23,1,0.32,1)}
+a,button,summary{transition:color 180ms var(--ease-out),background-color 180ms var(--ease-out),border-color 180ms var(--ease-out),transform 160ms var(--ease-out)}
+a:active,button:active{transform:scale(0.97)}
+:focus-visible{outline:2px solid #7A5230;outline-offset:3px}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.rise{animation:rise 720ms var(--ease-out) both}.d1{animation-delay:90ms}.d2{animation-delay:180ms}.d3{animation-delay:270ms}
+.lift{transition:transform 240ms var(--ease-out),box-shadow 240ms var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.lift:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(27,20,16,0.12)}.offre:hover{background-color:#E6DED2}}
+.offre{transition:background-color 220ms var(--ease-out)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+:root{--ease-out:cubic-bezier(0.23,1,0.32,1)}
+button{transition:background-color 180ms var(--ease-out),transform 160ms var(--ease-out)}
+button:active{transform:scale(0.97)}
+:focus-visible{outline:2px solid #7A5230;outline-offset:3px}
+@keyframes panelIn{from{opacity:0;transform:scale(0.96) translateY(8px)}to{opacity:1;transform:none}}
+.panel{transform-origin:bottom right;animation:panelIn 240ms var(--ease-out) both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+[hidden]{display:none!important}
+.assistant > div{padding:0!important}
+html{scroll-behavior:smooth}
+@media (max-width: 760px){h1{font-size:44px!important} h2{font-size:30px!important}}</style>
+</head>
+<body>
+<div style="background: #FFFFFF; color: #1B1410; font-family: Manrope, system-ui, sans-serif; font-size: 14px; line-height: 1.6; overflow: hidden">
+
+<header style="border-bottom: 1px solid #DDD3C4">
+<div style="max-width: 1280px; margin: 0 auto; padding: 20px 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase">
+<a href="index.html" style="font-family: Unbounded, sans-serif; font-size: 16px; letter-spacing: 0.04em; text-decoration: none">[STUDIO]</a>
+<nav aria-label="Espace client" style="display: flex; flex-wrap: wrap; gap: 32px">
+<a href="#suivi" style="text-decoration: none; font-weight: 800">Mon projet</a>
+<a href="#documents" style="text-decoration: none">Documents</a>
+<a href="#messages" style="text-decoration: none">Messages</a>
+<a href="#commande" style="text-decoration: none">Factures</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 16px">
+<span><a href="#fr" style="text-decoration: none; font-weight: 800">FR</a> | <a href="#en" style="text-decoration: none; color: #6B5D50">EN</a></span>
+<span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 50%; background: #2E1E14; color: #F2EEE7; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; letter-spacing: 0.04em">LM</span>
+<a href="index.html" style="text-decoration: none; color: #6B5D50">Se déconnecter</a>
+</div>
+</div>
+</header>
+
+<section id="suivi" style="background: #F2EEE7">
+<div style="max-width: 1280px; margin: 0 auto; padding: 56px 40px 64px">
+<p style="margin: 0 0 24px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #6B5D50">Bonjour Léa · Mes projets / FSS9-WDR001</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 32px">
+<div style="min-width: 0">
+<p style="margin: 0 0 12px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800">Projet FSS9-WDR001 · Offre Standard</p>
+<h1 class="rise" style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 300; font-size: 64px; line-height: 1; text-transform: uppercase">Robe<br>portefeuille</h1>
+</div>
+<p class="rise d2" style="margin: 0; max-width: 520px; font-size: 13px; line-height: 1.9; letter-spacing: 0.1em; text-transform: uppercase"><strong>Payée</strong> le 2 déc. | <strong>Livraison prévue</strong> le [16 déc.] | <strong>Corrections</strong> 2 sur 2 restantes | <strong>Interlocutrice</strong> Charley</p>
+</div>
+<div style="margin-top: 48px">
+<div style="display: flex; justify-content: space-between; gap: 16px; margin-bottom: 12px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase"><span><strong>Étape 3 sur 7</strong> · Dessins techniques</span><span style="color: #6B5D50">Environ 35 %</span></div>
+<div role="img" aria-label="Avancement : étape 3 sur 7" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px"><div class="seg on"></div><div class="seg on"></div><div class="seg now"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div></div>
+</div>
+</div>
+</section>
+
+<section id="valider" style="background: #2E1E14; color: #F2EEE7">
+<div style="max-width: 1280px; margin: 0 auto; padding: 64px 40px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 0 1 560px; min-width: 0">
+<div class="lift" style="width: 505px; max-width: 100%; height: 288px; overflow: hidden; background: #FFFFFF"><div style="width: 1123px; height: 640px; transform: scale(0.45); transform-origin: top left"><iframe src="docs/Robe03Description.html" title="Aperçu du document" width="1123" height="640" loading="lazy" tabindex="-1" aria-hidden="true" scrolling="no" style="border: 0; display: block; pointer-events: none"></iframe></div></div>
+<p style="margin: 12px 0 0; font-size: 12px; color: #CFC3B4">Aperçu · Dessins techniques v1, 5 déc.</p>
+</div>
+<div style="flex: 1 1 380px; min-width: 0">
+<p style="margin: 0 0 16px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800; color: #CFC3B4">Action requise</p>
+<div data-show="pending">
+<h2 style="margin: 0 0 16px; font-family: Unbounded, sans-serif; font-weight: 400; font-size: 36px; line-height: 1.1; text-transform: uppercase">Vos dessins techniques sont prêts</h2>
+<p style="margin: 0 0 28px; color: #CFC3B4; max-width: 460px">Vérifiez les vues face, dos et détails. Dès votre validation, je commence le barème de mesures. Une remarque ? Demandez une correction : il vous en reste 2.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<button type="button" data-action="validate" style="min-height: 48px; padding: 0 24px; background: #F2EEE7; color: #1B1410; border: 0; font: inherit; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800; cursor: pointer">Valider les dessins</button>
+<a href="#messages" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; box-sizing: border-box; border: 1px solid #CFC3B4; color: #F2EEE7; text-decoration: none; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800">Demander une correction</a>
+</div>
+</div>
+<div data-show="done" hidden>
+<h2 class="rise" style="margin: 0 0 16px; font-family: Unbounded, sans-serif; font-weight: 400; font-size: 36px; line-height: 1.1; text-transform: uppercase">Merci, c'est validé</h2>
+<p style="margin: 0 0 28px; color: #CFC3B4; max-width: 460px">Le barème de mesures démarre demain. Vous recevrez un e-mail dès qu'il sera prêt à relire ici.</p>
+<button type="button" data-action="undo" style="min-height: 44px; padding: 0; background: transparent; color: #CFC3B4; border: 0; font: inherit; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer; text-decoration: underline">Annuler</button>
+</div>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 96px 40px 64px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 32px">
+<h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 400; font-size: 48px; line-height: 1; text-transform: uppercase">Suivi du projet</h2>
+<p style="margin: 0; max-width: 380px; font-size: 13px; color: #6B5D50">Un e-mail vous prévient à chaque étape terminée. Les dates entre crochets sont prévisionnelles.</p>
+</div>
+<ol style="margin: 0; padding: 0; list-style: none; border-bottom: 1px solid #DDD3C4">
+<li class="step" style="border-top: 1px solid #DDD3C4; padding: 24px 16px; display: grid; grid-template-columns: 64px minmax(0, 1fr) 110px 170px; gap: 24px; align-items: baseline"><span style="font-family: Unbounded, sans-serif; font-size: 28px; font-weight: 300; color: #1B1410">01</span><div><p style="margin: 0 0 4px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800">Commande et paiement</p><p style="margin: 0; color: #4A3D32">Brief reçu, paiement confirmé, facture disponible.</p></div><span style="font-size: 13px; color: #6B5D50">2 déc.</span><span style="justify-self: end"><span class="tag" style="background: #1B1410; color: #F2EEE7">✓ Terminé</span></span></li><li class="step" style="border-top: 1px solid #DDD3C4; padding: 24px 16px; display: grid; grid-template-columns: 64px minmax(0, 1fr) 110px 170px; gap: 24px; align-items: baseline"><span style="font-family: Unbounded, sans-serif; font-size: 28px; font-weight: 300; color: #1B1410">02</span><div><p style="margin: 0 0 4px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800">Cadrage</p><p style="margin: 0; color: #4A3D32">Appel de 20 min : matières, taille de base, tailles visées. Compte rendu dans vos documents.</p></div><span style="font-size: 13px; color: #6B5D50">3 déc.</span><span style="justify-self: end"><span class="tag" style="background: #1B1410; color: #F2EEE7">✓ Terminé</span></span></li><li class="step" style="background: #F2EEE7; border-top: 1px solid #DDD3C4; padding: 24px 16px; display: grid; grid-template-columns: 64px minmax(0, 1fr) 110px 170px; gap: 24px; align-items: baseline"><span style="font-family: Unbounded, sans-serif; font-size: 28px; font-weight: 300; color: #7A5230">03</span><div><p style="margin: 0 0 4px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800">Dessins techniques</p><p style="margin: 0; color: #4A3D32">Face, dos et vues de détail. En attente de votre validation.</p></div><span style="font-size: 13px; color: #6B5D50">5 déc.</span><span style="justify-self: end"><span class="tag" style="background: #7A5230; color: #FFFFFF">Votre validation</span></span></li><li class="step" style="border-top: 1px solid #DDD3C4; padding: 24px 16px; display: grid; grid-template-columns: 64px minmax(0, 1fr) 110px 170px; gap: 24px; align-items: baseline"><span style="font-family: Unbounded, sans-serif; font-size: 28px; font-weight: 300; color: #6B5D50">04</span><div><p style="margin: 0 0 4px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800">Barème et gradation</p><p style="margin: 0; color: #4A3D32">Points de mesure, tolérances, gradation sur 5 tailles.</p></div><span style="font-size: 13px; color: #6B5D50">[9 déc.]</span><span style="justify-self: end"><span class="tag" style="border: 1px solid #DDD3C4; color: #6B5D50">À venir</span></span></li><li class="step" style="border-top: 1px solid #DDD3C4; padding: 24px 16px; display: grid; grid-template-columns: 64px minmax(0, 1fr) 110px 170px; gap: 24px; align-items: baseline"><span style="font-family: Unbounded, sans-serif; font-size: 28px; font-weight: 300; color: #6B5D50">05</span><div><p style="margin: 0 0 4px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800">Nomenclature</p><p style="margin: 0; color: #4A3D32">Tissus, entoilage, fournitures, fils, étiquettes, avec références et consommations.</p></div><span style="font-size: 13px; color: #6B5D50">[11 déc.]</span><span style="justify-self: end"><span class="tag" style="border: 1px solid #DDD3C4; color: #6B5D50">À venir</span></span></li><li class="step" style="border-top: 1px solid #DDD3C4; padding: 24px 16px; display: grid; grid-template-columns: 64px minmax(0, 1fr) 110px 170px; gap: 24px; align-items: baseline"><span style="font-family: Unbounded, sans-serif; font-size: 28px; font-weight: 300; color: #6B5D50">06</span><div><p style="margin: 0 0 4px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800">Gamme de montage et relecture</p><p style="margin: 0; color: #4A3D32">Ordre de montage, types de coutures, puis vos corrections (2 séries incluses).</p></div><span style="font-size: 13px; color: #6B5D50">[13 déc.]</span><span style="justify-self: end"><span class="tag" style="border: 1px solid #DDD3C4; color: #6B5D50">À venir</span></span></li><li class="step" style="border-top: 1px solid #DDD3C4; padding: 24px 16px; display: grid; grid-template-columns: 64px minmax(0, 1fr) 110px 170px; gap: 24px; align-items: baseline"><span style="font-family: Unbounded, sans-serif; font-size: 28px; font-weight: 300; color: #6B5D50">07</span><div><p style="margin: 0 0 4px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800">Livraison du tech pack</p><p style="margin: 0; color: #4A3D32">Dossier final en PDF pour l'atelier et en Excel modifiable, FR et EN.</p></div><span style="font-size: 13px; color: #6B5D50">[16 déc.]</span><span style="justify-self: end"><span class="tag" style="border: 1px solid #DDD3C4; color: #6B5D50">À venir</span></span></li>
+</ol>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 32px 40px 96px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); gap: 64px">
+<div id="documents">
+<h2 style="margin: 0 0 20px; font-family: Unbounded, sans-serif; font-weight: 400; font-size: 28px; text-transform: uppercase">Documents</h2>
+<ul style="margin: 0; padding: 0; list-style: none; border-bottom: 1px solid #DDD3C4">
+<li style="border-top: 1px solid #DDD3C4; padding: 16px 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px"><div style="min-width: 0"><p style="margin: 0; font-weight: 600">Compte rendu de cadrage</p><p style="margin: 2px 0 0; font-size: 12px; color: #6B5D50">PDF · v1 · 3 déc.</p></div><a href="#telecharger" style="font-weight: 800; text-decoration: none">Télécharger ↓</a></li><li style="border-top: 1px solid #DDD3C4; padding: 16px 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px"><div style="min-width: 0"><p style="margin: 0; font-weight: 600">Dessins techniques face, dos, détails</p><p style="margin: 2px 0 0; font-size: 12px; color: #6B5D50">PDF · v1 · 5 déc.</p></div><a href="#valider" style="font-weight: 800; color: #7A5230; text-decoration: none">Ouvrir →</a></li><li style="border-top: 1px solid #DDD3C4; padding: 16px 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px"><div style="min-width: 0"><p style="margin: 0; font-weight: 600">Barème de mesures et gradation</p><p style="margin: 2px 0 0; font-size: 12px; color: #6B5D50">Excel · PDF · [9 déc.]</p></div><span style="color: #6B5D50">Prévu</span></li><li style="border-top: 1px solid #DDD3C4; padding: 16px 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px"><div style="min-width: 0"><p style="margin: 0; font-weight: 600">Nomenclature</p><p style="margin: 2px 0 0; font-size: 12px; color: #6B5D50">Excel · PDF · [11 déc.]</p></div><span style="color: #6B5D50">Prévu</span></li><li style="border-top: 1px solid #DDD3C4; padding: 16px 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px"><div style="min-width: 0"><p style="margin: 0; font-weight: 600">Tech pack complet FR / EN</p><p style="margin: 2px 0 0; font-size: 12px; color: #6B5D50">PDF · Excel · [16 déc.]</p></div><span style="color: #6B5D50">Prévu</span></li>
+</ul>
+<p style="margin: 28px 0 12px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800">Vos fichiers envoyés</p>
+<ul style="margin: 0; padding: 0; list-style: none; font-size: 13px">
+<li style="padding: 6px 0">croquis_robe_portefeuille.pdf · 2 déc.</li>
+<li style="padding: 6px 0">photos_reference.zip · 2 déc.</li>
+<li style="padding: 6px 0">fiche_tissu_crepe_viscose.pdf · 3 déc.</li>
+</ul>
+<a href="#ajouter" style="display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; font-weight: 800; text-decoration: none">+ Ajouter un fichier</a>
+</div>
+<div id="messages" style="display: flex; flex-direction: column">
+<h2 style="margin: 0 0 20px; font-family: Unbounded, sans-serif; font-weight: 400; font-size: 28px; text-transform: uppercase">Messages</h2>
+<div style="border: 1px solid #DDD3C4; padding: 24px; display: flex; flex-direction: column; gap: 16px; flex: 1">
+<div style="align-self: flex-start; max-width: 85%; background: #F2EEE7; padding: 14px 16px"><p style="margin: 0 0 4px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #6B5D50">Charley · 3 déc.</p><p style="margin: 0">Merci pour l'appel. Je pars sur un 38 en taille de base et une gradation du 34 au 42. Le compte rendu est dans vos documents.</p></div>
+<div style="align-self: flex-end; max-width: 85%; background: #1B1410; color: #F2EEE7; padding: 14px 16px"><p style="margin: 0 0 4px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #CFC3B4">Vous · 3 déc.</p><p style="margin: 0">Parfait. Je vous envoie la fiche du crêpe de viscose dès que le fournisseur me la transmet.</p></div>
+<div style="align-self: flex-start; max-width: 85%; background: #F2EEE7; padding: 14px 16px"><p style="margin: 0 0 4px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #6B5D50">Charley · 5 déc.</p><p style="margin: 0">Les dessins techniques sont en ligne. J'ai ajouté une vue du lien de taille intérieur : dites-moi si la longueur vous convient.</p></div>
+<div style="margin-top: auto; display: flex; gap: 8px; border-top: 1px solid #DDD3C4; padding-top: 16px">
+<label for="msg" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Votre message</label>
+<input id="msg" placeholder="Écrire à Charley…" style="flex: 1; min-width: 0; min-height: 48px; padding: 0 14px; border: 1px solid #DDD3C4; font: inherit; background: #FFFFFF">
+<button type="button" style="min-height: 48px; padding: 0 20px; background: #1B1410; color: #F2EEE7; border: 0; font: inherit; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800; cursor: pointer">Envoyer</button>
+</div>
+</div>
+</div>
+</section>
+
+<section id="commande" style="background: #F2EEE7">
+<div style="max-width: 1280px; margin: 0 auto; padding: 80px 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 48px">
+<div><p style="margin: 0 0 16px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800">Votre commande</p><p style="margin: 0; font-size: 13px; line-height: 2"><strong>Offre Standard</strong> · robe, 1 pièce<br>Option : taille gradée supplémentaire<br>Payé : <strong>[730 €] HT</strong> le 2 déc.</p><a href="#facture" style="display: inline-flex; align-items: center; min-height: 44px; font-weight: 800; text-decoration: none">Facture PDF ↓</a></div>
+<div><p style="margin: 0 0 16px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800">Rendez-vous</p><p style="margin: 0; font-size: 13px; line-height: 2">Cadrage fait le 3 déc. (20 min)<br>Point d'étape possible avant la livraison</p><a href="#rdv" style="display: inline-flex; align-items: center; min-height: 44px; font-weight: 800; text-decoration: none">Réserver un appel →</a></div>
+<div><p style="margin: 0 0 16px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800">Après la livraison</p><p style="margin: 0; font-size: 13px; line-height: 2">Vos fichiers restent ici [12 mois]<br>Commentaires proto après essayage : en option</p><a href="offres.html" style="display: inline-flex; align-items: center; min-height: 44px; font-weight: 800; text-decoration: none">Commander une autre pièce →</a></div>
+</div>
+</section>
+
+<section style="background: #1B1410; color: #F2EEE7">
+<div style="max-width: 1280px; margin: 0 auto; padding: 48px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px">
+<p style="margin: 0; font-family: Unbounded, sans-serif; font-size: 16px">[STUDIO]</p>
+<p style="margin: 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #CFC3B4">CGV | Mentions légales | Confidentialité</p>
+</div>
+</section>
+<div style="position: fixed; right: 16px; bottom: 16px; z-index: 50">
+<div class="assistant">
+
+<div style="font-family: Manrope, system-ui, sans-serif; color: #1B1410; font-size: 13px; line-height: 1.5; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; padding: 8px; box-sizing: border-box">
+<div class="as-panel" hidden>
+<section class="panel" aria-label="Assistant IA" style="width: 360px; background: #FFFFFF; border: 1px solid #1B1410; box-shadow: 0 18px 40px rgba(27,20,16,0.18); display: flex; flex-direction: column">
+<div style="background: #1B1410; color: #F2EEE7; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<div>
+<p style="margin: 0; font-family: Unbounded, sans-serif; font-size: 13px; text-transform: uppercase">Assistant [Studio]</p>
+<p style="margin: 2px 0 0; font-size: 11px; color: #CFC3B4">Assistant IA · répond en français et en anglais</p>
+</div>
+<button type="button" aria-label="Fermer l'assistant" data-action="toggle-assistant" style="background: transparent; border: 1px solid #6B5D50; color: #F2EEE7; width: 44px; height: 44px; cursor: pointer; font: inherit; font-size: 16px">✕</button>
+</div>
+<div style="padding: 16px; display: flex; flex-direction: column; gap: 10px; background: #F2EEE7">
+<p style="margin: 0; align-self: flex-start; background: #FFFFFF; border: 1px solid #DDD3C4; padding: 10px 12px; max-width: 85%">Bonjour, je réponds à vos questions sur les offres, les délais et le brief. Pour un devis, Charley vous répond en personne.</p>
+<p style="margin: 0; align-self: flex-end; background: #2E1E14; color: #F2EEE7; padding: 10px 12px; max-width: 85%">Je lance une veste doublée en 5 tailles. Quelle offre me faut-il ?</p>
+<p style="margin: 0; align-self: flex-start; background: #FFFFFF; border: 1px solid #DDD3C4; padding: 10px 12px; max-width: 85%">Pour une veste doublée, c'est l'offre <strong>Atelier</strong> (1 190 € HT) : dessins techniques, barème gradé jusqu'à 6 tailles, nomenclature avec doublure et entoilage, gamme de montage. Livraison sous 15 jours ouvrés.</p>
+<p style="margin: 0; align-self: flex-end; background: #2E1E14; color: #F2EEE7; padding: 10px 12px; max-width: 85%">J'ai déjà un patron, ça change quelque chose ?</p>
+<p style="margin: 0; align-self: flex-start; background: #FFFFFF; border: 1px solid #DDD3C4; padding: 10px 12px; max-width: 85%">Tant mieux : joignez-le au brief (PDF ou DXF). Il servira à vérifier les mesures. Voulez-vous réserver un appel de cadrage avec Charley ?</p>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px">
+<a href="commande.html" style="text-decoration: none; color: #1B1410; border: 1px solid #1B1410; padding: 6px 10px; font-size: 11px; font-weight: 600">Commander l'offre Atelier</a>
+<a href="commande.html" style="text-decoration: none; color: #1B1410; border: 1px solid #1B1410; padding: 6px 10px; font-size: 11px; font-weight: 600">Parler à Charley</a>
+<a href="offres.html" style="text-decoration: none; color: #1B1410; border: 1px solid #1B1410; padding: 6px 10px; font-size: 11px; font-weight: 600">Comparer les offres</a>
+</div>
+</div>
+<form style="display: flex; border-top: 1px solid #1B1410">
+<label style="flex: 1; display: flex"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden">Votre message</span><input type="text" placeholder="Écrivez votre question…" style="flex: 1; border: 0; padding: 14px 16px; font: inherit"></label>
+<button type="button" style="background: #1B1410; color: #F2EEE7; border: 0; padding: 0 18px; min-height: 48px; font: inherit; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 800; cursor: pointer">Envoyer</button>
+</form>
+<p style="margin: 0; padding: 8px 16px; font-size: 10px; color: #6B5D50; border-top: 1px solid #DDD3C4">Vous échangez avec une IA. Les prix et délais affichés sont confirmés à la commande.</p>
+</section>
+</div>
+<button type="button" data-action="toggle-assistant" aria-label="Ouvrir l'assistant" style="display: flex; align-items: center; gap: 10px; background: #1B1410; color: #F2EEE7; border: 0; border-radius: 28px; padding: 0 20px 0 16px; height: 56px; font: inherit; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 800; cursor: pointer; box-shadow: 0 10px 24px rgba(27,20,16,0.25)">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F2EEE7" stroke-width="1.6" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path><path d="M8 10h8M8 13h5"></path></svg>
+Une question ?
+</button>
+</div>
+</div>
+</div>
+</div>
+<script src="site.js"></script>
+</body>
+</html>
