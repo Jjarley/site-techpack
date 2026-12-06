@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;600&amp;family=Manrope:wght@400;600;800&amp;display=swap" rel="stylesheet">
 <style>
+@media (max-width:700px){.est-detail{display:none}.est-recap{display:block;font-size:11px;letter-spacing:0.06em}.float-asst{bottom:112px!important}.to-top{bottom:184px!important}}
 body{margin:0;background:#FFFFFF}
 a{color:#1B1410}a:hover{color:#7A5230}
 :root{--ease-out:cubic-bezier(0.23,1,0.32,1)}
@@ -46,7 +47,7 @@ html{scroll-behavior:smooth}
 @media (max-width: 760px){h1{font-size:44px!important} h2{font-size:30px!important}}</style>
 </head>
 <body>
-<div id="haut" style="background: #FFFFFF; color: #1B1410; font-family: Manrope, system-ui, sans-serif; font-size: 14px; line-height: 1.6; overflow: hidden">
+<div id="haut" style="background: #FFFFFF; color: #1B1410; font-family: Manrope, system-ui, sans-serif; font-size: 14px; line-height: 1.6; overflow: clip">
 
 <header style="max-width: 1280px; margin: 0 auto; padding: 24px 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase">
 <a href="index.html" style="font-family: Unbounded, sans-serif; font-size: 16px; letter-spacing: 0.04em; text-decoration: none">[STUDIO]</a>
@@ -67,6 +68,7 @@ html{scroll-behavior:smooth}
 <div style="position: relative; display: flex; flex-wrap: wrap; gap: 56px; max-width: 760px">
 <p style="margin: 0; flex: 1 1 200px; font-size: 13px">Choisissez votre offre et décrivez votre pièce. Vous recevez un devis gratuit sous 48 h. Vous payez en ligne seulement après l'avoir accepté.</p>
 <form novalidate style="flex: 999 1 420px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-direction: column; gap: 22px">
 <p style="margin: 0; font-size: 12px; color: #6B5D50"><span style="color: #9A3B24">*</span> Champs obligatoires</p>
 <fieldset style="border: 0; padding: 0; margin: 0">
 <legend style="font-family: Unbounded, sans-serif; font-size: 18px; text-transform: uppercase; margin-bottom: 12px">1. Offre<span style="color: #9A3B24" aria-hidden="true"> *</span></legend>
@@ -125,8 +127,10 @@ html{scroll-behavior:smooth}
 <label style="display: flex; flex-direction: column; gap: 4px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 800"><span>Nom et marque<span style="color: #9A3B24" aria-hidden="true"> *</span></span><input type="text" placeholder="Ex. Léa M., Maison Ondine" data-req="nom" aria-required="true" aria-describedby="err-nom" style="border: 0; border-bottom: 1px solid #1B1410; padding: 8px 0; font: inherit; font-weight: 400; text-transform: none; letter-spacing: 0 padding: 8px 0; font: inherit; font-weight: 400; text-transform: none; letter-spacing: 0"><span id="err-nom" role="alert" style="font-size: 12px; font-weight: 600; letter-spacing: 0; text-transform: none; color: #9A3B24; min-height: 0"></span></label>
 <label style="display: flex; flex-direction: column; gap: 4px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 800"><span>E-mail<span style="color: #9A3B24" aria-hidden="true"> *</span></span><input type="email" placeholder="vous@marque.com" data-req="email" aria-required="true" aria-describedby="err-email" style="border: 0; border-bottom: 1px solid #1B1410; padding: 8px 0; font: inherit; font-weight: 400; text-transform: none; letter-spacing: 0 padding: 8px 0; font: inherit; font-weight: 400; text-transform: none; letter-spacing: 0"><span id="err-email" role="alert" style="font-size: 12px; font-weight: 600; letter-spacing: 0; text-transform: none; color: #9A3B24; min-height: 0"></span></label>
 </div>
-<div style="display: flex; justify-content: space-between; border-top: 1px solid #1B1410; border-bottom: 1px solid #1B1410; padding: 12px 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase"><span>Estimation · <span id="recap">Standard · 1 modèle · 621 € HT (−10 % inclus)</span></span><strong id="ttc">745 € TTC</strong></div>
-<p style="margin: 8px 0 0; font-size: 12px; color: #6B5D50">Estimation indicative. Le prix définitif figure dans votre devis.</p>
+</fieldset>
+<div id="estimation" aria-live="polite" style="position: sticky; bottom: 0; z-index: 4; background: #FFFFFF; border-top: 2px solid #1B1410; box-shadow: 0 -10px 18px -14px rgba(27, 20, 16, 0.45); padding: 10px 0 12px"><div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase"><span>Estimation<span class="est-recap"> · <span id="recap">Standard · 1 modèle · 621 € HT (−10 % inclus)</span></span></span><strong style="font-family: Unbounded, sans-serif; font-size: 15px; letter-spacing: 0.02em" id="ttc">745 € TTC</strong></div><p class="est-detail" style="margin: 4px 0 0; font-size: 12px; line-height: 1.45; color: #6B5D50"><span id="detail">Standard 690 € · −10 % 1re commande −69 € · montants HT. Estimation indicative, le prix définitif figure dans votre devis.</span></p></div>
+</div>
+<div>
 <div data-show="pending">
 <div style="display: flex; align-items: flex-start; gap: 10px; margin-top: 18px">
 <button type="button" role="checkbox" id="cgv" aria-checked="false" aria-labelledby="cgv-label" data-action="cgv" style="flex: none; width: 18px; height: 18px; margin-top: 1px; display: flex; align-items: center; justify-content: center; padding: 0; border: 1.5px solid #1B1410; font: inherit; font-size: 12px; line-height: 1; font-weight: 800; cursor: pointer; background: #FFFFFF; color: #1B1410"></button>
@@ -145,7 +149,7 @@ html{scroll-behavior:smooth}
 <a href="espace-client.html" style="color: #F2EEE7; font-size: 12px; font-weight: 800; text-decoration: underline">Voir un exemple d'espace client →</a>
 </div>
 </div>
-</fieldset>
+</div>
 </form>
 </div>
 </section>
@@ -221,7 +225,7 @@ html{scroll-behavior:smooth}
 </div>
 
 </div>
-<div style="position: fixed; right: 16px; bottom: 16px; z-index: 50">
+<div class="float-asst" style="position: fixed; right: 16px; bottom: 16px; z-index: 50">
 <div class="assistant">
 
 <div style="font-family: Manrope, system-ui, sans-serif; color: #1B1410; font-size: 13px; line-height: 1.5; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; padding: 8px; box-sizing: border-box">
