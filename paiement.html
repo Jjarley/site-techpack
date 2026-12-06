@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paiement · [Studio]</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;600&amp;family=Manrope:wght@400;600;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}[hidden]{display:none!important}
+:root{--ink:#1B1410;--cream:#F2EEE7;--brown:#7A5230;--line:#DDD3C4;--mute:#6B5D50;--red:#9A3B24;--ease-out:cubic-bezier(0.23,1,0.32,1)}
+.root{background:var(--cream);color:var(--ink);font-family:Manrope,system-ui,sans-serif;font-size:14px;line-height:1.55;min-height:100vh}
+a{color:var(--ink)}:focus-visible{outline:2px solid var(--brown);outline-offset:3px}
+.top{background:var(--ink);color:var(--cream)}.top div{max-width:1120px;margin:0 auto;padding:16px 32px;display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.top a{color:#CFC3B4;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:48px 32px 80px}
+.lbl{margin:0;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--mute)}
+h1{margin:0;font-family:Unbounded,sans-serif;font-weight:300;font-size:64px;line-height:1;text-transform:uppercase}
+.intro{max-width:60ch;margin:14px 0 32px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:1fr}h1{font-size:40px}.wrap{padding:28px 16px 64px}}
+.card{background:#fff;border:1px solid var(--line);padding:28px}
+.card h2{margin:6px 0 2px;font-family:Unbounded,sans-serif;font-weight:400;font-size:24px;text-transform:uppercase}
+.sub{margin:0;font-size:13px;color:var(--mute)}
+.lines{margin-top:18px;border-top:1px solid var(--ink)}
+.ln{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px;font-variant-numeric:tabular-nums}
+.ln.strong{font-weight:800}.ln.total{font-family:Unbounded,sans-serif;font-size:18px;border-bottom:1px solid var(--ink);padding:12px 0}
+.opts{display:flex;flex-direction:column;gap:10px;margin:16px 0}
+.opt{display:grid;grid-template-columns:1fr auto;gap:2px 12px;text-align:left;border:1px solid var(--line);background:#fff;padding:14px 16px;font:inherit;cursor:pointer;transition:border-color 180ms var(--ease-out),background-color 180ms var(--ease-out)}
+.opt .o1{font-weight:800;display:flex;align-items:center;gap:10px}.opt .o2{font-family:Unbounded,sans-serif;font-size:16px;text-align:right}.opt .o3{grid-column:1 / -1;font-size:12px;color:var(--mute);padding-left:26px}
+.rad{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--ink);display:inline-block;box-sizing:border-box}
+.hyp{color:var(--brown)}
+.sched{background:var(--cream);padding:14px 16px;margin-bottom:14px}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:12px}.chk p{margin:0;font-size:12px}
+.box{flex:none;width:18px;height:18px;margin-top:1px;padding:0;border:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center;font:inherit;font-size:12px;line-height:1;cursor:pointer}
+.pay{display:block;width:100%;min-height:54px;background:var(--ink);color:#fff;border:0;font:inherit;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;cursor:pointer}
+.err{margin:6px 0 0;font-size:12px;color:var(--red);min-height:1em}
+.secure{margin:8px 0 0;font-size:12px;color:var(--mute)}
+.done{background:#2E1E14;color:var(--cream);padding:32px;max-width:640px}
+.done h2{margin:6px 0 10px;font-family:Unbounded,sans-serif;font-weight:400;font-size:26px;text-transform:uppercase}
+.done a{color:var(--cream);font-weight:800}
+.demo{margin:28px 0 0;font-size:12px;color:var(--mute);border-top:1px solid var(--line);padding-top:12px}
+.locked{background:#fff;border:1px solid var(--line);padding:32px;max-width:560px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="root">
+<header class="top"><div><span style="font-family:Unbounded,sans-serif;font-size:16px;letter-spacing:.04em">[STUDIO]</span><span>🔒 Paiement sécurisé</span><a href="index.html">Retour au site</a></div></header>
+<div id="locked" hidden><main class="wrap"><p class="lbl" style="margin-bottom:8px">Paiement</p><h1>Lien personnel</h1><div class="locked" style="margin-top:24px"><p style="margin:0 0 10px">Cette page s'ouvre uniquement avec le lien personnel que vous recevez par e-mail après avoir accepté votre devis.</p><p class="sub" style="margin:0 0 16px">Pas encore de devis ? La demande est gratuite et sans engagement.</p><a href="commande.html" style="font-weight:800">Demander un devis →</a></div></main></div>
+<div id="page">
+<main class="wrap">
+<p class="lbl" style="margin-bottom:8px">Étape 3 · Accepter et payer</p>
+<h1>Paiement</h1>
+<p class="intro">Votre devis est accepté. Choisissez comment régler : votre projet démarre dès le paiement, et votre espace client s'ouvre aussitôt.</p>
+<div id="form-part">
+<div class="grid">
+<section class="card" aria-labelledby="recap-t">
+<p class="lbl">Devis D-2026-014 · accepté le 06/12/2026</p>
+<h2 id="recap-t">Maison Ondine</h2>
+<p class="sub">Léa M. · lea@ondine-exemple.fr</p>
+<div class="lines">
+<div class="ln"><span>Robe portefeuille · offre Standard · 1 modèle</span><span>690,00 €</span></div>
+<div class="ln"><span>Offre de bienvenue · 1re commande −10 %</span><span>−69,00 €</span></div>
+<div class="ln strong"><span>Total HT</span><span>621,00 €</span></div>
+<div class="ln"><span>TVA 20 %</span><span>124,20 €</span></div>
+<div class="ln total"><span>Total TTC</span><span>745,20 €</span></div>
+</div>
+<p class="sub" style="margin-top:14px">Livraison du tech pack sous 10 jours ouvrés après le paiement. Fichiers PDF et Excel, en français.</p>
+<p class="sub">Lancement prévu chez votre fournisseur : mars 2027.</p>
+</section>
+<section class="card" aria-labelledby="pay-t">
+<h2 id="pay-t" style="font-size:20px">Mode de paiement</h2>
+<div class="opts" role="radiogroup" aria-label="Mode de paiement">
+<button type="button" class="opt" role="radio" aria-checked="true" style="border-color:#1B1410;background:#F8F5F0" data-mode="1">
+<span class="o1"><span class="rad" style="border:4.5px solid #1B1410"></span>En 1 fois</span>
+<span class="o2">745,20 € aujourd'hui</span>
+<span class="o3">Sans frais</span>
+</button>
+<button type="button" class="opt" role="radio" aria-checked="false" style="" data-mode="3">
+<span class="o1"><span class="rad" style=""></span>En 3 fois</span>
+<span class="o2">3 × 255,85 €</span>
+<span class="o3">Frais de paiement fractionné : <b class="hyp">[3 %]</b> soit 22,36 € · total 767,56 €</span>
+</button>
+</div>
+<div class="sched" data-show3 style="display:none">
+<p class="lbl" style="margin-bottom:6px">Échéancier</p>
+<div class="ln"><span>Aujourd'hui · 06/12/2026</span><span>255,86 €</span></div>
+<div class="ln"><span>06/01/2027</span><span>255,85 €</span></div>
+<div class="ln"><span>06/02/2027</span><span>255,85 €</span></div>
+<div class="ln strong"><span>Total payé</span><span>767,56 €</span></div>
+<p class="sub" style="margin:8px 0 0">Prélevé automatiquement sur la même carte. Le dossier est livré dès le 1er paiement.</p>
+<div class="chk"><button type="button" role="checkbox" class="box" aria-checked="false" aria-labelledby="acc-l" style="background:#fff;color:#1B1410" data-acc></button><p id="acc-l">J'accepte l'échéancier et les frais du paiement en 3 fois <span style="color:#9A3B24">*</span></p></div>
+</div>
+<button type="button" class="pay" aria-disabled="false" style="" data-pay>Payer 745,20 €</button>
+<p class="err" data-err></p>
+<p class="secure">🔒 Paiement par carte sur la page sécurisée de notre prestataire de paiement. Vos données bancaires ne passent jamais par ce site.</p>
+</section>
+</div>
+</div>
+<div id="done-part" hidden>
+<section class="done">
+<p class="lbl" style="color:#E6C9A8">Paiement confirmé</p>
+<h2>Merci, votre projet démarre</h2>
+<p><span data-donetext></span> Un reçu vous est envoyé par e-mail. Prochaine étape : l'appel de cadrage, à réserver dans votre espace client.</p>
+<a href="espace-client.html">Ouvrir mon espace client →</a>
+</section>
+</div>
+<p class="demo">Démo : aucun paiement réel. Le taux de <b>[3 %]</b> est une hypothèse à valider.</p>
+</main>
+
+</div>
+</div>
+<script>
+(function(){
+var params = new URLSearchParams(location.search);
+if (params.get("devis") !== "D-2026-014"){ document.getElementById("page").hidden = true; document.getElementById("locked").hidden = false; return; }
+var mode = 1, acc = false;
+var ON = "border-color:#1B1410;background:#F8F5F0", RON = "border:4.5px solid #1B1410";
+function q(s){ return document.querySelector(s); }
+function sync(){
+  var three = mode === 3, ok = !three || acc;
+  var o1 = q('[data-mode="1"]'), o3 = q('[data-mode="3"]');
+  o1.setAttribute("aria-checked", three ? "false" : "true"); o3.setAttribute("aria-checked", three ? "true" : "false");
+  o1.style.cssText = three ? "" : ON; o3.style.cssText = three ? ON : "";
+  o1.querySelector(".rad").style.cssText = three ? "" : RON; o3.querySelector(".rad").style.cssText = three ? RON : "";
+  q("[data-show3]").style.display = three ? "" : "none";
+  var b = q("[data-acc]"); b.setAttribute("aria-checked", acc ? "true" : "false"); b.textContent = acc ? "✓" : ""; b.style.background = acc ? "#1B1410" : "#fff"; b.style.color = acc ? "#fff" : "#1B1410";
+  var p = q("[data-pay]"); p.textContent = three ? "Payer 255,86 € aujourd'hui" : "Payer 745,20 €"; p.style.opacity = ok ? "1" : "0.45"; p.setAttribute("aria-disabled", ok ? "false" : "true");
+  if (ok) q("[data-err]").textContent = "";
+}
+document.addEventListener("click", function(e){
+  var m = e.target.closest("[data-mode]"); if (m){ mode = +m.getAttribute("data-mode"); sync(); return; }
+  if (e.target.closest("[data-acc]")){ acc = !acc; sync(); return; }
+  if (e.target.closest("[data-pay]")){
+    if (mode === 3 && !acc){ q("[data-err]").textContent = "Cochez la case pour accepter l'échéancier et les frais."; return; }
+    q("[data-donetext]").textContent = mode === 3 ? "Votre 1er paiement de 255,86 € est confirmé. Les 2 suivants (255,85 €) seront prélevés le 06/01 et le 06/02/2027." : "Votre paiement de 745,20 € est confirmé.";
+    document.getElementById("form-part").hidden = true; document.getElementById("done-part").hidden = false; window.scrollTo(0,0);
+  }
+});
+sync();
+})();
+</script>
+</body>
+</html>
