@@ -86,6 +86,8 @@ a:active,button:active{transform:scale(0.97)}
 <button type="button" class="pill" id="tr" data-a="tr"></button></div>
 <div class="row"><div><p class="t">Livraison express</p><p class="s">+ 30 %, délai divisé par deux</p></div>
 <button type="button" class="pill" id="ex" data-a="ex"></button></div>
+<div class="row"><div><p class="t">Remise première commande</p><p class="s">Nouvelle cliente : −10 %, cumulable avec la remise volume (première commande uniquement)</p></div>
+<button type="button" class="pill" id="first" data-a="first"></button></div>
 <div class="row"><div><p class="t">Remise</p><p class="s">Tarif dégressif dès 3 pièces, par pas de 5 %</p></div>
 <div style="display:flex;align-items:center;gap:8px"><button type="button" class="step-btn" aria-label="Moins" data-a="disc-">−</button><span class="num" id="disc"></span><button type="button" class="step-btn" aria-label="Plus" data-a="disc+">+</button></div></div>
 <div class="row"><div><p class="t">Délai de livraison</p><p class="s">Jours ouvrés après le paiement</p></div>
@@ -132,7 +134,7 @@ var s = { lines: [
   { id: 1, name: "Chemise oversize en lin", offer: "S", sizes: 0 },
   { id: 2, name: "Pantalon large en lin", offer: "S", sizes: 0 },
   { id: 3, name: "Veste doublée en laine", offer: "A", sizes: 1 }
-], nextId: 4, corrections: 1, tr: true, ex: false, disc: 10, delay: 20, sent: false };
+], nextId: 4, corrections: 1, tr: true, ex: false, disc: 10, first: true, delay: 20, sent: false };
 var P = { E: 390, S: 690, A: 1190 }, N = { E: "Essentiel", S: "Standard", A: "Atelier" };
 function fmt(v){ return Math.round(v).toLocaleString("fr-FR") + " €"; }
 function esc(t){ return String(t).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
@@ -161,12 +163,14 @@ function render(){
   });
   var corr = s.corrections * 90, tr = s.tr ? 60 * s.lines.length : 0;
   var base = total + corr + tr, ex = s.ex ? base * 0.3 : 0, disc = (base + ex) * s.disc / 100;
-  var ht = base + ex - disc, tva = ht * 0.2, ttc = ht + tva;
+  var welcome = s.first ? (base + ex - disc) * 0.1 : 0;
+  var ht = base + ex - disc - welcome, tva = ht * 0.2, ttc = ht + tva;
   var extras = [];
   if (corr) extras.push([s.corrections + (s.corrections > 1 ? " séries" : " série") + " de corrections en plus", fmt(corr)]);
   if (tr) extras.push(["Traduction FR ⇄ EN, " + s.lines.length + " pièces", fmt(tr)]);
   if (ex) extras.push(["Livraison express (+ 30 %)", fmt(ex)]);
   if (disc) extras.push(["Remise " + s.disc + " %", "− " + fmt(disc)]);
+  if (welcome) extras.push(["Offre première commande −10 %", "− " + fmt(welcome)]);
   $("lines").innerHTML = linesHtml;
   $("pv-lines").innerHTML = pvHtml;
   $("pv-extras").innerHTML = extras.map(function(x){ return '<div style="display:grid;grid-template-columns:minmax(0,1fr) 90px;gap:8px;padding:8px 0;border-bottom:1px solid #DDD3C4"><span>' + x[0] + '</span><span style="text-align:right">' + x[1] + '</span></div>'; }).join("");
@@ -174,6 +178,7 @@ function render(){
   $("tr").textContent = s.tr ? "Oui" : "Non"; $("tr").className = pill(s.tr);
   $("ex").textContent = s.ex ? "Oui" : "Non"; $("ex").className = pill(s.ex);
   $("disc").textContent = s.disc + " %";
+  $("first").textContent = s.first ? "Oui" : "Non"; $("first").className = pill(s.first);
   $("delays").innerHTML = [15,20,30].map(function(d){ return '<button type="button" class="' + pill(s.delay===d) + '" data-a="delay" data-d="' + d + '">' + d + ' j</button>'; }).join("");
   $("ht").textContent = fmt(ht); $("tva").textContent = fmt(tva); $("ttc").textContent = fmt(ttc); $("dep").textContent = fmt(ttc / 2);
   $("dly").textContent = (s.ex ? Math.ceil(s.delay / 2) : s.delay) + " jours ouvrés";
@@ -192,6 +197,7 @@ document.addEventListener("click", function(e){
   else if (a === "corr-") { s.corrections = Math.max(s.corrections - 1, 0); }
   else if (a === "tr") { s.tr = !s.tr; }
   else if (a === "ex") { s.ex = !s.ex; }
+  else if (a === "first") { s.first = !s.first; }
   else if (a === "disc+") { s.disc = Math.min(s.disc + 5, 30); }
   else if (a === "disc-") { s.disc = Math.max(s.disc - 5, 0); }
   else if (a === "delay") { s.delay = parseInt(t.getAttribute("data-d"), 10); }
