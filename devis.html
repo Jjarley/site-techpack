@@ -210,15 +210,15 @@ function render(){
   var linesHtml = "", pvHtml = "", total = 0;
   var seen = {};
   s.lines.forEach(function(l, i){
-    var extra = !!seen[l.offer]; seen[l.offer] = true;
-    var price = (extra ? Math.round(P[l.offer] * 0.6) : P[l.offer]) + l.sizes * 40; total += price;
-    var detail = (extra ? "Modèle supplémentaire (60 %) · " : "") + (l.sizes ? "+ " + l.sizes + (l.sizes > 1 ? " tailles" : " taille") + " en plus" : "Gradation incluse");
+    var rank = seen[l.offer] || 0; seen[l.offer] = rank + 1; var INCLM = { E: 1, S: 2, A: 2 }; var extra = rank >= INCLM[l.offer]; var incl = rank > 0 && !extra;
+    var price = (extra ? Math.round(P[l.offer] * 0.6) : incl ? 0 : P[l.offer]) + l.sizes * 40; total += price;
+    var detail = (extra ? "Modèle supplémentaire (60 %) · " : incl ? "Modèle inclus dans l'offre " + N[l.offer] + " · " : "") + (l.sizes ? "+ " + l.sizes + (l.sizes > 1 ? " tailles" : " taille") + " en plus" : "Gradation incluse");
     var offers = ["E","S","A"].map(function(k){ return '<button type="button" class="' + pill(l.offer===k) + '" data-a="offer" data-id="' + l.id + '" data-k="' + k + '">' + N[k] + '</button>'; }).join("");
     linesHtml += '<div style="border-top:1px solid #DDD3C4;padding:18px 0;display:flex;flex-direction:column;gap:12px">'
       + '<div style="display:flex;gap:16px;align-items:center">'
       + '<span style="font-family:Unbounded,sans-serif;font-size:20px;font-weight:300;color:#6B5D50">' + String(i+1).padStart(2,"0") + '</span>'
       + '<label style="flex:1;min-width:0"><span class="sr">Nom de la pièce</span><input class="fld" data-id="' + l.id + '" value="' + esc(l.name) + '"></label>'
-      + '<strong style="white-space:nowrap;font-family:Unbounded,sans-serif;font-size:16px;font-weight:400">' + fmt(price) + '</strong>'
+      + '<strong style="white-space:nowrap;font-family:Unbounded,sans-serif;font-size:16px;font-weight:400">' + (price ? fmt(price) : "Inclus") + '</strong>'
       + '<button type="button" aria-label="Retirer la pièce" data-a="remove" data-id="' + l.id + '" style="width:36px;height:36px;border:0;background:transparent;color:#6B5D50;font:inherit;font-size:16px;cursor:pointer">✕</button></div>'
       + '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding-left:40px">'
       + '<div style="display:flex;flex-wrap:wrap;gap:6px">' + offers + '</div>'
@@ -226,8 +226,8 @@ function render(){
       + '<button type="button" class="step-btn" aria-label="Une taille de moins" data-a="size-" data-id="' + l.id + '">−</button>'
       + '<span style="min-width:24px;text-align:center;color:#1B1410;font-family:Unbounded,sans-serif">' + l.sizes + '</span>'
       + '<button type="button" class="step-btn" aria-label="Une taille de plus" data-a="size+" data-id="' + l.id + '">+</button></div></div></div>';
-    l._pv = { num: String(i+1).padStart(2,"0"), name: l.name, detail: detail, offerLabel: N[l.offer], priceText: fmt(price) };
-    pvHtml += '<div style="display:grid;grid-template-columns:minmax(0,1fr) 90px 90px;gap:8px;padding:8px 0;border-bottom:1px solid #DDD3C4"><span>' + esc(l.name) + '<span style="display:block;color:#6B5D50;font-size:11px">' + detail + '</span></span><span>' + N[l.offer] + '</span><span style="text-align:right">' + fmt(price) + '</span></div>';
+    l._pv = { num: String(i+1).padStart(2,"0"), name: l.name, detail: detail, offerLabel: N[l.offer], priceText: (price ? fmt(price) : "Inclus") };
+    pvHtml += '<div style="display:grid;grid-template-columns:minmax(0,1fr) 90px 90px;gap:8px;padding:8px 0;border-bottom:1px solid #DDD3C4"><span>' + esc(l.name) + '<span style="display:block;color:#6B5D50;font-size:11px">' + detail + '</span></span><span>' + N[l.offer] + '</span><span style="text-align:right">' + (price ? fmt(price) : "Inclus") + '</span></div>';
   });
   var corr = s.corrections * 90, tr = s.tr ? 60 * s.lines.length : 0;
   var base = total + corr + tr, ex = s.ex ? base * 0.3 : 0, disc = (base + ex) * s.disc / 100;
