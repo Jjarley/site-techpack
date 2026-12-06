@@ -1,6 +1,23 @@
 (function(){
 function setErr(el, m){ var sp = document.getElementById("err-" + el.getAttribute("data-req")); if (sp) sp.textContent = m; el.setAttribute("aria-invalid", m ? "true" : "false"); el.style.borderBottom = m ? "2px solid #9A3B24" : "1px solid #1B1410"; el.style.background = m ? "#FBF1EE" : "transparent"; }
-function formReady(){ var ok = true; document.querySelectorAll("[data-req]").forEach(function(el){ var v = (el.value || "").trim(); if (!v || (el.getAttribute("data-req") === "email" && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v))) ok = false; }); var cb = document.getElementById("cgv"); if (cb && cb.getAttribute("aria-checked") !== "true") ok = false; return ok; }
+var SZ = { sys: "num", picked: [], base: "" }, SZL = { num: ["32","34","36","38","40","42","44","46","48","50"], alpha: ["XXS","XS","S","M","L","XL","XXL","3XL"] };
+var SZP = { num: [["34 \u2192 40",1,4],["36 \u2192 42",2,5],["38 \u2192 46",3,7]], alpha: [["XS \u2192 L",1,4],["S \u2192 XL",2,5],["XS \u2192 XL",1,5]] };
+function szSorted(){ return SZL[SZ.sys].filter(function(z){ return SZ.picked.indexOf(z) >= 0; }); }
+function szRender(){
+  var box = document.getElementById("size-chips"); if (!box) return;
+  var all = SZL[SZ.sys], sorted = szSorted();
+  if (sorted.indexOf(SZ.base) < 0) SZ.base = sorted.length ? sorted[Math.floor((sorted.length - 1) / 2)] : "";
+  document.querySelectorAll('[data-action="size-sys"]').forEach(function(b){ var on = b.getAttribute("data-sys") === SZ.sys; b.setAttribute("aria-checked", on ? "true" : "false"); b.style.background = on ? "#1B1410" : "transparent"; b.style.color = on ? "#FFFFFF" : "#1B1410"; });
+  box.innerHTML = all.map(function(z){ var on = SZ.picked.indexOf(z) >= 0; return '<button type="button" role="checkbox" aria-checked="' + on + '" data-action="size-toggle" data-z="' + z + '" style="min-width:52px;min-height:40px;padding:0 10px;border:1px solid #1B1410;font:inherit;font-size:13px;font-weight:700;cursor:pointer;background:' + (on ? "#1B1410;color:#FFFFFF" : "#FFFFFF;color:#1B1410") + '">' + z + '</button>'; }).join("");
+  document.getElementById("size-presets").innerHTML = "S\u00e9lections rapides :" + SZP[SZ.sys].map(function(p, i){ return '<button type="button" data-action="size-preset" data-i="' + i + '" style="min-height:32px;padding:0 10px;border:1px solid #DDD3C4;background:#FFFFFF;font:inherit;font-size:12px;cursor:pointer">' + p[0] + '</button>'; }).join("") + '<button type="button" data-action="size-clear" style="min-height:32px;padding:0 10px;border:0;background:transparent;font:inherit;font-size:12px;text-decoration:underline;cursor:pointer">Effacer</button>';
+  document.getElementById("size-base").innerHTML = sorted.map(function(z){ return '<option' + (z === SZ.base ? " selected" : "") + '>' + z + '</option>'; }).join("");
+  document.getElementById("size-summary").textContent = sorted.length ? sorted.length + (sorted.length > 1 ? " tailles : " : " taille : ") + sorted.join(" \u00b7 ") + (SZ.base ? " \u2014 base " + SZ.base : "") : "Choisir les tailles\u2026";
+  if (sorted.length >= 4){ document.getElementById("err-tailles").textContent = ""; document.getElementById("size-menu").style.border = "1px solid #1B1410"; }
+  if (typeof syncSend === "function") syncSend();
+}
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", szRender); else szRender();
+document.addEventListener("change", function(e){ if (e.target.id === "size-base"){ SZ.base = e.target.value; SZ.baseUser = true; szRender(); } });
+function formReady(){ var ok = szSorted().length >= 4 || !document.getElementById("size-chips"); document.querySelectorAll("[data-req]").forEach(function(el){ var v = (el.value || "").trim(); if (!v || (el.getAttribute("data-req") === "email" && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v))) ok = false; }); var cb = document.getElementById("cgv"); if (cb && cb.getAttribute("aria-checked") !== "true") ok = false; return ok; }
 function syncSend(){ var sb = document.getElementById("send-btn"); if (!sb) return; var ok = formReady(); sb.style.opacity = ok ? "1" : "0.45"; sb.setAttribute("aria-disabled", ok ? "false" : "true"); if (ok){ var fe = document.getElementById("form-error"); if (fe) fe.textContent = ""; } }
 document.addEventListener("input", function(e){ var el = e.target.closest && e.target.closest("[data-req]"); if (el && (el.value || "").trim()) setErr(el, ""); syncSend(); });
 document.addEventListener("click", function(e){
@@ -19,8 +36,14 @@ document.addEventListener("click", function(e){
     t.style.background = on ? "#1B1410" : "#FFFFFF"; t.style.color = on ? "#FFFFFF" : "#1B1410";
     syncSend();
     if (on){ var h = document.getElementById("cgv-hint"); if (h) h.textContent = ""; }
+  } else if(a === "size-sys"){ SZ.sys = t.getAttribute("data-sys"); SZ.picked = []; SZ.base = ""; SZ.baseUser = false; szRender();
+  } else if(a === "size-toggle"){ var z = t.getAttribute("data-z"), k = SZ.picked.indexOf(z); if (k >= 0) SZ.picked.splice(k, 1); else SZ.picked.push(z); if (!SZ.baseUser) SZ.base = ""; szRender();
+  } else if(a === "size-preset"){ var pr = SZP[SZ.sys][+t.getAttribute("data-i")]; SZ.picked = SZL[SZ.sys].slice(pr[1], pr[2] + 1); SZ.base = ""; szRender();
+  } else if(a === "size-clear"){ SZ.picked = []; SZ.base = ""; szRender();
   } else if(a === "send-quote"){
     var cb = document.getElementById("cgv"); var bad = null;
+    var nsz = szSorted().length, et = document.getElementById("err-tailles");
+    if (et && nsz < 4){ et.textContent = nsz ? "Choisissez au moins 4 tailles (" + nsz + " pour l'instant)." : "Choisissez au moins 4 tailles."; document.getElementById("size-menu").style.border = "2px solid #9A3B24"; bad = document.querySelector("#size-menu summary"); }
     var MSG = {piece: "Indiquez le type de pi\u00e8ce.", tailles: "Indiquez la taille de base et les tailles vis\u00e9es.", langue: "Indiquez la langue du dossier.", nom: "Indiquez votre nom et votre marque.", email: "Indiquez votre e-mail."};
     document.querySelectorAll("[data-req]").forEach(function(el){
       var k = el.getAttribute("data-req"); var v = (el.value || "").trim(); var m = "";
