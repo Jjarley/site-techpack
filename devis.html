@@ -210,9 +210,9 @@ function render(){
   var linesHtml = "", pvHtml = "", total = 0;
   var seen = {};
   s.lines.forEach(function(l, i){
-    var rank = seen[l.offer] || 0; seen[l.offer] = rank + 1; var INCLM = { E: 1, S: 2, A: 2 }; var extra = rank >= INCLM[l.offer]; var incl = rank > 0 && !extra;
-    var price = (extra ? Math.round(P[l.offer] * 0.6) : incl ? 0 : P[l.offer]) + l.sizes * 40; total += price;
-    var detail = (extra ? "Modèle supplémentaire (60 %) · " : incl ? "Modèle inclus dans l'offre " + N[l.offer] + " · " : "") + (l.sizes ? "+ " + l.sizes + (l.sizes > 1 ? " tailles" : " taille") + " en plus" : "Gradation incluse");
+    var rank = seen[l.offer] || 0; seen[l.offer] = rank + 1; var INCLM = { E: 1, S: 1, A: 1 }; var extra = rank >= INCLM[l.offer]; var incl = rank > 0 && !extra;
+    var price = (extra ? Math.round(P[l.offer] * 0.6) : incl ? 0 : P[l.offer]) + l.sizes * 40 + (l.cols || 0) * 20; total += price;
+    var detail = (extra ? "Modèle supplémentaire (60 %) · " : incl ? "Modèle inclus dans l'offre " + N[l.offer] + " · " : "") + (l.sizes ? "+ " + l.sizes + (l.sizes > 1 ? " tailles" : " taille") + " en plus" : "Gradation incluse") + (l.cols ? " · + " + l.cols + (l.cols > 1 ? " colorways" : " colorway") + " en plus" : "");
     var offers = ["E","S","A"].map(function(k){ return '<button type="button" class="' + pill(l.offer===k) + '" data-a="offer" data-id="' + l.id + '" data-k="' + k + '">' + N[k] + '</button>'; }).join("");
     linesHtml += '<div style="border-top:1px solid #DDD3C4;padding:18px 0;display:flex;flex-direction:column;gap:12px">'
       + '<div style="display:flex;gap:16px;align-items:center">'
@@ -225,7 +225,11 @@ function render(){
       + '<div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#6B5D50">Tailles en plus (+40 €)'
       + '<button type="button" class="step-btn" aria-label="Une taille de moins" data-a="size-" data-id="' + l.id + '">−</button>'
       + '<span style="min-width:24px;text-align:center;color:#1B1410;font-family:Unbounded,sans-serif">' + l.sizes + '</span>'
-      + '<button type="button" class="step-btn" aria-label="Une taille de plus" data-a="size+" data-id="' + l.id + '">+</button></div></div></div>';
+      + '<button type="button" class="step-btn" aria-label="Une taille de plus" data-a="size+" data-id="' + l.id + '">+</button></div>'
+      + '<div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#6B5D50">Colorways en plus (+20 €)'
+      + '<button type="button" class="step-btn" aria-label="Un colorway de moins" data-a="col-" data-id="' + l.id + '">−</button>'
+      + '<span style="min-width:24px;text-align:center;color:#1B1410;font-family:Unbounded,sans-serif">' + (l.cols || 0) + '</span>'
+      + '<button type="button" class="step-btn" aria-label="Un colorway de plus" data-a="col+" data-id="' + l.id + '">+</button></div></div></div>';
     l._pv = { num: String(i+1).padStart(2,"0"), name: l.name, detail: detail, offerLabel: N[l.offer], priceText: (price ? fmt(price) : "Inclus") };
     pvHtml += '<div style="display:grid;grid-template-columns:minmax(0,1fr) 90px 90px;gap:8px;padding:8px 0;border-bottom:1px solid #DDD3C4"><span>' + esc(l.name) + '<span style="display:block;color:#6B5D50;font-size:11px">' + detail + '</span></span><span>' + N[l.offer] + '</span><span style="text-align:right">' + (price ? fmt(price) : "Inclus") + '</span></div>';
   });
@@ -263,6 +267,8 @@ document.addEventListener("click", function(e){
   else if (a === "offer") { l.offer = t.getAttribute("data-k"); }
   else if (a === "size+") { l.sizes = Math.min(l.sizes + 1, 10); }
   else if (a === "size-") { l.sizes = Math.max(l.sizes - 1, 0); }
+  else if (a === "col+") { l.cols = Math.min((l.cols || 0) + 1, 10); }
+  else if (a === "col-") { l.cols = Math.max((l.cols || 0) - 1, 0); }
   else if (a === "corr+") { s.corrections = Math.min(s.corrections + 1, 5); }
   else if (a === "corr-") { s.corrections = Math.max(s.corrections - 1, 0); }
   else if (a === "tr") { s.tr = !s.tr; }
