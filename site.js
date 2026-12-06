@@ -29,15 +29,16 @@ function recalc(){
   var c = document.getElementById("count"); if (!c) return; var n = parseInt(c.textContent,10) || 1;
   var fb = document.getElementById("first"); var first = fb.getAttribute("aria-checked") === "true";
   var extra = Math.max(0, szSorted().length - INCL[SZ.offre]);
-  var gross = PRICE[SZ.offre] + (n-1)*Math.round(PRICE[SZ.offre]*0.6) + n*40*extra; var ht = first ? gross*0.9 : gross;
+  var ls = document.querySelector('[data-req="langue"]'), fren = ls && ls.value === "fren";
+  var gross = PRICE[SZ.offre] + (n-1)*Math.round(PRICE[SZ.offre]*0.6) + n*40*extra + (fren ? 60*n : 0); var ht = first ? gross*0.9 : gross;
   var fmt = function(v){ return Math.round(v).toLocaleString("fr-FR") + " \u20ac"; };
-  document.getElementById("recap").textContent = ONAME[SZ.offre] + " \u00b7 " + n + (n>1 ? " mod\u00e8les" : " mod\u00e8le") + (extra ? " \u00b7 " + extra + (extra > 1 ? " tailles en plus" : " taille en plus") : "") + " \u00b7 " + fmt(ht) + " HT" + (first ? " (\u221210 % inclus)" : "");
+  document.getElementById("recap").textContent = ONAME[SZ.offre] + " \u00b7 " + n + (n>1 ? " mod\u00e8les" : " mod\u00e8le") + (fren ? " \u00b7 FR + EN" : "") + (extra ? " \u00b7 " + extra + (extra > 1 ? " tailles en plus" : " taille en plus") : "") + " \u00b7 " + fmt(ht) + " HT" + (first ? " (\u221210 % inclus)" : "");
   document.getElementById("ttc").textContent = fmt(Math.round(ht*1.2)) + " TTC";
   var xm = document.getElementById("xmodel"); if (xm) xm.textContent = Math.round(PRICE[SZ.offre]*0.6) + " \u20ac HT en " + ONAME[SZ.offre];
 }
 function formReady(){ var ok = szSorted().length >= 4 || !document.getElementById("size-chips"); document.querySelectorAll("[data-req]").forEach(function(el){ var v = (el.value || "").trim(); if (!v || (el.getAttribute("data-req") === "email" && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v))) ok = false; }); var cb = document.getElementById("cgv"); if (cb && cb.getAttribute("aria-checked") !== "true") ok = false; return ok; }
 function syncSend(){ var sb = document.getElementById("send-btn"); if (!sb) return; var ok = formReady(); sb.style.opacity = ok ? "1" : "0.45"; sb.setAttribute("aria-disabled", ok ? "false" : "true"); if (ok){ var fe = document.getElementById("form-error"); if (fe) fe.textContent = ""; } }
-document.addEventListener("input", function(e){ var el = e.target.closest && e.target.closest("[data-req]"); if (el && (el.value || "").trim()) setErr(el, ""); syncSend(); });
+document.addEventListener("input", function(e){ var el = e.target.closest && e.target.closest("[data-req]"); if (el && (el.value || "").trim()) setErr(el, ""); syncSend(); if (typeof recalc === "function") recalc(); });
 document.addEventListener("click", function(e){
   var t = e.target.closest("[data-action]"); if(!t) return;
   var a = t.getAttribute("data-action");
@@ -62,7 +63,7 @@ document.addEventListener("click", function(e){
     var cb = document.getElementById("cgv"); var bad = null;
     var nsz = szSorted().length, et = document.getElementById("err-tailles");
     if (et && nsz < 4){ et.textContent = nsz ? "Choisissez au moins 4 tailles (" + nsz + " pour l'instant)." : "Choisissez au moins 4 tailles."; document.getElementById("size-menu").style.border = "2px solid #9A3B24"; bad = document.querySelector("#size-menu summary"); }
-    var MSG = {piece: "Indiquez le type de pi\u00e8ce.", tailles: "Indiquez la taille de base et les tailles vis\u00e9es.", langue: "Indiquez la langue du dossier.", nom: "Indiquez votre nom et votre marque.", email: "Indiquez votre e-mail."};
+    var MSG = {piece: "Indiquez le type de pi\u00e8ce.", tailles: "Indiquez la taille de base et les tailles vis\u00e9es.", langue: "Choisissez la langue du dossier.", nom: "Indiquez votre nom et votre marque.", email: "Indiquez votre e-mail."};
     document.querySelectorAll("[data-req]").forEach(function(el){
       var k = el.getAttribute("data-req"); var v = (el.value || "").trim(); var m = "";
       if (!v) m = MSG[k]; else if (k === "email" && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) m = "Cet e-mail n'est pas valide (ex. vous@marque.com).";
