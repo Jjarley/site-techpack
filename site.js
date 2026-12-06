@@ -64,14 +64,14 @@ document.addEventListener("click", function(e){
     var cb = document.getElementById("cgv"); var bad = null;
     var nsz = szSorted().length, et = document.getElementById("err-tailles");
     if (et && nsz < 4){ et.textContent = nsz ? "Choisissez au moins 4 tailles (" + nsz + " pour l'instant)." : "Choisissez au moins 4 tailles."; document.getElementById("size-menu").style.border = "2px solid #9A3B24"; bad = document.querySelector("#size-menu summary"); }
-    var MSG = {piece: "Indiquez le type de pi\u00e8ce.", tailles: "Indiquez la taille de base et les tailles vis\u00e9es.", langue: "Choisissez la langue du dossier.", nom: "Indiquez votre nom et votre marque.", email: "Indiquez votre e-mail."};
+    var MSG = {piece: "Indiquez le type de pi\u00e8ce.", tailles: "Indiquez la taille de base et les tailles vis\u00e9es.", langue: "Choisissez la langue du dossier.", nom: "Indiquez votre nom et votre marque.", email: "Indiquez votre e-mail.", objet: "Choisissez l'objet de votre message.", message: "\u00c9crivez votre message."}; var isContact = !!document.getElementById("contact"); if (isContact) MSG.nom = "Indiquez votre nom et pr\u00e9nom.";
     document.querySelectorAll("[data-req]").forEach(function(el){
       var k = el.getAttribute("data-req"); var v = (el.value || "").trim(); var m = "";
       if (!v) m = MSG[k]; else if (k === "email" && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) m = "Cet e-mail n'est pas valide (ex. vous@marque.com).";
       setErr(el, m); if (m && !bad) bad = el;
     });
     var cgvOk = !cb || cb.getAttribute("aria-checked") === "true";
-    var h2 = document.getElementById("cgv-hint"); if (h2) h2.textContent = cgvOk ? "" : "Cochez cette case pour envoyer votre demande.";
+    var h2 = document.getElementById("cgv-hint"); if (h2) h2.textContent = cgvOk ? "" : (isContact ? "Cochez cette case pour envoyer votre message." : "Cochez cette case pour envoyer votre demande.");
     var fe = document.getElementById("form-error"); if (fe) fe.textContent = (bad || !cgvOk) ? "Merci de remplir les champs obligatoires marqu\u00e9s d'un *." : "";
     if (bad || !cgvOk){ (bad || cb).focus(); return; }
     document.querySelectorAll('[data-show="pending"]').forEach(function(el){ el.hidden = true; });
