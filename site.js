@@ -1,6 +1,8 @@
 (function(){
 function setErr(el, m){ var sp = document.getElementById("err-" + el.getAttribute("data-req")); if (sp) sp.textContent = m; el.setAttribute("aria-invalid", m ? "true" : "false"); el.style.borderBottom = m ? "2px solid #9A3B24" : "1px solid #1B1410"; el.style.background = m ? "#FBF1EE" : "transparent"; }
-document.addEventListener("input", function(e){ var el = e.target.closest && e.target.closest("[data-req]"); if (el && (el.value || "").trim()) setErr(el, ""); });
+function formReady(){ var ok = true; document.querySelectorAll("[data-req]").forEach(function(el){ var v = (el.value || "").trim(); if (!v || (el.getAttribute("data-req") === "email" && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v))) ok = false; }); var cb = document.getElementById("cgv"); if (cb && cb.getAttribute("aria-checked") !== "true") ok = false; return ok; }
+function syncSend(){ var sb = document.getElementById("send-btn"); if (!sb) return; var ok = formReady(); sb.style.opacity = ok ? "1" : "0.45"; sb.setAttribute("aria-disabled", ok ? "false" : "true"); if (ok){ var fe = document.getElementById("form-error"); if (fe) fe.textContent = ""; } }
+document.addEventListener("input", function(e){ var el = e.target.closest && e.target.closest("[data-req]"); if (el && (el.value || "").trim()) setErr(el, ""); syncSend(); });
 document.addEventListener("click", function(e){
   var t = e.target.closest("[data-action]"); if(!t) return;
   var a = t.getAttribute("data-action");
@@ -15,7 +17,7 @@ document.addEventListener("click", function(e){
     var on = t.getAttribute("aria-checked") !== "true";
     t.setAttribute("aria-checked", on ? "true" : "false"); t.textContent = on ? "\u2713" : "";
     t.style.background = on ? "#1B1410" : "#FFFFFF"; t.style.color = on ? "#FFFFFF" : "#1B1410";
-    var sb = document.getElementById("send-btn"); if (sb){ sb.style.opacity = on ? "1" : "0.45"; sb.setAttribute("aria-disabled", on ? "false" : "true"); }
+    syncSend();
     if (on){ var h = document.getElementById("cgv-hint"); if (h) h.textContent = ""; }
   } else if(a === "send-quote"){
     var cb = document.getElementById("cgv"); var bad = null;
