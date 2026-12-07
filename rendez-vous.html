@@ -70,6 +70,25 @@ html{scroll-behavior:smooth}
 .rdv-done{background:#2E1E14;color:#F2EEE7;padding:28px}
 .rdv-done a{color:#F2EEE7}
 .rdv-muted{margin:0;font-size:13px;color:#6B5D50}
+.rv-mine{border:1px solid #1B1410;background:#fff;padding:20px 22px;margin:0 0 28px}
+.rv-mine h2{margin:0 0 6px;font-family:Unbounded,sans-serif;font-weight:400;font-size:18px;text-transform:uppercase}
+.rv-rule{margin:0 0 14px;background:#FBF1EE;border-left:3px solid #9A3B24;padding:10px 14px;font-size:13px;color:#1B1410}
+.rv-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.rv-item{border-top:1px solid #E5DDD1;padding-top:10px;font-size:14px}
+.rv-item .w{font-weight:800}.rv-item .m{font-size:12px;color:#6B5D50}
+.rv-item.cx .w{text-decoration:line-through;color:#9A8F82}
+.rv-cxl{font:inherit;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;border:1px solid #9A3B24;color:#9A3B24;background:#fff;padding:7px 10px;cursor:pointer;margin-top:6px}
+.rv-lock{display:block;margin-top:6px;font-size:12px;color:#9A3B24}
+.rv-cxf{margin-top:10px;background:#F2EEE7;padding:12px 14px;display:grid;gap:8px;max-width:560px}
+.rv-cxf label{display:flex;flex-direction:column;gap:4px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800}
+.rv-cxf select,.rv-cxf textarea{font:inherit;font-size:14px;font-weight:400;letter-spacing:0;text-transform:none;border:1px solid #1B1410;background:#fff;padding:7px 8px}
+.rv-cxf .row2{display:flex;flex-wrap:wrap;gap:8px}
+.rv-cxf .row2 button{font:inherit;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;padding:9px 12px;cursor:pointer;border:1px solid #1B1410;background:#fff;color:#1B1410}
+.rv-cxf .row2 .go{background:#9A3B24;border-color:#9A3B24;color:#fff}
+.rv-cxf .row2 .go[aria-disabled="true"]{opacity:.45;cursor:not-allowed}
+.rv-cxdone{display:block;margin-top:4px;font-size:12px;font-weight:700;color:#9A3B24}
+.rv-note24{margin:10px 0 0;font-size:12px;color:#6B5D50;text-align:center}
+
 @media (max-width:760px){.rdv-wrap{padding:32px 16px 120px}.rdv-wrap h1{font-size:34px}}
 </style>
 </head>
@@ -96,6 +115,9 @@ html{scroll-behavior:smooth}
 <p style="margin:0 0 8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800"><a href="espace-client.html" style="color:#7A5230;text-decoration:none">← Mon espace</a> <span style="color:#7A5230">· Rendez-vous</span></p>
 <h1>Prendre rendez-vous</h1>
 <p class="rdv-muted" style="max-width:560px;margin-bottom:28px">Choisissez le type d'échange, la visio ou le téléphone, puis un créneau libre. Vous recevez la confirmation par e-mail, et un rappel la veille.</p>
+<section class="rv-mine" aria-labelledby="rv-mine-h"><h2 id="rv-mine-h">Mes rendez-vous</h2>
+<p class="rv-rule"><strong>Annulation :</strong> possible jusqu'à 24 h avant le rendez-vous, en indiquant la raison de l'annulation. Moins de 24 h avant, écrivez-moi par message.</p>
+<ul class="rv-list" id="rv-list"></ul></section>
 <div id="rdv-form">
 <section class="rdv-step"><h2>1. Type de rendez-vous</h2><div class="rdv-opts" id="rv-types" role="group" aria-label="Type de rendez-vous"></div></section>
 <section class="rdv-step"><h2>2. Visio ou téléphone</h2><div class="rdv-opts" id="rv-modes" role="group" aria-label="Format"></div>
@@ -103,16 +125,16 @@ html{scroll-behavior:smooth}
 <section class="rdv-step"><h2>3. Jour</h2><div class="rdv-days" id="rv-days" role="group" aria-label="Jour"></div></section>
 <section class="rdv-step"><h2>4. Heure <span style="font-family:Manrope,sans-serif;font-size:12px;text-transform:none;color:#6B5D50">· heure de Paris · créneaux libres seulement</span></h2><div class="rdv-times" id="rv-times" role="group" aria-label="Heure"></div>
 <label class="rdv-field"><span>Un point à préparer ? <span style="font-weight:400;letter-spacing:0;text-transform:none;color:#6B5D50">(facultatif)</span></span><textarea id="rv-note" rows="3" placeholder="Ex. la longueur du lien de taille, la fiche du crêpe…"></textarea></label></section>
-<section class="rdv-step"><div class="rdv-recap" id="rv-recap"></div><button type="button" class="rdv-go" id="rv-go" aria-disabled="true">Confirmer le rendez-vous</button><p class="rdv-muted" style="margin-top:10px;text-align:center">Démo : aucun rendez-vous n'est réellement enregistré.</p></section>
+<section class="rdv-step"><div class="rdv-recap" id="rv-recap"></div><button type="button" class="rdv-go" id="rv-go" aria-disabled="true">Confirmer le rendez-vous</button><p class="rdv-muted" style="margin-top:10px;text-align:center">Démo : aucun rendez-vous n'est réellement enregistré.</p><p class="rv-note24">Annulation possible jusqu'à 24 h avant, depuis « Mes rendez-vous », en indiquant la raison.</p></section>
 </div>
-<div class="rdv-done" id="rv-done" hidden role="status"><p style="margin:0 0 6px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:#E6C9A8">Rendez-vous confirmé</p><p id="rv-done-text" style="margin:0 0 12px;font-family:Unbounded,sans-serif;font-size:20px;text-transform:uppercase"></p><p id="rv-done-sub" style="margin:0 0 16px;font-size:13px"></p><p style="margin:0;font-size:13px"><a href="espace-client.html">Retour à mon espace</a> · Vous pouvez déplacer ou annuler jusqu'à 24 h avant, depuis l'e-mail de confirmation.</p></div>
+<div class="rdv-done" id="rv-done" hidden role="status"><p style="margin:0 0 6px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:#E6C9A8">Rendez-vous confirmé</p><p id="rv-done-text" style="margin:0 0 12px;font-family:Unbounded,sans-serif;font-size:20px;text-transform:uppercase"></p><p id="rv-done-sub" style="margin:0 0 16px;font-size:13px"></p><p style="margin:0;font-size:13px"><a href="espace-client.html">Retour à mon espace</a> · <a href="#rv-mine-h">Voir mes rendez-vous</a></p><p style="margin:10px 0 0;font-size:12px;color:#CFC3B4">Besoin d'annuler ? C'est possible jusqu'à 24 h avant, depuis « Mes rendez-vous », en indiquant la raison.</p></div>
 </main>
 <script>
 const RV_TYPES = [{ id: "cadrage", l: "Appel de cadrage", dur: "30 min", d: "Pour lancer ou préciser votre projet : pièce, matières, tailles, délais." }, { id: "corr", l: "Point de corrections", dur: "20 min", d: "Pour revoir ensemble une série de corrections sur votre dossier." }];
 const RV_MODES = [{ id: "visio", l: "Visio", d: "Le lien vous est envoyé par e-mail" }, { id: "tel", l: "Téléphone", d: "Je vous appelle au numéro indiqué" }];
 const RV_DAYS = [["Mar.", "8", "mardi 8 décembre"], ["Mer.", "9", "mercredi 9 décembre"], ["Jeu.", "10", "jeudi 10 décembre"], ["Ven.", "11", "vendredi 11 décembre"], ["Lun.", "14", "lundi 14 décembre"], ["Mar.", "15", "mardi 15 décembre"], ["Mer.", "16", "mercredi 16 décembre"], ["Jeu.", "17", "jeudi 17 décembre"], ["Ven.", "18", "vendredi 18 décembre"], ["Lun.", "21", "lundi 21 décembre"]];
 const RV_SLOTS = ["09:30", "10:30", "11:30", "14:00", "15:00", "16:00", "17:00"];
-const RV_TAKEN = { "0-10:30": 1, "1-15:00": 1, "2-11:30": 1, "3-16:00": 1, "1-09:30": 1, "1-10:30": 1 };
+const RV_TAKEN = { "0-10:30": 1, "5-14:00": 1, "1-15:00": 1, "2-11:30": 1, "3-16:00": 1, "1-09:30": 1, "1-10:30": 1 };
 const rvFree = (di) => RV_SLOTS.filter((h, si) => !RV_TAKEN[di + "-" + h] && (di < 4 || (di * 3 + si) % 5 !== 2));
 const RV = { type: "", mode: "", day: -1, time: "" };
 const rvEl = (id) => document.getElementById(id);
@@ -134,11 +156,38 @@ document.addEventListener("click", (e) => {
   else if (a.id === "rv-go") { if (!rvReady()) return; const t = RV_TYPES.find((x) => x.id === RV.type);
     rvEl("rv-done-text").textContent = t.l + " · " + RV_DAYS[RV.day][2] + " à " + rvH(RV.time);
     rvEl("rv-done-sub").textContent = RV.mode === "visio" ? "Une invitation avec le lien visio vous est envoyée par e-mail. Rappel la veille et 1 h avant." : "Je vous appelle au " + rvEl("rv-tel").value.trim() + ". Rappel par e-mail la veille et 1 h avant.";
+    RV_MINE.push({ type: t.l, dur: t.dur, day: RV.day, h: RV.time, mode: RV.mode === "visio" ? "Visio" : "Téléphone" }); RV_TAKEN[RV.day + "-" + RV.time] = 1; rvMine();
     rvEl("rdv-form").hidden = true; rvEl("rv-done").hidden = false; return; }
   rvRender();
 });
 rvEl("rv-tel").addEventListener("input", rvRender);
 rvRender();
+const RV_REASONS = ["Empêchement de dernière minute", "Je souhaite changer de créneau", "Le rendez-vous n'est plus nécessaire", "Autre (préciser)"];
+const RV_MINE = [{ type: "Point de corrections", dur: "20 min", day: 0, h: "10:30", mode: "Visio" }, { type: "Point de corrections", dur: "20 min", day: 5, h: "14:00", mode: "Téléphone" }];
+const RVX = { ask: -1, reason: "", other: "" };
+const rv24 = (r) => r.day === 0 && r.h < "15:00"; // démo : nous sommes lundi 7 déc., 15 h
+const rvEsc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const rvCxOk = () => !!RVX.reason && (RVX.reason !== RV_REASONS[3] || RVX.other.trim().length >= 3);
+function rvMine(){
+  rvEl("rv-list").innerHTML = RV_MINE.map((r, i) => {
+    let act;
+    if (r.cx) act = `<span class="rv-cxdone">Annulé · raison : ${rvEsc(r.cx)}. Charley est prévenue et le créneau est libéré.</span>`;
+    else if (rv24(r)) act = `<span class="rv-lock">Moins de 24 h avant : l'annulation en ligne n'est plus possible. <a href="espace-client.html">Écrivez à Charley par message</a>.</span>`;
+    else if (RVX.ask === i) act = `<div class="rv-cxf"><label><span>Raison de l'annulation <span style="color:#9A3B24">*</span></span><select id="rv-why"><option value="">Choisir une raison</option>${RV_REASONS.map((x) => `<option${RVX.reason === x ? " selected" : ""}>${x}</option>`).join("")}</select></label>`
+      + (RVX.reason === RV_REASONS[3] ? `<label><span>Précisez <span style="color:#9A3B24">*</span></span><textarea id="rv-why2" rows="2">${rvEsc(RVX.other)}</textarea></label>` : "")
+      + `<div class="row2"><button type="button" class="go" data-cxok="${i}" aria-disabled="${rvCxOk() ? "false" : "true"}">Confirmer l'annulation</button><button type="button" data-cxno="1">Garder le rendez-vous</button></div></div>`;
+    else act = `<button type="button" class="rv-cxl" data-cx="${i}">Annuler ce rendez-vous</button>`;
+    return `<li class="rv-item${r.cx ? " cx" : ""}"><span class="w">${r.type} · ${RV_DAYS[r.day][2]} à ${rvH(r.h)}</span><br><span class="m">${r.dur} · ${r.mode}</span><br>${act}</li>`; }).join("");
+}
+document.addEventListener("click", (e) => {
+  const a = e.target.closest("[data-cx]"); if (a) { RVX.ask = +a.dataset.cx; RVX.reason = ""; RVX.other = ""; rvMine(); rvEl("rv-why").focus(); return; }
+  if (e.target.closest("[data-cxno]")) { RVX.ask = -1; rvMine(); return; }
+  const o = e.target.closest("[data-cxok]"); if (o) { if (!rvCxOk()) return; const r = RV_MINE[+o.dataset.cxok];
+    r.cx = RVX.reason === RV_REASONS[3] ? RVX.other.trim() : RVX.reason; delete RV_TAKEN[r.day + "-" + r.h]; RVX.ask = -1; rvMine(); rvRender(); }
+});
+document.addEventListener("change", (e) => { if (e.target.id === "rv-why") { RVX.reason = e.target.value; rvMine(); const t = rvEl("rv-why2"); if (t) t.focus(); } });
+document.addEventListener("input", (e) => { if (e.target.id === "rv-why2") { RVX.other = e.target.value; const b = document.querySelector("[data-cxok]"); if (b) b.setAttribute("aria-disabled", rvCxOk() ? "false" : "true"); } });
+rvMine();
 </script>
 <section style="background: #1B1410; color: #F2EEE7">
 <div style="max-width: 1280px; margin: 0 auto; padding: 48px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px">

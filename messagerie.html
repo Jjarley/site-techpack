@@ -84,6 +84,13 @@ textarea{flex:1;border:1px solid var(--line);padding:10px;font:inherit;font-size
 .slot small{display:block;font-size:10px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ag-legend{margin:8px 0 0;font-size:11px;color:#6B5D50;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
 .lg{display:inline-block;width:12px;height:12px;border:1px solid #1B1410;vertical-align:middle;margin-right:4px}.lg.rdv{background:#1B1410}.lg.off{background:repeating-linear-gradient(45deg,#F2EEE7 0 3px,#E6DED2 3px 6px);border-color:#CFC3B4}.lg.past{background:#F4F1EC;border-color:#E6DED2}
+.ag-next li.cx .when,.ag-next li.cx .ag-type{text-decoration:line-through;color:#9A8F82}
+.ag-cxl{font:inherit;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;border:1px solid #9A3B24;color:#9A3B24;background:#fff;padding:5px 8px;cursor:pointer;margin-top:6px}
+.ag-cxform{margin-top:8px;background:#FBF1EE;border-left:3px solid #9A3B24;padding:10px 12px;font-size:12px}
+.ag-cxform textarea{display:block;width:100%;box-sizing:border-box;margin:6px 0 8px;border:1px solid #DDD3C4;padding:6px 8px;font:inherit;font-size:12px;background:#fff}
+.ag-cxform .row2{display:flex;flex-wrap:wrap;gap:6px}
+.ag-cxform .go{background:#9A3B24;border-color:#9A3B24;color:#fff}
+.ag-cxdone{display:block;margin-top:4px;font-size:12px;font-weight:700;color:#9A3B24}
 </style>
 </head>
 <body>
@@ -248,18 +255,23 @@ CONVS.find(x=>x.id===cur).unread=0;
 render();
 const AG_DAYS = ["Lun. 7 déc.","Mar. 8 déc.","Mer. 9 déc.","Jeu. 10 déc.","Ven. 11 déc."];
 const AG_SLOTS = ["09:30","10:30","11:30","14:00","15:00","16:00","17:00"];
-const AG_RDV = [{d:1,h:"10:30",type:"Appel de cadrage",dur:"30 min",mode:"Visio",c:"ondine"},{d:2,h:"15:00",type:"Point de corrections",dur:"20 min",mode:"Téléphone",c:"sauge"},{d:3,h:"11:30",type:"Point de corrections",dur:"20 min",mode:"Visio",c:"verveine"},{d:4,h:"16:00",type:"Appel de cadrage",dur:"30 min",mode:"Visio",c:"lune"}];
+const AG_RDV = [{d:1,h:"10:30",type:"Point de corrections",dur:"20 min",mode:"Visio",c:"ondine"},{d:2,h:"15:00",type:"Point de corrections",dur:"20 min",mode:"Téléphone",c:"sauge"},{d:3,h:"11:30",type:"Point de corrections",dur:"20 min",mode:"Visio",c:"verveine"},{d:4,h:"16:00",type:"Appel de cadrage",dur:"30 min",mode:"Visio",c:"lune"}];
 const AG_OFF0 = ["2-09:30","2-10:30"];
 const agPast = (d, h) => d === 0 && h < "15:00";
-const agOff = new Set(AG_OFF0);
+const agOff = new Set(AG_OFF0); const agCx = {}; let agAsk = -1;
 function agRender(){
-  document.getElementById("ag-next").innerHTML = AG_RDV.map(r=>`<li><span class="when">${AG_DAYS[r.d]} · ${r.h}</span><span class="ag-mode">${r.mode}</span><br>${esc(r.type)} · ${r.dur}<br><button type="button" class="ag-link" data-open="${r.c}">${esc(client(r.c).marque)} · ouvrir la conversation</button></li>`).join("");
-  document.getElementById("ag-week").innerHTML = AG_DAYS.map((d,i)=>`<div class="ag-day"><h4>${d.replace(" déc.","")}</h4>` + AG_SLOTS.map(h=>{ const r=AG_RDV.find(x=>x.d===i&&x.h===h), k=i+"-"+h;
+  document.getElementById("ag-next").innerHTML = AG_RDV.map((r,ri)=>{ const cx=agCx[ri]; const who=esc(client(r.c).marque);
+    let act = cx ? `<span class="ag-cxdone">Annulé${cx.msg?" · « "+esc(cx.msg)+" »":""} · client prévenu par e-mail</span>` : (agAsk===ri ? `<div class="ag-cxform"><strong>Annuler ce rendez-vous ?</strong> ${who} est prévenu par e-mail et le créneau redevient libre.<label class="sr" for="ag-msg">Message au client</label><textarea id="ag-msg" rows="2" placeholder="Message au client (facultatif) : raison, nouveau créneau proposé…"></textarea><div class="row2"><button type="button" class="ag-btn go" data-cxok="${ri}">Confirmer l'annulation</button><button type="button" class="ag-btn" data-cxno="1">Garder</button></div></div>` : `<button type="button" class="ag-link" data-open="${r.c}">${who} · ouvrir la conversation</button><br><button type="button" class="ag-cxl" data-cx="${ri}">Annuler le rendez-vous</button>`);
+    return `<li class="${cx?"cx":""}"><span class="when">${AG_DAYS[r.d]} · ${r.h}</span><span class="ag-mode">${r.mode}</span><br><span class="ag-type">${esc(r.type)} · ${r.dur}</span><br>${act}</li>`; }).join("");
+  document.getElementById("ag-week").innerHTML = AG_DAYS.map((d,i)=>`<div class="ag-day"><h4>${d.replace(" déc.","")}</h4>` + AG_SLOTS.map(h=>{ const r=AG_RDV.find((x,xi)=>x.d===i&&x.h===h&&!agCx[xi]), k=i+"-"+h;
     if(r) return `<span class="slot rdv">${h}<small>${esc(client(r.c).marque)}</small></span>`;
     if(agPast(i,h)) return `<span class="slot past">${h}<small>Passé</small></span>`;
     const off=agOff.has(k); return `<button type="button" class="slot${off?" off":""}" data-slot="${k}" aria-pressed="${off}" aria-label="${d} ${h} : ${off?"bloqué, cliquer pour libérer":"libre, cliquer pour bloquer"}">${h}<small>${off?"Bloqué":"Libre"}</small></button>`; }).join("") + `</div>`).join("");
 }
 document.addEventListener("click", e=>{
+  const cxb=e.target.closest("[data-cx]"); if(cxb){ agAsk=+cxb.dataset.cx; agRender(); const t=document.getElementById("ag-msg"); if(t) t.focus(); return; }
+  if(e.target.closest("[data-cxno]")){ agAsk=-1; agRender(); return; }
+  const cxo=e.target.closest("[data-cxok]"); if(cxo){ const ri=+cxo.dataset.cxok; agCx[ri]={msg:(document.getElementById("ag-msg").value||"").trim()}; agAsk=-1; agRender(); return; }
   const sl=e.target.closest("[data-slot]"); if(sl){ const k=sl.dataset.slot; agOff.has(k)?agOff.delete(k):agOff.add(k); agRender(); return; }
   const op=e.target.closest("[data-open]"); if(op){ cur=op.dataset.open; const c=CONVS.find(x=>x.id===cur); if(c) c.unread=0; render(); document.querySelector(".app").scrollIntoView({behavior:"smooth"}); return; }
   if(e.target.closest("#ag-copy")){ const b=document.getElementById("ag-copy"); try{ navigator.clipboard && navigator.clipboard.writeText(location.href.replace(/messagerie\.html.*$/,"rendez-vous.html")).catch(()=>{}); }catch(err){} b.textContent="Lien copié ✓"; setTimeout(()=>{ b.textContent="Copier le lien de réservation"; },2000); }
