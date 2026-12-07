@@ -61,6 +61,29 @@ textarea{flex:1;border:1px solid var(--line);padding:10px;font:inherit;font-size
 .links{display:flex;flex-direction:column;gap:6px;margin-top:14px}.links a{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;border:1px solid var(--ink);padding:9px 10px;text-decoration:none;text-align:center}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.agenda{margin-top:28px;background:#fff;border:1px solid var(--line);padding:22px}
+.ag-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:16px}
+.agenda h2{margin:0;font-family:Unbounded,sans-serif;font-weight:400;font-size:20px;text-transform:uppercase}
+.sub-ag{margin:4px 0 0;font-size:12px;color:#6B5D50}
+.ag-actions{display:flex;flex-wrap:wrap;gap:8px}
+.ag-btn{font:inherit;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;border:1px solid #1B1410;padding:9px 12px;text-decoration:none;background:#fff;color:#1B1410;cursor:pointer}
+.ag-btn.main{background:#1B1410;color:#F2EEE7}
+.ag-grid{display:grid;grid-template-columns:minmax(220px,1fr) minmax(0,2fr) minmax(220px,1fr);gap:24px}
+@media (max-width:1100px){.ag-grid{grid-template-columns:1fr}}
+.ag-next{list-style:none;margin:8px 0 0;padding:0}
+.ag-next li{border-top:1px solid var(--line);padding:10px 0;font-size:13px}
+.ag-next .when{font-weight:800}
+.ag-mode{display:inline-block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;border:1px solid #7A5230;color:#7A5230;padding:1px 6px;margin-left:6px}
+.ag-link{font:inherit;font-size:12px;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;color:#1B1410;margin-top:4px}
+.ag-week{display:grid;grid-template-columns:repeat(5,minmax(92px,1fr));gap:6px;margin-top:8px;overflow-x:auto}
+.ag-day h4{margin:0 0 6px;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.slot{display:block;width:100%;box-sizing:border-box;margin:0 0 4px;min-height:34px;padding:4px 6px;font:inherit;font-size:11px;text-align:left;border:1px solid #1B1410;background:#fff;color:#1B1410;cursor:pointer;line-height:1.2}
+.slot.rdv{background:#1B1410;color:#F2EEE7;cursor:default}
+.slot.off{background:repeating-linear-gradient(45deg,#F2EEE7 0 6px,#E6DED2 6px 12px);border-color:#CFC3B4;color:#6B5D50}
+.slot.past{background:#F4F1EC;border-color:#E6DED2;color:#B3A796;cursor:default}
+.slot small{display:block;font-size:10px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ag-legend{margin:8px 0 0;font-size:11px;color:#6B5D50;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+.lg{display:inline-block;width:12px;height:12px;border:1px solid #1B1410;vertical-align:middle;margin-right:4px}.lg.rdv{background:#1B1410}.lg.off{background:repeating-linear-gradient(45deg,#F2EEE7 0 3px,#E6DED2 3px 6px);border-color:#CFC3B4}.lg.past{background:#F4F1EC;border-color:#E6DED2}
 </style>
 </head>
 <body>
@@ -107,6 +130,14 @@ textarea{flex:1;border:1px solid var(--line);padding:10px;font:inherit;font-size
 </section>
 <aside class="ctx" id="ctx" aria-label="Commande liée"></aside>
 </div>
+<section class="agenda" id="agenda" aria-label="Agenda des rendez-vous">
+<div class="ag-head"><div><h2>Agenda des rendez-vous</h2><p class="sub-ag">Démo · une fois branché, synchronisé avec votre agenda (Google, Outlook ou Apple). Le client réserve depuis son espace client ou le lien envoyé dans la conversation.</p></div><div class="ag-actions"><a href="rendez-vous.html" class="ag-btn">Voir la page de réservation client</a><button type="button" class="ag-btn main" id="ag-copy">Copier le lien de réservation</button></div></div>
+<div class="ag-grid">
+<div><p class="lbl">À venir</p><ul id="ag-next" class="ag-next"></ul></div>
+<div style="min-width:0"><p class="lbl">Semaine du 7 au 11 déc. · cliquez sur un créneau libre pour le bloquer</p><div id="ag-week" class="ag-week"></div><p class="ag-legend"><span><span class="lg"></span>Libre</span><span><span class="lg rdv"></span>Réservé</span><span><span class="lg off"></span>Bloqué</span><span><span class="lg past"></span>Passé</span></p></div>
+<div><p class="lbl">Mes disponibilités</p><dl class="dl"><dt>Rendez-vous</dt><dd>Appel de cadrage · 30 min<br>Point de corrections · 20 min</dd><dt>Format</dt><dd>Visio (lien envoyé automatiquement) ou téléphone</dd><dt>Horaires</dt><dd>Lun.–ven., 9 h 30–12 h et 14 h–17 h 30 [à confirmer]</dd><dt>Délai</dt><dd>Réservation au moins 24 h à l'avance</dd><dt>Rappels</dt><dd>E-mail la veille et 1 h avant</dd></dl></div>
+</div>
+</section>
 </main>
 <script>
 const CLIENTS = [
@@ -160,7 +191,7 @@ const CONVS = [
   suggestion:"Bonjour Léa, avez-vous pu consulter votre devis ? Je reste disponible pour un appel rapide si vous avez des questions sur le contenu du dossier.",
   reply:"Oui, je l'accepte demain matin !"}
 ];
-const QUICK = ["Bien reçu, je regarde et je reviens vers vous aujourd'hui.","Pouvez-vous m'envoyer une photo du détail concerné ?","Je vous propose un appel de 15 min : quel créneau vous arrange ?","Votre dossier avance bien, je vous tiens au courant."];
+const QUICK = ["Bien reçu, je regarde et je reviens vers vous aujourd'hui.","Pouvez-vous m'envoyer une photo du détail concerné ?","Je vous propose un appel de 15 min : quel créneau vous arrange ?","Votre dossier avance bien, je vous tiens au courant.","Réservez votre appel en ligne, sur mes créneaux libres : [lien de réservation]"];
 
 const PAY = {paid:["Payé","background:#1B1410;color:#fff"], part:["Acompte reçu","background:#E6DED2;border-color:#7A5230"], wait:["En attente","background:#fff"], late:["En retard","background:#9A3B24;border-color:#9A3B24;color:#fff"], none:["Pas facturé","border-color:#DDD3C4;color:#6B5D50"]};
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -215,6 +246,26 @@ document.getElementById("q").addEventListener("input", e=>{ q=e.target.value; li
 const p=new URLSearchParams(location.search).get("c"); if(p && CONVS.some(x=>x.id===p)) cur=p;
 CONVS.find(x=>x.id===cur).unread=0;
 render();
+const AG_DAYS = ["Lun. 7 déc.","Mar. 8 déc.","Mer. 9 déc.","Jeu. 10 déc.","Ven. 11 déc."];
+const AG_SLOTS = ["09:30","10:30","11:30","14:00","15:00","16:00","17:00"];
+const AG_RDV = [{d:1,h:"10:30",type:"Appel de cadrage",dur:"30 min",mode:"Visio",c:"ondine"},{d:2,h:"15:00",type:"Point de corrections",dur:"20 min",mode:"Téléphone",c:"sauge"},{d:3,h:"11:30",type:"Point de corrections",dur:"20 min",mode:"Visio",c:"verveine"},{d:4,h:"16:00",type:"Appel de cadrage",dur:"30 min",mode:"Visio",c:"lune"}];
+const AG_OFF0 = ["2-09:30","2-10:30"];
+const agPast = (d, h) => d === 0 && h < "15:00";
+const agOff = new Set(AG_OFF0);
+function agRender(){
+  document.getElementById("ag-next").innerHTML = AG_RDV.map(r=>`<li><span class="when">${AG_DAYS[r.d]} · ${r.h}</span><span class="ag-mode">${r.mode}</span><br>${esc(r.type)} · ${r.dur}<br><button type="button" class="ag-link" data-open="${r.c}">${esc(client(r.c).marque)} · ouvrir la conversation</button></li>`).join("");
+  document.getElementById("ag-week").innerHTML = AG_DAYS.map((d,i)=>`<div class="ag-day"><h4>${d.replace(" déc.","")}</h4>` + AG_SLOTS.map(h=>{ const r=AG_RDV.find(x=>x.d===i&&x.h===h), k=i+"-"+h;
+    if(r) return `<span class="slot rdv">${h}<small>${esc(client(r.c).marque)}</small></span>`;
+    if(agPast(i,h)) return `<span class="slot past">${h}<small>Passé</small></span>`;
+    const off=agOff.has(k); return `<button type="button" class="slot${off?" off":""}" data-slot="${k}" aria-pressed="${off}" aria-label="${d} ${h} : ${off?"bloqué, cliquer pour libérer":"libre, cliquer pour bloquer"}">${h}<small>${off?"Bloqué":"Libre"}</small></button>`; }).join("") + `</div>`).join("");
+}
+document.addEventListener("click", e=>{
+  const sl=e.target.closest("[data-slot]"); if(sl){ const k=sl.dataset.slot; agOff.has(k)?agOff.delete(k):agOff.add(k); agRender(); return; }
+  const op=e.target.closest("[data-open]"); if(op){ cur=op.dataset.open; const c=CONVS.find(x=>x.id===cur); if(c) c.unread=0; render(); document.querySelector(".app").scrollIntoView({behavior:"smooth"}); return; }
+  if(e.target.closest("#ag-copy")){ const b=document.getElementById("ag-copy"); try{ navigator.clipboard && navigator.clipboard.writeText(location.href.replace(/messagerie\.html.*$/,"rendez-vous.html")).catch(()=>{}); }catch(err){} b.textContent="Lien copié ✓"; setTimeout(()=>{ b.textContent="Copier le lien de réservation"; },2000); }
+});
+agRender();
+
 </script>
 </body>
 </html>

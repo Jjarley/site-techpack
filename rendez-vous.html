@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prendre rendez-vous · [Studio]</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;600&amp;family=Manrope:wght@400;600;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+.seg{height:6px;background:#DDD3C4}.seg.on{background:#1B1410}.seg.now{background:#7A5230}
+.tag{display:inline-block;padding:4px 10px;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;font-weight:800;white-space:nowrap}
+.step{transition:background-color 220ms var(--ease-out)}@media (hover:hover) and (pointer:fine){.step:hover{background-color:#F2EEE7}}
+a{color:#1B1410}a:hover{color:#7A5230}
+:root{--ease-out:cubic-bezier(0.23,1,0.32,1)}
+a,button,summary{transition:color 180ms var(--ease-out),background-color 180ms var(--ease-out),border-color 180ms var(--ease-out),transform 160ms var(--ease-out)}
+a:active,button:active{transform:scale(0.97)}
+:focus-visible{outline:2px solid #7A5230;outline-offset:3px}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.rise{animation:rise 720ms var(--ease-out) both}.d1{animation-delay:90ms}.d2{animation-delay:180ms}.d3{animation-delay:270ms}
+.lift{transition:transform 240ms var(--ease-out),box-shadow 240ms var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.lift:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(27,20,16,0.12)}.offre:hover{background-color:#E6DED2}}
+.offre{transition:background-color 220ms var(--ease-out)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.to-top{transition:transform 200ms var(--ease-out),background-color 180ms var(--ease-out)}@media (hover:hover) and (pointer:fine){.to-top:hover{transform:translateY(-3px);background-color:#E6DED2!important}}
+</style>
+<style>
+:root{--ease-out:cubic-bezier(0.23,1,0.32,1)}
+button{transition:background-color 180ms var(--ease-out),transform 160ms var(--ease-out)}
+button:active{transform:scale(0.97)}
+:focus-visible{outline:2px solid #7A5230;outline-offset:3px}
+@keyframes panelIn{from{opacity:0;transform:scale(0.96) translateY(8px)}to{opacity:1;transform:none}}
+.panel{transform-origin:bottom right;animation:panelIn 240ms var(--ease-out) both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+:root{--ease-out:cubic-bezier(0.23,1,0.32,1)}
+button{transition:background-color 180ms var(--ease-out),color 180ms var(--ease-out),transform 160ms var(--ease-out)}
+button:active{transform:scale(0.97)}
+:focus-visible{outline:2px solid #7A5230;outline-offset:3px}
+@keyframes barIn{from{opacity:0;transform:translateY(100%)}to{opacity:1;transform:none}}
+.cookie-bar{animation:barIn 420ms var(--ease-out) 300ms both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.to-top{opacity:0;pointer-events:none}.to-top.show{opacity:1;pointer-events:auto}
+
+[hidden]{display:none!important}
+.assistant > div{padding:0!important}
+html{scroll-behavior:smooth}
+@media (max-width: 760px){h1{font-size:44px!important} h2{font-size:30px!important}}
+.rdv-wrap{max-width:1080px;margin:0 auto;padding:56px 40px 120px}
+.rdv-wrap h1{margin:0 0 12px;font-family:Unbounded,sans-serif;font-weight:400;font-size:56px;line-height:1;text-transform:uppercase}
+.rdv-step{border-top:1px solid #1B1410;padding:24px 0}
+.rdv-step h2{margin:0 0 14px;font-family:Unbounded,sans-serif;font-weight:400;font-size:18px;text-transform:uppercase}
+.rdv-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.rdv-opt{font:inherit;text-align:left;border:1px solid #1B1410;background:#fff;color:#1B1410;padding:14px 16px;cursor:pointer}
+.rdv-opt strong{display:block;font-size:14px}.rdv-opt span{display:block;font-size:12px;color:#6B5D50;margin-top:2px}
+.rdv-opt[aria-pressed="true"]{background:#1B1410;color:#F2EEE7}.rdv-opt[aria-pressed="true"] span{color:#CFC3B4}
+.rdv-days{display:flex;flex-wrap:wrap;gap:8px}
+.rdv-day{font:inherit;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border:1px solid #1B1410;background:#fff;color:#1B1410;min-width:72px;min-height:56px;padding:6px 10px;cursor:pointer;line-height:1.25}
+.rdv-day small{display:block;font-size:10px;font-weight:600;letter-spacing:0;text-transform:none;color:#6B5D50}
+.rdv-day[aria-pressed="true"]{background:#1B1410;color:#F2EEE7}.rdv-day[aria-pressed="true"] small{color:#CFC3B4}
+.rdv-times{display:flex;flex-wrap:wrap;gap:8px}
+.rdv-time{font:inherit;font-size:14px;font-weight:800;border:1px solid #1B1410;background:#fff;color:#1B1410;min-width:84px;min-height:44px;cursor:pointer}
+.rdv-time[aria-pressed="true"]{background:#7A5230;border-color:#7A5230;color:#fff}
+.rdv-field{display:flex;flex-direction:column;gap:4px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;margin-top:14px;max-width:520px}
+.rdv-field input,.rdv-field textarea{border:0;border-bottom:1px solid #1B1410;padding:8px 0;font:inherit;font-size:14px;font-weight:400;letter-spacing:0;text-transform:none;background:transparent}
+.rdv-recap{background:#F2EEE7;border-left:3px solid #7A5230;padding:16px 18px;margin:8px 0 14px;font-size:14px}
+.rdv-go{display:block;width:100%;min-height:52px;background:#1B1410;color:#F2EEE7;border:0;font:inherit;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;cursor:pointer}
+.rdv-go[aria-disabled="true"]{opacity:.45;cursor:not-allowed}
+.rdv-done{background:#2E1E14;color:#F2EEE7;padding:28px}
+.rdv-done a{color:#F2EEE7}
+.rdv-muted{margin:0;font-size:13px;color:#6B5D50}
+@media (max-width:760px){.rdv-wrap{padding:32px 16px 120px}.rdv-wrap h1{font-size:34px}}
+</style>
+</head>
+<body>
+<div id="haut" style="background: #FFFFFF; color: #1B1410; font-family: Manrope, system-ui, sans-serif; font-size: 14px; line-height: 1.6; overflow: hidden">
+
+<header style="border-bottom: 1px solid #DDD3C4">
+<div style="max-width: 1280px; margin: 0 auto; padding: 20px 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase">
+<a href="index.html" style="font-family: Unbounded, sans-serif; font-size: 16px; letter-spacing: 0.04em; text-decoration: none">[STUDIO]</a>
+<nav aria-label="Espace client" style="display: flex; flex-wrap: wrap; gap: 32px">
+<a href="espace-client.html#suivi" style="text-decoration: none; font-weight: 800">Mon projet</a>
+<a href="espace-client.html#documents" style="text-decoration: none">Documents</a>
+<a href="espace-client.html#messages" style="text-decoration: none">Messages</a>
+<a href="espace-client.html#commande" style="text-decoration: none">Factures</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 16px">
+<span><a href="#fr" style="text-decoration: none; font-weight: 800">FR</a> | <a href="#en" style="text-decoration: none; color: #6B5D50">EN</a></span>
+<span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 50%; background: #2E1E14; color: #F2EEE7; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; letter-spacing: 0.04em">LM</span>
+<a href="index.html" style="text-decoration: none; color: #6B5D50">Se déconnecter</a>
+</div>
+</div>
+</header>
+<main class="rdv-wrap">
+<p style="margin:0 0 8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800"><a href="espace-client.html" style="color:#7A5230;text-decoration:none">← Mon espace</a> <span style="color:#7A5230">· Rendez-vous</span></p>
+<h1>Prendre rendez-vous</h1>
+<p class="rdv-muted" style="max-width:560px;margin-bottom:28px">Choisissez le type d'échange, la visio ou le téléphone, puis un créneau libre. Vous recevez la confirmation par e-mail, et un rappel la veille.</p>
+<div id="rdv-form">
+<section class="rdv-step"><h2>1. Type de rendez-vous</h2><div class="rdv-opts" id="rv-types" role="group" aria-label="Type de rendez-vous"></div></section>
+<section class="rdv-step"><h2>2. Visio ou téléphone</h2><div class="rdv-opts" id="rv-modes" role="group" aria-label="Format"></div>
+<label class="rdv-field" id="rv-tel-wrap" hidden><span>Votre numéro de téléphone <span style="color:#9A3B24">*</span></span><input id="rv-tel" type="tel" placeholder="06 12 34 56 78" autocomplete="tel"></label></section>
+<section class="rdv-step"><h2>3. Jour</h2><div class="rdv-days" id="rv-days" role="group" aria-label="Jour"></div></section>
+<section class="rdv-step"><h2>4. Heure <span style="font-family:Manrope,sans-serif;font-size:12px;text-transform:none;color:#6B5D50">· heure de Paris · créneaux libres seulement</span></h2><div class="rdv-times" id="rv-times" role="group" aria-label="Heure"></div>
+<label class="rdv-field"><span>Un point à préparer ? <span style="font-weight:400;letter-spacing:0;text-transform:none;color:#6B5D50">(facultatif)</span></span><textarea id="rv-note" rows="3" placeholder="Ex. la longueur du lien de taille, la fiche du crêpe…"></textarea></label></section>
+<section class="rdv-step"><div class="rdv-recap" id="rv-recap"></div><button type="button" class="rdv-go" id="rv-go" aria-disabled="true">Confirmer le rendez-vous</button><p class="rdv-muted" style="margin-top:10px;text-align:center">Démo : aucun rendez-vous n'est réellement enregistré.</p></section>
+</div>
+<div class="rdv-done" id="rv-done" hidden role="status"><p style="margin:0 0 6px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:#E6C9A8">Rendez-vous confirmé</p><p id="rv-done-text" style="margin:0 0 12px;font-family:Unbounded,sans-serif;font-size:20px;text-transform:uppercase"></p><p id="rv-done-sub" style="margin:0 0 16px;font-size:13px"></p><p style="margin:0;font-size:13px"><a href="espace-client.html">Retour à mon espace</a> · Vous pouvez déplacer ou annuler jusqu'à 24 h avant, depuis l'e-mail de confirmation.</p></div>
+</main>
+<script>
+const RV_TYPES = [{ id: "cadrage", l: "Appel de cadrage", dur: "30 min", d: "Pour lancer ou préciser votre projet : pièce, matières, tailles, délais." }, { id: "corr", l: "Point de corrections", dur: "20 min", d: "Pour revoir ensemble une série de corrections sur votre dossier." }];
+const RV_MODES = [{ id: "visio", l: "Visio", d: "Le lien vous est envoyé par e-mail" }, { id: "tel", l: "Téléphone", d: "Je vous appelle au numéro indiqué" }];
+const RV_DAYS = [["Mar.", "8", "mardi 8 décembre"], ["Mer.", "9", "mercredi 9 décembre"], ["Jeu.", "10", "jeudi 10 décembre"], ["Ven.", "11", "vendredi 11 décembre"], ["Lun.", "14", "lundi 14 décembre"], ["Mar.", "15", "mardi 15 décembre"], ["Mer.", "16", "mercredi 16 décembre"], ["Jeu.", "17", "jeudi 17 décembre"], ["Ven.", "18", "vendredi 18 décembre"], ["Lun.", "21", "lundi 21 décembre"]];
+const RV_SLOTS = ["09:30", "10:30", "11:30", "14:00", "15:00", "16:00", "17:00"];
+const RV_TAKEN = { "0-10:30": 1, "1-15:00": 1, "2-11:30": 1, "3-16:00": 1, "1-09:30": 1, "1-10:30": 1 };
+const rvFree = (di) => RV_SLOTS.filter((h, si) => !RV_TAKEN[di + "-" + h] && (di < 4 || (di * 3 + si) % 5 !== 2));
+const RV = { type: "", mode: "", day: -1, time: "" };
+const rvEl = (id) => document.getElementById(id);
+const rvH = (h) => h.replace(":", " h ");
+function rvReady(){ return !!(RV.type && RV.mode && RV.day >= 0 && RV.time && (RV.mode !== "tel" || rvEl("rv-tel").value.trim().length >= 8)); }
+function rvRender(){
+  rvEl("rv-types").innerHTML = RV_TYPES.map((t) => `<button type="button" class="rdv-opt" data-rt="${t.id}" aria-pressed="${RV.type === t.id}"><strong>${t.l} · ${t.dur}</strong><span>${t.d}</span></button>`).join("");
+  rvEl("rv-modes").innerHTML = RV_MODES.map((m) => `<button type="button" class="rdv-opt" data-rm="${m.id}" aria-pressed="${RV.mode === m.id}"><strong>${m.l}</strong><span>${m.d}</span></button>`).join("");
+  rvEl("rv-tel-wrap").hidden = RV.mode !== "tel";
+  rvEl("rv-days").innerHTML = RV_DAYS.map((d, i) => { const n = rvFree(i).length; return `<button type="button" class="rdv-day" data-rd="${i}" aria-pressed="${RV.day === i}">${d[0]} ${d[1]}<small>${n} créneau${n > 1 ? "x" : ""}</small></button>`; }).join("");
+  rvEl("rv-times").innerHTML = RV.day < 0 ? '<p class="rdv-muted">Choisissez d\'abord un jour.</p>' : rvFree(RV.day).map((h) => `<button type="button" class="rdv-time" data-rh="${h}" aria-pressed="${RV.time === h}">${rvH(h)}</button>`).join("");
+  const t = RV_TYPES.find((x) => x.id === RV.type), m = RV_MODES.find((x) => x.id === RV.mode);
+  rvEl("rv-recap").innerHTML = "<strong>Votre rendez-vous :</strong> " + [t ? t.l + " (" + t.dur + ")" : "type à choisir", m ? m.l.toLowerCase() : "visio ou téléphone à choisir", RV.day >= 0 ? RV_DAYS[RV.day][2] : "jour à choisir", RV.time ? "à " + rvH(RV.time) : "heure à choisir"].join(" · ");
+  rvEl("rv-go").setAttribute("aria-disabled", rvReady() ? "false" : "true");
+}
+document.addEventListener("click", (e) => {
+  const a = e.target.closest("[data-rt],[data-rm],[data-rd],[data-rh],#rv-go"); if (!a) return;
+  if (a.dataset.rt) RV.type = a.dataset.rt; else if (a.dataset.rm) RV.mode = a.dataset.rm; else if (a.dataset.rd) { RV.day = +a.dataset.rd; RV.time = ""; } else if (a.dataset.rh) RV.time = a.dataset.rh;
+  else if (a.id === "rv-go") { if (!rvReady()) return; const t = RV_TYPES.find((x) => x.id === RV.type);
+    rvEl("rv-done-text").textContent = t.l + " · " + RV_DAYS[RV.day][2] + " à " + rvH(RV.time);
+    rvEl("rv-done-sub").textContent = RV.mode === "visio" ? "Une invitation avec le lien visio vous est envoyée par e-mail. Rappel la veille et 1 h avant." : "Je vous appelle au " + rvEl("rv-tel").value.trim() + ". Rappel par e-mail la veille et 1 h avant.";
+    rvEl("rdv-form").hidden = true; rvEl("rv-done").hidden = false; return; }
+  rvRender();
+});
+rvEl("rv-tel").addEventListener("input", rvRender);
+rvRender();
+</script>
+<section style="background: #1B1410; color: #F2EEE7">
+<div style="max-width: 1280px; margin: 0 auto; padding: 48px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px">
+<p style="margin: 0; font-family: Unbounded, sans-serif; font-size: 16px">[STUDIO]</p>
+<p style="margin: 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #CFC3B4">CGV | Mentions légales | Confidentialité</p>
+</div>
+</section>
+<a href="#haut" aria-label="Revenir en haut de page" class="to-top" style="position: fixed; right: 24px; bottom: 96px; z-index: 55; width: 48px; height: 48px; border-radius: 50%; background: #F2EEE7; color: #1B1410; border: 1px solid #1B1410; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 18px; box-shadow: 0 8px 20px rgba(27,20,16,0.15)">↑</a>
+<div style="position: fixed; left: 0; right: 0; bottom: 0; z-index: 70">
+
+
+<div style="font-family: Manrope, system-ui, sans-serif; color: #1B1410; font-size: 13px; line-height: 1.5">
+<div id="cookie-wrap" hidden>
+<section class="cookie-bar" aria-label="Gestion des cookies" style="background: #FFFFFF; border-top: 1px solid #1B1410; box-shadow: 0 -10px 30px rgba(27,20,16,0.10); position: relative">
+<button type="button" aria-label="Continuer sans accepter" data-action="cookie-refuse" style="position: absolute; top: 4px; right: 8px; width: 44px; height: 44px; border: 0; background: transparent; color: #6B5D50; font: inherit; font-size: 16px; cursor: pointer">✕</button>
+<div style="max-width: 1280px; margin: 0 auto; padding: 22px 64px 22px 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 40px">
+<p style="margin: 0; flex: 1 1 520px; min-width: 0; max-width: 760px">Ce site utilise des cookies nécessaires à son fonctionnement et, avec votre accord, des cookies de mesure d'audience et de personnalisation. Vous pouvez changer d'avis à tout moment. <a href="#cookies" style="color: #1B1410; font-weight: 600">Politique de cookies</a></p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" data-action="cookie-settings" style="min-height: 44px; padding: 0 20px; font: inherit; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 800; cursor: pointer; border: 1px solid #1B1410; background: transparent; color: #1B1410; border-color: transparent; text-decoration: underline">Paramétrer</button>
+<button type="button" data-action="cookie-refuse" style="min-height: 44px; padding: 0 20px; font: inherit; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 800; cursor: pointer; border: 1px solid #1B1410; background: #1B1410; color: #F2EEE7">Tout refuser</button>
+<button type="button" data-action="cookie-accept" style="min-height: 44px; padding: 0 20px; font: inherit; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 800; cursor: pointer; border: 1px solid #1B1410; background: #1B1410; color: #F2EEE7">Tout accepter</button>
+</div>
+</div>
+<div id="cookie-settings" hidden>
+<div style="border-top: 1px solid #DDD3C4; background: #F2EEE7">
+<div style="max-width: 1280px; margin: 0 auto; padding: 20px 40px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 16px 32px; align-items: start">
+<div><p style="margin: 0 0 4px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800">Nécessaires</p><p style="margin: 0 0 8px; font-size: 12px; color: #4A3D32">Navigation, demande de devis, espace client. Toujours actifs.</p><span style="font-size: 11px; font-weight: 800; color: #6B5D50">TOUJOURS ACTIFS</span></div>
+<div><p style="margin: 0 0 4px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800">Mesure d'audience</p><p style="margin: 0 0 8px; font-size: 12px; color: #4A3D32">Statistiques anonymes de visite pour améliorer le site.</p><button type="button" role="switch" aria-checked="false" data-action="cookie-toggle" data-key="stats" style="min-height: 44px; padding: 0 20px; font: inherit; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 800; cursor: pointer; border: 1px solid #1B1410; min-width: 72px; background: transparent; color: #1B1410">Non</button></div>
+<div><p style="margin: 0 0 4px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800">Personnalisation</p><p style="margin: 0 0 8px; font-size: 12px; color: #4A3D32">Se souvenir de vos préférences, comme la langue.</p><button type="button" role="switch" aria-checked="false" data-action="cookie-toggle" data-key="perso" style="min-height: 44px; padding: 0 20px; font: inherit; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 800; cursor: pointer; border: 1px solid #1B1410; min-width: 72px; background: transparent; color: #1B1410">Non</button></div>
+<div style="align-self: end"><button type="button" data-action="cookie-save" style="min-height: 44px; padding: 0 20px; font: inherit; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 800; cursor: pointer; border: 1px solid #1B1410; width: 100%; background: #7A5230; border-color: #7A5230; color: #FFFFFF">Enregistrer mes choix</button></div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+
+</div>
+<div style="position: fixed; right: 16px; bottom: 16px; z-index: 50">
+<div class="assistant">
+
+<div style="font-family: Manrope, system-ui, sans-serif; color: #1B1410; font-size: 13px; line-height: 1.5; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; padding: 8px; box-sizing: border-box">
+<div class="as-panel" hidden>
+<section class="panel" aria-label="Assistant IA" style="width: 360px; background: #FFFFFF; border: 1px solid #1B1410; box-shadow: 0 18px 40px rgba(27,20,16,0.18); display: flex; flex-direction: column">
+<div style="background: #1B1410; color: #F2EEE7; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<div>
+<p style="margin: 0; font-family: Unbounded, sans-serif; font-size: 13px; text-transform: uppercase">Assistant [Studio]</p>
+<p style="margin: 2px 0 0; font-size: 11px; color: #CFC3B4">Assistant IA · répond en français et en anglais</p>
+</div>
+<button type="button" aria-label="Fermer l'assistant" data-action="toggle-assistant" style="background: transparent; border: 1px solid #6B5D50; color: #F2EEE7; width: 44px; height: 44px; cursor: pointer; font: inherit; font-size: 16px">✕</button>
+</div>
+<div style="padding: 16px; display: flex; flex-direction: column; gap: 10px; background: #F2EEE7">
+<p style="margin: 0; align-self: flex-start; background: #FFFFFF; border: 1px solid #DDD3C4; padding: 10px 12px; max-width: 85%">Bonjour, je réponds à vos questions sur les offres, les délais et le brief. Pour un devis, Charley vous répond en personne.</p>
+<p style="margin: 0; align-self: flex-end; background: #2E1E14; color: #F2EEE7; padding: 10px 12px; max-width: 85%">Je lance une veste doublée en 5 tailles. Quelle offre me faut-il ?</p>
+<p style="margin: 0; align-self: flex-start; background: #FFFFFF; border: 1px solid #DDD3C4; padding: 10px 12px; max-width: 85%">Pour une veste doublée, c'est l'offre <strong>Atelier</strong> (1 190 € HT) : dessins techniques, barème gradé jusqu'à 6 tailles, nomenclature avec doublure et entoilage, gamme de montage. Livraison sous 15 jours ouvrés.</p>
+<p style="margin: 0; align-self: flex-end; background: #2E1E14; color: #F2EEE7; padding: 10px 12px; max-width: 85%">J'ai déjà un patron, ça change quelque chose ?</p>
+<p style="margin: 0; align-self: flex-start; background: #FFFFFF; border: 1px solid #DDD3C4; padding: 10px 12px; max-width: 85%">Tant mieux : joignez-le au brief (PDF ou DXF). Il servira à vérifier les mesures. Voulez-vous réserver un appel de cadrage avec Charley ?</p>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px">
+<a href="commande.html" style="text-decoration: none; color: #1B1410; border: 1px solid #1B1410; padding: 6px 10px; font-size: 11px; font-weight: 600">Demander un devis Atelier</a>
+<a href="commande.html" style="text-decoration: none; color: #1B1410; border: 1px solid #1B1410; padding: 6px 10px; font-size: 11px; font-weight: 600">Parler à Charley</a>
+<a href="offres.html" style="text-decoration: none; color: #1B1410; border: 1px solid #1B1410; padding: 6px 10px; font-size: 11px; font-weight: 600">Comparer les offres</a>
+</div>
+<a href="https://claude.ai/artifact/RxbGiJUx9sybnyKETnj4VY" target="_blank" rel="noopener" style="align-self: stretch; text-align: center; text-decoration: none; background: #7A5230; color: #F2EEE7; padding: 10px 12px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 800">Essayer l'assistant en vrai (démo IA) ↗</a>
+</div>
+<form style="display: flex; border-top: 1px solid #1B1410">
+<label style="flex: 1; display: flex"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden">Votre message</span><input type="text" placeholder="Écrivez votre question…" style="flex: 1; border: 0; padding: 14px 16px; font: inherit"></label>
+<button type="button" style="background: #1B1410; color: #F2EEE7; border: 0; padding: 0 18px; min-height: 48px; font: inherit; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 800; cursor: pointer">Envoyer</button>
+</form>
+<p style="margin: 0; padding: 8px 16px; font-size: 10px; color: #6B5D50; border-top: 1px solid #DDD3C4">Vous échangez avec une IA. Les prix et délais affichés sont confirmés à la commande.</p>
+</section>
+</div>
+<button type="button" data-action="toggle-assistant" aria-label="Ouvrir l'assistant" style="display: flex; align-items: center; gap: 10px; background: #1B1410; color: #F2EEE7; border: 0; border-radius: 28px; padding: 0 20px 0 16px; height: 56px; font: inherit; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 800; cursor: pointer; box-shadow: 0 10px 24px rgba(27,20,16,0.25)">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F2EEE7" stroke-width="1.6" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path><path d="M8 10h8M8 13h5"></path></svg>
+Une question ?
+</button>
+</div>
+</div>
+</div>
+</div>
+<script src="site.js"></script>
+</body>
+</html>
