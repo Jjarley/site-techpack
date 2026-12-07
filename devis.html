@@ -47,6 +47,13 @@ a:active,button:active{transform:scale(0.97)}
 .sh-parties{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:22px 0}
 .sh-lbl{font-size:9px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:#6B5D50;margin-bottom:4px!important}
 .sh-box{background:#F2EEE7;padding:12px 14px}
+.dm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:14px 32px;font-size:13px}
+.sh-req{border:1px solid #DDD3C4;padding:10px 14px;margin:0 0 18px;display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;font-size:10.5px}
+.sh-req p span{color:#6B5D50}
+.sh-req .full{grid-column:1/-1}
+.ln-sz{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding-left:40px;font-size:12px;color:#6B5D50}
+.ln-sz b{color:#1B1410;font-weight:700}
+.ln-sz select{font:inherit;font-size:12px;border:1px solid #1B1410;background:#fff;padding:3px 6px}
 .sh-obj{margin-bottom:14px!important}
 .sh-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .sh-table th{font-size:9px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;text-align:left;border-bottom:1.5px solid #1B1410;padding:6px 6px}
@@ -61,6 +68,17 @@ a:active,button:active{transform:scale(0.97)}
 .sh-sign{margin-top:18px;border:1px solid #1B1410;padding:12px 14px;display:flex;justify-content:space-between;gap:16px}
 .sh-foot{margin-top:auto;padding-top:18px;border-top:1px solid #DDD3C4;font-size:9.5px;color:#6B5D50}
 .hyp{color:#7A5230;font-weight:800}
+.sheet{padding:40px 52px!important;font-size:11px!important;line-height:1.45!important}
+.sh-head{padding-bottom:12px!important}
+.sh-parties{margin:14px 0!important}
+.sh-box{padding:9px 12px!important}
+.sh-req{margin-bottom:12px!important;padding:8px 12px!important}
+.sh-table td{padding:5px 6px!important}
+.sh-tot{margin-top:8px!important}
+.sh-cond{margin-top:14px!important}
+.sh-cond ul{margin:0;padding-left:16px}
+.sh-sign{margin-top:12px!important;padding:9px 12px!important}
+.sh-foot{padding-top:12px!important}
 @media print{@page{size:A4;margin:0} body{background:#fff!important} body > *:not(.pv-overlay){display:none!important} .pv-overlay{position:static;background:none;padding:0;overflow:visible} .pv-bar{display:none!important} .sheet{box-shadow:none;width:210mm;height:297mm;min-height:0;overflow:hidden;margin:0}}
 
 [hidden]{display:none!important}
@@ -96,14 +114,11 @@ a:active,button:active{transform:scale(0.97)}
 
 <div id="demandes" class="card">
 <h2>1. Demande du client</h2>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:16px 32px;font-size:13px">
-<div><p class="lbl">Marque</p><p style="margin:0;font-weight:600">Maison Ondine</p></div>
-<div><p class="lbl">Contact</p><p style="margin:0">Léa M. · [e-mail du client]</p></div>
-<div><p class="lbl">Reçue le</p><p style="margin:0">6 déc. · via « Sur devis »</p></div>
-<div><p class="lbl">Lancement souhaité</p><p style="margin:0">Mars 2027 chez le fournisseur <span style="color:#7A5230;font-weight:600">· environ 8 semaines de marge après la livraison</span></p></div>
-</div>
-<p style="margin:16px 0 0;padding:14px 16px;background:#F2EEE7;font-size:13px">« Capsule de 3 pièces en lin et laine pour un premier atelier au Portugal, 60 pièces par modèle. Dossiers en anglais. J'ai des croquis et un prototype de la chemise. »</p>
-<p style="margin:12px 0 0;font-size:12px;color:#6B5D50">Pièces jointes : croquis_capsule.pdf · proto_chemise.jpg</p>
+<p style="margin:-8px 0 16px;font-size:12px;color:#6B5D50">Tout ce que le client a rempli dans le formulaire. Ces informations sont reprises dans le devis et dans le PDF.</p>
+<div class="dm-grid"><div><p class="lbl">Marque</p><p style="margin:0"><strong>Maison Ondine</strong></p></div><div><p class="lbl">Contact</p><p style="margin:0">Léa M. · lea@ondine-exemple.fr</p></div><div><p class="lbl">Reçue le</p><p style="margin:0">6 déc. 2026 à 14 h 12 · formulaire de demande de devis</p></div><div><p class="lbl">Offre choisie</p><p style="margin:0">Standard · 690 € HT le modèle</p></div><div><p class="lbl">Type de pièce</p><p style="margin:0">Chemise, pantalon et veste (capsule)</p></div><div><p class="lbl">Nombre de modèles</p><p style="margin:0">3</p></div><div><p class="lbl">Colorways par modèle</p><p style="margin:0">3 (inclus en Standard)</p></div><div><p class="lbl">Système de tailles</p><p style="margin:0">Alphabétique (XXS → 3XL)</p></div><div><p class="lbl">Taille de base</p><p style="margin:0">M (taille du prototype)</p></div><div><p class="lbl">Tailles visées</p><p style="margin:0">XS, S, M, L, XL · 5 tailles (incluses en Standard)</p></div><div><p class="lbl">Langue du dossier</p><p style="margin:0">Français et anglais (+60 € HT par modèle)</p></div><div><p class="lbl">Lancement souhaité</p><p style="margin:0">Mars 2027 chez le fournisseur <span style="color:#7A5230;font-weight:600">· environ 8 semaines de marge après la livraison</span></p></div><div><p class="lbl">Première commande</p><p style="margin:0">Oui · offre de bienvenue −10 %</p></div><div><p class="lbl">CGV et confidentialité</p><p style="margin:0">Acceptées le 06/12/2026 à 14 h 12</p></div></div>
+<p class="lbl" style="margin-top:16px">Remarque du client</p>
+<p style="margin:4px 0 0;padding:14px 16px;background:#F2EEE7;font-size:13px">« Capsule de 3 pièces en lin et laine pour un premier atelier au Portugal, 60 pièces par modèle. Dossiers en français et en anglais. Pour la veste, ajouter XXS et XXL si possible. J'ai des croquis et un prototype de la chemise. »</p>
+<p style="margin:12px 0 0;font-size:12px;color:#6B5D50">Fichiers déposés : croquis_capsule.pdf · proto_chemise.jpg</p>
 </div>
 
 <div class="card">
@@ -116,7 +131,7 @@ a:active,button:active{transform:scale(0.97)}
 <h2>3. Options et conditions</h2>
 <div class="row"><div><p class="t">Séries de corrections en plus</p><p class="s">90 € HT la série</p></div>
 <div style="display:flex;align-items:center;gap:8px"><button type="button" class="step-btn" aria-label="Moins" data-a="corr-">−</button><span class="num" id="corr"></span><button type="button" class="step-btn" aria-label="Plus" data-a="corr+">+</button></div></div>
-<div class="row"><div><p class="t">Dossier traduit FR ⇄ EN</p><p class="s">60 € HT par pièce</p></div>
+<div class="row"><div><p class="t">Dossier bilingue français et anglais</p><p class="s">60 € HT par modèle · demandé par le client</p></div>
 <button type="button" class="pill" id="tr" data-a="tr"></button></div>
 <div class="row"><div><p class="t">Livraison express</p><p class="s">+ 30 %, délai divisé par deux</p></div>
 <button type="button" class="pill" id="ex" data-a="ex"></button></div>
@@ -176,6 +191,13 @@ function sheetHtml(d){ return `<div class="sheet" role="document" aria-label="Ap
 <div><p class="sh-lbl">Client</p><div class="sh-box"><p style="font-weight:800">Maison Ondine</p><p>Léa M.</p><p>lea@ondine-exemple.fr</p><p class="sh-mute">[adresse du client]</p></div></div>
 <div><p class="sh-lbl">Objet</p><div class="sh-box"><p style="font-weight:800">Tech packs · ${esc(d.piecesText)}</p><p>Dossiers techniques pour une production en petite série.</p><p class="sh-mute">Lancement prévu chez votre fournisseur : mars 2027</p></div></div>
 </div>
+<p class="sh-lbl">Votre demande</p><div class="sh-req">
+<p><span>Offre choisie :</span> Standard</p><p><span>Pièces :</span> chemise, pantalon et veste · 3 modèles</p>
+<p><span>Tailles visées :</span> ${esc(d.sizesText)}</p><p><span>Taille de base :</span> ${esc(d.baseText)}</p>
+<p><span>Colorways :</span> ${esc(d.colsText)}</p><p><span>Langue du dossier :</span> ${esc(d.langText)}</p>
+<p><span>Lancement :</span> mars 2027 chez votre fournisseur</p><p><span>Fichiers reçus :</span> croquis_capsule.pdf, proto_chemise.jpg</p>
+<p class="full"><span>Remarque :</span> capsule en lin et laine, 60 pièces par modèle, premier atelier au Portugal. Veste : XXS et XXL en plus.</p>
+</div>
 <table class="sh-table">
 <thead><tr><th style="width:28px">N°</th><th>Désignation</th><th>Offre</th><th class="r">Montant HT</th></tr></thead>
 <tbody>
@@ -189,7 +211,7 @@ ${d.extras.map(function(x){ return `<tr><td></td><td colspan="2">${esc(x.label)}
 <div class="big"><span>TOTAL TTC</span><span>${esc(d.ttcText)}</span></div>
 </div>
 <div class="sh-cond">
-<div><p class="sh-lbl">Conditions</p><ul><li>Acompte de 50 % à l'acceptation, payé en ligne par carte : <b>${esc(d.depositText)}</b>. Solde à la livraison, en 1 fois ou en 2 fois (frais de 3 %).</li><li>Délai : <b>${esc(d.delayText)}</b> après réception de l'acompte.</li><li>Livrables : PDF pour l'atelier et Excel modifiable, en français et en anglais.</li><li>Devis valable 30 jours.</li></ul></div>
+<div><p class="sh-lbl">Conditions</p><ul><li>Acompte de 50 % à l'acceptation, payé en ligne par carte : <b>${esc(d.depositText)}</b>. Solde à la livraison, en 1 fois ou en 2 fois (frais de 3 %).</li><li>Délai : <b>${esc(d.delayText)}</b> après réception de l'acompte.</li><li>Livrables : PDF pour l'atelier et Excel modifiable, ${esc(d.langDeliv)}.</li><li>Devis valable 30 jours.</li></ul></div>
 <div><p class="sh-lbl">Inclus</p><ul><li>Appel de cadrage et suivi dans votre espace client.</li><li>Séries de corrections prévues par chaque offre.</li><li>Confidentialité de vos modèles.</li><li>Le dossier vous appartient après paiement complet.</li></ul></div>
 </div>
 <div class="sh-sign"><div><p class="sh-lbl">Bon pour accord</p><p>L'acceptation en ligne de ce devis vaut signature et acceptation des CGV.</p></div><div style="text-align:right"><p class="sh-lbl">Date et nom</p><p class="sh-mute">………………………………</p></div></div>
@@ -197,11 +219,14 @@ ${d.extras.map(function(x){ return `<tr><td></td><td colspan="2">${esc(x.label)}
 </div>
 `; }
 var s = { lines: [
-  { id: 1, name: "Chemise oversize en lin", offer: "S", sizes: 0 },
-  { id: 2, name: "Pantalon large en lin", offer: "S", sizes: 0 },
-  { id: 3, name: "Veste doublée en laine", offer: "A", sizes: 1 }
+  { id: 1, name: "Chemise oversize en lin", offer: "S", sizes: 0, base: "M" },
+  { id: 2, name: "Pantalon large en lin", offer: "S", sizes: 0, base: "M" },
+  { id: 3, name: "Veste doublée en laine", offer: "A", sizes: 1, base: "M" }
 ], nextId: 4, corrections: 1, tr: true, ex: false, disc: 10, first: true, delay: 20, sent: false };
 var P = { E: 300, S: 690, A: 1190 }, N = { E: "Essentiel", S: "Standard", A: "Atelier" };
+var SC = ["XXS","XS","S","M","L","XL","XXL","3XL"], TINC = { E: 4, S: 5, A: 6 }, CINC = { E: 2, S: 3, A: 4 };
+function lineSizes(l){ var n = Math.min(SC.length, TINC[l.offer] + l.sizes), b = SC.indexOf(l.base || "M"), st = Math.max(0, Math.min(b - Math.floor((n - 1) / 2), SC.length - n)); return SC.slice(st, st + n); }
+function sizesLabel(l){ var t = lineSizes(l); return t[0] + " à " + t[t.length - 1] + " (" + t.length + " tailles)"; }
 function fmt(v){ return Math.round(v).toLocaleString("fr-FR") + " €"; }
 function esc(t){ return String(t).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 function $(id){ return document.getElementById(id); }
@@ -213,7 +238,8 @@ function render(){
   s.lines.forEach(function(l, i){
     var rank = seen[l.offer] || 0; seen[l.offer] = rank + 1; var INCLM = { E: 1, S: 1, A: 1 }; var extra = rank >= INCLM[l.offer]; var incl = rank > 0 && !extra;
     var price = (extra ? Math.round(P[l.offer] * 0.6) : incl ? 0 : P[l.offer]) + l.sizes * 40 + (l.cols || 0) * 20; total += price;
-    var detail = (extra ? "Modèle supplémentaire (60 %) · " : incl ? "Modèle inclus dans l'offre " + N[l.offer] + " · " : "") + (l.sizes ? "+ " + l.sizes + (l.sizes > 1 ? " tailles" : " taille") + " en plus" : "Gradation incluse") + (l.cols ? " · + " + l.cols + (l.cols > 1 ? " colorways" : " colorway") + " en plus" : "");
+    var tl = lineSizes(l), ncol = CINC[l.offer] + (l.cols || 0);
+    var detail = "Tailles " + sizesLabel(l) + ", base " + (l.base || "M") + " · " + ncol + " colorways · " + (extra ? "Modèle supplémentaire (60 %) · " : "") + (l.sizes ? "+ " + l.sizes + (l.sizes > 1 ? " tailles" : " taille") + " en plus" : "Gradation incluse") + (l.cols ? " · + " + l.cols + (l.cols > 1 ? " colorways" : " colorway") + " en plus" : "");
     var offers = ["E","S","A"].map(function(k){ return '<button type="button" class="' + pill(l.offer===k) + '" data-a="offer" data-id="' + l.id + '" data-k="' + k + '">' + N[k] + '</button>'; }).join("");
     linesHtml += '<div style="border-top:1px solid #DDD3C4;padding:18px 0;display:flex;flex-direction:column;gap:12px">'
       + '<div style="display:flex;gap:16px;align-items:center">'
@@ -230,7 +256,10 @@ function render(){
       + '<div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#6B5D50">Colorways en plus (+20 €)'
       + '<button type="button" class="step-btn" aria-label="Un colorway de moins" data-a="col-" data-id="' + l.id + '">−</button>'
       + '<span style="min-width:24px;text-align:center;color:#1B1410;font-family:Unbounded,sans-serif">' + (l.cols || 0) + '</span>'
-      + '<button type="button" class="step-btn" aria-label="Un colorway de plus" data-a="col+" data-id="' + l.id + '">+</button></div></div></div>';
+      + '<button type="button" class="step-btn" aria-label="Un colorway de plus" data-a="col+" data-id="' + l.id + '">+</button></div></div>'
+      + '<div class="ln-sz"><span>Tailles visées : <b>' + tl.join(", ") + '</b> (' + tl.length + ', dont ' + TINC[l.offer] + ' incluses)</span>'
+      + '<label>Taille de base <select data-base="' + l.id + '">' + SC.map(function(z){ return '<option' + (z === (l.base || "M") ? " selected" : "") + '>' + z + '</option>'; }).join("") + '</select></label>'
+      + '<span>Colorways : <b>' + ncol + ' par modèle</b> (' + CINC[l.offer] + ' inclus' + (l.cols ? ' + ' + l.cols : '') + ')</span></div></div>';
     l._pv = { num: String(i+1).padStart(2,"0"), name: l.name, detail: detail, offerLabel: N[l.offer], priceText: (price ? fmt(price) : "Inclus") };
     pvHtml += '<div style="display:grid;grid-template-columns:minmax(0,1fr) 90px 90px;gap:8px;padding:8px 0;border-bottom:1px solid #DDD3C4"><span>' + esc(l.name) + '<span style="display:block;color:#6B5D50;font-size:11px">' + detail + '</span></span><span>' + N[l.offer] + '</span><span style="text-align:right">' + (price ? fmt(price) : "Inclus") + '</span></div>';
   });
@@ -240,11 +269,15 @@ function render(){
   var ht = base + ex - disc - welcome, tva = ht * 0.2, ttc = ht + tva;
   var extras = [];
   if (corr) extras.push([s.corrections + (s.corrections > 1 ? " séries" : " série") + " de corrections en plus", fmt(corr)]);
-  if (tr) extras.push(["Traduction FR ⇄ EN, " + s.lines.length + " pièces", fmt(tr)]);
+  if (tr) extras.push(["Dossier bilingue français et anglais, " + s.lines.length + " modèles × 60 €", fmt(tr)]);
   if (ex) extras.push(["Livraison express (+ 30 %)", fmt(ex)]);
   if (disc) extras.push(["Remise " + s.disc + " %", "− " + fmt(disc)]);
   if (welcome) extras.push(["Offre première commande −10 %", "− " + fmt(welcome)]);
-  pvData = { lines: s.lines.map(function(l, i){ return l._pv; }), extras: extras.map(function(x){ return { label: x[0], amount: x[1] }; }), htText: fmt(ht), tvaText: fmt(tva), ttcText: fmt(ttc), depositText: fmt(ttc / 2), delayText: (s.ex ? Math.ceil(s.delay / 2) : s.delay) + " jours ouvrés", piecesText: s.lines.length + (s.lines.length > 1 ? " pièces" : " pièce") };
+  pvData = { lines: s.lines.map(function(l, i){ return l._pv; }), extras: extras.map(function(x){ return { label: x[0], amount: x[1] }; }), htText: fmt(ht), tvaText: fmt(tva), ttcText: fmt(ttc), depositText: fmt(ttc / 2), delayText: (s.ex ? Math.ceil(s.delay / 2) : s.delay) + " jours ouvrés", piecesText: s.lines.length + (s.lines.length > 1 ? " pièces" : " pièce"),
+    sizesText: s.lines.map(function(l){ return l.name.split(" ")[0].toLowerCase() + " " + sizesLabel(l); }).join(" · "),
+    baseText: Array.from(new Set(s.lines.map(function(l){ return l.base || "M"; }))).join(", ") + " (taille du prototype)",
+    colsText: s.lines.map(function(l){ return (CINC[l.offer] + (l.cols || 0)); }).join(" / ") + " par modèle",
+    langText: s.tr ? "français et anglais" : "français", langDeliv: s.tr ? "en français et en anglais" : "en français" };
   if (!$("pv").hidden) $("pv-sheet").innerHTML = sheetHtml(pvData);
   $("lines").innerHTML = linesHtml;
   $("pv-lines").innerHTML = pvHtml;
@@ -263,7 +296,7 @@ function render(){
 document.addEventListener("click", function(e){
   var t = e.target.closest("[data-a]"); if (!t) return;
   var a = t.getAttribute("data-a"), l = find(parseInt(t.getAttribute("data-id"), 10));
-  if (a === "add") { s.lines.push({ id: s.nextId++, name: "Nouvelle pièce", offer: "S", sizes: 0 }); }
+  if (a === "add") { s.lines.push({ id: s.nextId++, name: "Nouvelle pièce", offer: "S", sizes: 0, base: "M" }); }
   else if (a === "remove") { if (s.lines.length > 1) s.lines = s.lines.filter(function(x){ return x !== l; }); }
   else if (a === "offer") { l.offer = t.getAttribute("data-k"); }
   else if (a === "size+") { l.sizes = Math.min(l.sizes + 1, 10); }
@@ -288,6 +321,7 @@ document.addEventListener("click", function(e){
 });
 document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !$("pv").hidden){ $("pv").hidden = true; document.body.style.overflow = ""; } });
 document.addEventListener("change", function(e){
+  if (e.target.matches("select[data-base]")) { var lb = find(parseInt(e.target.getAttribute("data-base"), 10)); if (lb) { lb.base = e.target.value; render(); } return; }
   if (!e.target.matches("input.fld")) return;
   var l = find(parseInt(e.target.getAttribute("data-id"), 10)); if (l) { l.name = e.target.value; render(); }
 });
