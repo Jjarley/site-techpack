@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statistiques (espace atelier) · [Studio]</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;600&amp;family=Manrope:wght@400;600;800&amp;display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1B1410;--cream:#F2EEE7;--brown:#7A5230;--line:#DDD3C4;--mute:#6B5D50;--red:#9A3B24;--ease-out:cubic-bezier(0.23,1,0.32,1)}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Manrope,system-ui,sans-serif;font-size:14px;line-height:1.55}
+a{color:var(--ink)}a:hover{color:var(--brown)}
+:focus-visible{outline:2px solid var(--brown);outline-offset:3px}
+.wrap{max-width:1360px;margin:0 auto;padding:48px 40px 96px}
+.lbl{margin:0;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--mute)}
+h1{margin:0;font-family:Unbounded,sans-serif;font-weight:300;font-size:56px;line-height:1;text-transform:uppercase}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:32px 0}
+.kpi{background:#fff;padding:18px 20px}.kpi .v{margin:6px 0 0;font-family:Unbounded,sans-serif;font-size:26px;font-weight:400}.kpi .s{margin:2px 0 0;font-size:12px;color:var(--mute)}
+.kpi.alert .v{color:var(--red)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;align-items:center}
+.pill{border:1px solid var(--ink);padding:0 14px;min-height:38px;font:inherit;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;cursor:pointer;background:transparent;color:var(--ink);transition:background-color 180ms var(--ease-out),color 180ms var(--ease-out)}
+.pill[aria-pressed="true"]{background:var(--ink);color:var(--cream)}
+.search{margin-left:auto;border:0;border-bottom:1px solid var(--ink);background:transparent;padding:8px 0;font:inherit;min-width:220px}
+.layout{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start}
+.tablewrap{flex:999 1 760px;min-width:0;overflow-x:auto;background:#fff;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;min-width:820px}
+th{font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--mute);text-align:left;padding:12px 14px;border-bottom:1px solid var(--ink);white-space:nowrap}
+td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;font-size:13px}
+tr.r{cursor:pointer;transition:background-color 160ms var(--ease-out)}
+tr.r:hover{background:#F8F5F0}tr.r[aria-selected="true"]{background:#E6DED2}
+.m{margin:0;font-weight:700}.sub{margin:0;font-size:12px;color:var(--mute)}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.badge{display:inline-block;padding:3px 8px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;white-space:nowrap;border:1px solid var(--ink)}
+.b-paid{background:var(--ink);color:#fff}.b-part{background:#E6DED2;border-color:var(--brown);color:#4A2F18}.b-wait{background:#fff;color:var(--ink)}.b-late{background:var(--red);border-color:var(--red);color:#fff}.b-none{background:transparent;border-color:var(--line);color:var(--mute)}
+.bar{display:flex;gap:2px;margin:4px 0 2px;width:112px}.bar i{flex:1;height:5px;background:var(--line)}.bar i.on{background:var(--brown)}
+.detail{flex:0 1 340px;box-sizing:border-box;background:#fff;border:1px solid var(--ink);padding:24px;position:sticky;top:16px}
+.detail h2{margin:4px 0 2px;font-family:Unbounded,sans-serif;font-weight:400;font-size:22px;text-transform:uppercase}
+.dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:18px 0;font-size:13px}.dl dt{color:var(--mute)}.dl dd{margin:0;font-weight:600}
+.steps{list-style:none;margin:8px 0 18px;padding:0;font-size:13px}.steps li{display:flex;gap:10px;align-items:center;padding:4px 0}
+.steps .dot{width:14px;height:14px;border:1.5px solid var(--ink);flex:none;display:inline-flex;align-items:center;justify-content:center;font-size:9px;font-weight:800}
+.steps .done .dot{background:var(--ink);color:#fff}.steps .now{font-weight:800}.steps .now .dot{border-color:var(--brown);background:var(--brown)}
+.note{background:var(--cream);border-left:3px solid var(--brown);padding:10px 12px;font-size:13px;margin:0 0 18px}
+.actions{display:flex;flex-wrap:wrap;gap:8px}.actions a,.actions button{font:inherit;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;border:1px solid var(--ink);padding:10px 12px;text-decoration:none;background:transparent;color:var(--ink);cursor:pointer}
+.actions .main{background:var(--ink);color:var(--cream)}
+.warn{margin:0;background:#3A1F14;color:#F2EEE7;font-size:12px;padding:8px 40px;text-align:center}
+.empty{padding:28px;color:var(--mute);text-align:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:760px){.wrap{padding:28px 16px 64px}h1{font-size:34px}.search{margin-left:0;width:100%}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.live{margin:0;display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--brown)}
+.pulse{display:inline-block;width:9px;height:9px;border-radius:50%;background:#2F7D4F;margin-right:8px;vertical-align:middle;animation:pulse 1.6s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(47,125,79,.55)}100%{box-shadow:0 0 0 10px rgba(47,125,79,0)}}
+.pill.small{min-height:30px;padding:0 10px;font-size:10px}
+.k-live{background:#1B1410!important;color:var(--cream)}.k-live .lbl,.k-live .s{color:#CFC3B4}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:24px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:24px}
+.card{background:#fff;border:1px solid var(--line);padding:20px 22px;min-width:0}
+.card-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px}
+.card h2{margin:0;font-family:Unbounded,sans-serif;font-weight:400;font-size:16px;text-transform:uppercase}
+.visitors{list-style:none;margin:0;padding:0}
+.visitors li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.visitors li.fresh{animation:fresh 1.8s var(--ease-out)}
+@keyframes fresh{from{background:#E9F3EC}to{background:transparent}}
+.visitors .t{font-variant-numeric:tabular-nums;font-weight:800;white-space:nowrap}
+table.pages{min-width:0}
+.hb{display:grid;grid-template-columns:110px 1fr 48px;align-items:center;gap:10px;padding:5px 0;font-size:13px}
+.hb-track{display:block;height:8px;background:#EEE7DC}.hb-track i{display:block;height:100%;background:var(--brown)}
+.fn{padding:6px 0}.fn-h{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px}
+.howto{margin-top:32px;background:#fff;border:1px solid var(--ink);border-left:4px solid var(--brown);padding:20px 24px;max-width:900px}
+.howto ul{margin:0;padding-left:18px;font-size:14px}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}.hb{grid-template-columns:90px 1fr 44px}}
+</style>
+</head>
+<body>
+<p class="warn">Démo · données fictives. Les vraies statistiques s'afficheront quand un outil de mesure d'audience sera branché sur le site.</p>
+<header style="background:#1B1410;color:#F2EEE7">
+<div style="max-width:1360px;margin:0 auto;padding:16px 40px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;font-size:12px;letter-spacing:0.14em;text-transform:uppercase">
+<div style="display:flex;align-items:center;gap:16px"><span style="font-family:Unbounded,sans-serif;font-size:16px;letter-spacing:0.04em">[STUDIO]</span><span style="border:1px solid #7A5230;color:#E6C9A8;padding:4px 10px;font-size:10px;font-weight:800">Espace atelier · visible par vous seule</span></div>
+<nav aria-label="Espace atelier" style="display:flex;flex-wrap:wrap;gap:28px">
+<a href="devis.html#demandes" style="color:#CFC3B4;text-decoration:none">Demandes <span style="background:#7A5230;color:#FFFFFF;padding:1px 6px;font-weight:800">2</span></a>
+<a href="devis.html" style="color:#CFC3B4;text-decoration:none">Devis</a>
+<a href="clients.html" style="color:#CFC3B4;text-decoration:none">Clients</a>
+<a href="messagerie.html" style="color:#CFC3B4;text-decoration:none">Messages <span style="background:#7A5230;color:#FFFFFF;padding:1px 6px;font-weight:800">3</span></a>
+<a href="stats.html" aria-current="page" style="color:#F2EEE7;text-decoration:none;font-weight:800">Statistiques</a>
+</nav>
+<div style="display:flex;align-items:center;gap:12px"><span aria-hidden="true" style="width:34px;height:34px;border-radius:50%;background:#F2EEE7;color:#1B1410;display:inline-flex;align-items:center;justify-content:center;font-weight:800">CH</span><a href="index.html" style="color:#CFC3B4;text-decoration:none">Voir le site</a></div>
+</div>
+</header>
+<main class="wrap">
+<p class="lbl" style="margin-bottom:8px">Espace atelier / Statistiques</p>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px">
+<h1>Statistiques</h1>
+<p class="live"><span class="pulse" aria-hidden="true"></span><span id="live-label">En direct · mis à jour toutes les 5 s</span> <button type="button" class="pill small" id="pause" aria-pressed="false">Pause</button></p>
+</div>
+<div class="filters" role="group" aria-label="Période" id="periods" style="margin-top:24px"></div>
+<div class="kpis" id="kpis"></div>
+<div class="grid2">
+<section class="card">
+<div class="card-h"><h2>En ce moment sur le site</h2><span class="sub" id="now-count"></span></div>
+<p class="sub" style="margin:0 0 10px">Chaque ligne est un visiteur anonyme : page ouverte, temps passé dessus, provenance, appareil et ville approximative.</p>
+<ul class="visitors" id="visitors" aria-live="polite"></ul>
+</section>
+<section class="card">
+<div class="card-h"><h2>Pages les plus vues</h2><span class="sub" id="pages-period"></span></div>
+<div style="overflow-x:auto"><table class="pages"><thead><tr><th>Page</th><th class="num">Vues</th><th class="num">Temps moyen</th><th class="num">Sorties</th></tr></thead><tbody id="pages"></tbody></table></div>
+</section>
+</div>
+<div class="grid3">
+<section class="card"><div class="card-h"><h2>Parcours vers le devis</h2></div><div id="funnel"></div><p class="sub" id="funnel-note" style="margin:10px 0 0"></p></section>
+<section class="card"><div class="card-h"><h2>Provenance</h2></div><div id="sources"></div></section>
+<section class="card"><div class="card-h"><h2>Appareils</h2></div><div id="devices"></div><div class="card-h" style="margin-top:22px"><h2>Pays</h2></div><div id="countries"></div></section>
+</div>
+<aside class="howto">
+<p class="lbl" style="color:var(--brown)">Brancher les vraies données</p>
+<p style="margin:6px 0 10px;font-weight:700">Cette page est une démo. Pour voir vos vrais visiteurs, il faut un outil de mesure d'audience branché sur le site.</p>
+<ul>
+<li><strong>Umami Cloud</strong> : formule gratuite (Hobby), données hébergées en Europe au choix, sans cookies, page « temps réel ».</li>
+<li><strong>Plausible</strong> : environ 9 $ par mois, essai gratuit de 30 jours, sans cookies, hébergé en Europe.</li>
+</ul>
+<p style="margin:10px 0 0;font-size:13px">Ces outils comptent des visites <strong>anonymes</strong> : vous voyez les pages, les durées, la provenance, l'appareil et le pays, mais pas le nom des personnes. Un outil sans cookies peut, sous conditions, se passer du consentement (règles de la CNIL), mais il faut le mentionner dans la politique de confidentialité.</p>
+</aside>
+</main>
+<script>
+var PERIODS = {
+  day: { label: "Aujourd'hui", visitors: 46, views: 158, dur: 161, quotes: 3, delta: "+18 % vs hier",
+    pages: [["Accueil",61,48,"34 %"],["Offres",42,124,"22 %"],["Le process",21,96,"19 %"],["Demande de devis",18,212,"41 %"],["Contact",9,63,"52 %"],["Espace client",7,141,"28 %"]],
+    funnel: [["Accueil",46],["Offres",29],["Demande de devis",11],["Demande envoyée",3]] },
+  week: { label: "7 jours", visitors: 312, views: 1046, dur: 138, quotes: 14, delta: "+9 % vs semaine précédente",
+    pages: [["Accueil",398,45,"36 %"],["Offres",287,118,"24 %"],["Le process",142,91,"21 %"],["Demande de devis",121,205,"44 %"],["Contact",58,60,"55 %"],["Espace client",40,133,"30 %"]],
+    funnel: [["Accueil",312],["Offres",188],["Demande de devis",67],["Demande envoyée",14]] },
+  month: { label: "30 jours", visitors: 1284, views: 4410, dur: 125, quotes: 49, delta: "+23 % vs mois précédent",
+    pages: [["Accueil",1652,44,"37 %"],["Offres",1190,112,"25 %"],["Le process",604,88,"22 %"],["Demande de devis",497,198,"45 %"],["Contact",268,58,"56 %"],["Espace client",199,129,"31 %"]],
+    funnel: [["Accueil",1284],["Offres",742],["Demande de devis",263],["Demande envoyée",49]] }
+};
+var SOURCES = [["Instagram",41],["Google",27],["Accès direct",18],["LinkedIn",9],["Autres",5]];
+var DEVICES = [["Mobile",64],["Ordinateur",31],["Tablette",5]];
+var COUNTRIES = [["France",72],["Belgique",9],["Suisse",7],["Royaume-Uni",5],["Autres",7]];
+var PAGES = ["Accueil","Offres","Le process","Demande de devis","Contact","Espace client"];
+var SRC = ["Instagram","Instagram","Google","Accès direct","LinkedIn"], DEV = ["Mobile","Mobile","Ordinateur","Tablette"], CITY = ["Paris","Lyon","Bordeaux","Lille","Marseille","Nantes","Bruxelles","Genève","Londres","Toulouse"];
+var seed = 7; function rnd(){ seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; } function pick(a){ return a[Math.floor(rnd() * a.length)]; }
+var nextId = 1; function newVisitor(sec){ return { id: nextId++, page: pick(PAGES.slice(0,4)), sec: sec || 0, src: pick(SRC), dev: pick(DEV), city: pick(CITY), fresh: !sec }; }
+var V = [newVisitor(212), newVisitor(74), newVisitor(31), newVisitor(5)]; V[0].page = "Demande de devis"; V[1].page = "Offres"; V.forEach(function(v){ v.fresh = false; });
+var period = "day", paused = false;
+function fmtDur(s){ var m = Math.floor(s / 60), r = s % 60; return m ? m + " min " + String(r).padStart(2,"0") + " s" : r + " s"; }
+function n(v){ return v.toLocaleString("fr-FR"); }
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
+function bars(list, el){ document.getElementById(el).innerHTML = list.map(function(x){ return '<div class="hb"><span>' + esc(x[0]) + '</span><span class="hb-track"><i style="width:' + x[1] + '%"></i></span><span class="num">' + x[1] + ' %</span></div>'; }).join(""); }
+function renderStatic(){
+  var P = PERIODS[period];
+  document.getElementById("periods").innerHTML = Object.keys(PERIODS).map(function(k){ return '<button type="button" class="pill" data-p="' + k + '" aria-pressed="' + (k === period) + '">' + PERIODS[k].label + '</button>'; }).join("");
+  document.getElementById("pages-period").textContent = P.label;
+  document.getElementById("pages").innerHTML = P.pages.map(function(r){ return '<tr><td>' + r[0] + '</td><td class="num">' + n(r[1]) + '</td><td class="num">' + fmtDur(r[2]) + '</td><td class="num">' + r[3] + '</td></tr>'; }).join("");
+  var top = P.funnel[0][1];
+  document.getElementById("funnel").innerHTML = P.funnel.map(function(f){ var pc = Math.round(f[1] / top * 100); return '<div class="fn"><div class="fn-h"><span>' + f[0] + '</span><strong>' + n(f[1]) + ' <span class="sub">· ' + pc + ' %</span></strong></div><span class="hb-track"><i style="width:' + pc + '%"></i></span></div>'; }).join("");
+  document.getElementById("funnel-note").textContent = "Taux de conversion : " + (P.quotes / P.visitors * 100).toLocaleString("fr-FR", { maximumFractionDigits: 1 }) + " % des visiteurs envoient une demande de devis.";
+  bars(SOURCES, "sources"); bars(DEVICES, "devices"); bars(COUNTRIES, "countries");
+  renderLive();
+}
+function renderLive(){
+  var P = PERIODS[period];
+  document.getElementById("kpis").innerHTML = [
+    ["En ce moment", V.length, V.length > 1 ? "visiteurs sur le site" : "visiteur sur le site", "live"],
+    ["Visiteurs", n(P.visitors), P.delta],
+    ["Pages vues", n(P.views), (P.views / P.visitors).toLocaleString("fr-FR", { maximumFractionDigits: 1 }) + " pages par visite"],
+    ["Durée moyenne", fmtDur(P.dur), "par visite"],
+    ["Demandes de devis", n(P.quotes), (P.quotes / P.visitors * 100).toLocaleString("fr-FR", { maximumFractionDigits: 1 }) + " % des visiteurs"]
+  ].map(function(k){ return '<div class="kpi' + (k[3] ? " k-live" : "") + '"><p class="lbl">' + k[0] + '</p><p class="v">' + (k[3] ? '<span class="pulse" aria-hidden="true"></span>' : "") + k[1] + '</p><p class="s">' + k[2] + '</p></div>'; }).join("");
+  document.getElementById("now-count").textContent = V.length + (V.length > 1 ? " visiteurs" : " visiteur");
+  document.getElementById("visitors").innerHTML = V.length ? V.map(function(v){ return '<li class="' + (v.fresh ? "fresh" : "") + '"><div><p class="m">' + esc(v.page) + '</p><p class="sub">' + esc(v.src) + ' · ' + esc(v.dev) + ' · ' + esc(v.city) + '</p></div><span class="t">' + fmtDur(v.sec) + '</span></li>'; }).join("") : '<li class="empty">Personne sur le site pour le moment.</li>';
+}
+function tick(){
+  if (paused) return;
+  V.forEach(function(v){ v.sec += 5; v.fresh = false; if (rnd() < 0.15){ var np = pick(PAGES); if (np !== v.page){ v.page = np; v.sec = 0; } } });
+  V = V.filter(function(v){ return !(v.sec > 40 && rnd() < 0.12); });
+  if (rnd() < 0.3 && V.length < 9) V.unshift(newVisitor(0));
+  if (!V.length) V.push(newVisitor(0));
+  renderLive();
+}
+document.addEventListener("click", function(e){
+  var b = e.target.closest("[data-p]"); if (b){ period = b.getAttribute("data-p"); renderStatic(); return; }
+  if (e.target.id === "pause"){ paused = !paused; e.target.setAttribute("aria-pressed", paused); e.target.textContent = paused ? "Reprendre" : "Pause"; document.getElementById("live-label").textContent = paused ? "En pause" : "En direct · mis à jour toutes les 5 s"; document.querySelector(".live .pulse").style.animationPlayState = paused ? "paused" : "running"; }
+});
+renderStatic(); setInterval(tick, 5000);
+</script>
+</body>
+</html>
