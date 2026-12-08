@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon compte · [Studio]</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Suivez votre projet tech pack étape par étape, validez les livrables et retrouvez vos documents.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Espace client · [Studio]">
+<meta property="og:description" content="Suivez votre projet tech pack étape par étape, validez les livrables et retrouvez vos documents.">
+<meta property="og:image" content="images/silhouette-annotee.jpg">
+<link rel="stylesheet" href="xp.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;600&amp;family=Manrope:wght@400;600;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+.seg{height:6px;background:#DDD3C4}.seg.on{background:#1B1410}.seg.now{background:#7A5230}
+.tag{display:inline-block;padding:4px 10px;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;font-weight:800;white-space:nowrap}
+.step{transition:background-color 220ms var(--ease-out)}@media (hover:hover) and (pointer:fine){.step:hover{background-color:#F2EEE7}}
+a{color:#1B1410}a:hover{color:#7A5230}
+:root{--ease-out:cubic-bezier(0.23,1,0.32,1)}
+a,button,summary{transition:color 180ms var(--ease-out),background-color 180ms var(--ease-out),border-color 180ms var(--ease-out),transform 160ms var(--ease-out)}
+a:active,button:active{transform:scale(0.97)}
+:focus-visible{outline:2px solid #7A5230;outline-offset:3px}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.rise{animation:rise 720ms var(--ease-out) both}.d1{animation-delay:90ms}.d2{animation-delay:180ms}.d3{animation-delay:270ms}
+.lift{transition:transform 240ms var(--ease-out),box-shadow 240ms var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.lift:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(27,20,16,0.12)}.offre:hover{background-color:#E6DED2}}
+.offre{transition:background-color 220ms var(--ease-out)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.to-top{transition:transform 200ms var(--ease-out),background-color 180ms var(--ease-out)}@media (hover:hover) and (pointer:fine){.to-top:hover{transform:translateY(-3px);background-color:#E6DED2!important}}
+</style>
+<style>
+:root{--ease-out:cubic-bezier(0.23,1,0.32,1)}
+button{transition:background-color 180ms var(--ease-out),transform 160ms var(--ease-out)}
+button:active{transform:scale(0.97)}
+:focus-visible{outline:2px solid #7A5230;outline-offset:3px}
+@keyframes panelIn{from{opacity:0;transform:scale(0.96) translateY(8px)}to{opacity:1;transform:none}}
+.panel{transform-origin:bottom right;animation:panelIn 240ms var(--ease-out) both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+:root{--ease-out:cubic-bezier(0.23,1,0.32,1)}
+button{transition:background-color 180ms var(--ease-out),color 180ms var(--ease-out),transform 160ms var(--ease-out)}
+button:active{transform:scale(0.97)}
+:focus-visible{outline:2px solid #7A5230;outline-offset:3px}
+@keyframes barIn{from{opacity:0;transform:translateY(100%)}to{opacity:1;transform:none}}
+.cookie-bar{animation:barIn 420ms var(--ease-out) 300ms both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.to-top{opacity:0;pointer-events:none}.to-top.show{opacity:1;pointer-events:auto}
+
+[hidden]{display:none!important}
+.assistant > div{padding:0!important}
+html{scroll-behavior:smooth}
+@media (max-width: 760px){h1{font-size:44px!important} h2{font-size:30px!important}}</style>
+</head>
+<body>
+<div id="haut" style="background: #FFFFFF; color: #1B1410; font-family: Manrope, system-ui, sans-serif; font-size: 14px; line-height: 1.6; overflow: hidden">
+
+<header style="border-bottom: 1px solid #DDD3C4">
+<div style="max-width: 1280px; margin: 0 auto; padding: 20px 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase">
+<a href="index.html" style="font-family: Unbounded, sans-serif; font-size: 16px; letter-spacing: 0.04em; text-decoration: none">[STUDIO]</a>
+<nav aria-label="Espace client" style="display: flex; flex-wrap: wrap; gap: 32px">
+<a href="espace-client.html#suivi" style="text-decoration: none">Mon projet</a>
+<a href="espace-client.html#documents" style="text-decoration: none">Documents</a>
+<a href="espace-client.html#messages" style="text-decoration: none">Messages</a>
+<a href="espace-client.html#commande" style="text-decoration: none">Factures</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 16px">
+<span><a href="#fr" style="text-decoration: none; font-weight: 800">FR</a> | <a href="#en" style="text-decoration: none; color: #6B5D50">EN</a></span>
+<span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 50%; background: #2E1E14; color: #F2EEE7; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; letter-spacing: 0.04em">LM</span>
+<a href="index.html" style="text-decoration: none; color: #6B5D50">Se déconnecter</a>
+</div>
+</div>
+</header>
+
+<main id="compte" class="ac">
+<p class="ac-crumb"><a href="espace-client.html">Mon espace</a> / Mon compte</p>
+<h1>Mon compte</h1>
+<p class="ac-lead">Vos informations servent à établir vos devis et vos factures. Démo : rien n’est envoyé, les changements restent sur cet appareil.</p>
+
+<div class="ac-grid">
+<form class="ac-card" id="f-id" novalidate>
+<h2>Identité</h2>
+<div class="ac-2">
+<label>Prénom<input name="prenom" autocomplete="given-name" required disabled></label>
+<label>Nom<input name="nom" autocomplete="family-name" required disabled></label>
+</div>
+<p class="ac-note" id="id-note"></p>
+<div class="ac-act" id="id-act"></div>
+<p class="ac-msg" role="status"></p>
+</form>
+
+<form class="ac-card" id="f-contact" novalidate>
+<h2>Coordonnées</h2>
+<label>Nom de la marque<input name="marque" autocomplete="organization" required></label>
+<label>E-mail<input name="email" type="email" autocomplete="email" required></label>
+<label>Téléphone<input name="tel" type="tel" autocomplete="tel" placeholder="+33 6 12 34 56 78"></label>
+<label>Site ou Instagram <span class="opt">(facultatif)</span><input name="web" placeholder="@maison.ondine"></label>
+<div class="ac-act"><button type="submit">Enregistrer</button></div>
+<p class="ac-msg" role="status"></p>
+</form>
+
+<form class="ac-card" id="f-fact" novalidate>
+<h2>Facturation</h2>
+<label>Société ou nom à facturer<input name="societe" autocomplete="organization"></label>
+<label>Adresse<input name="adresse" autocomplete="street-address"></label>
+<div class="ac-2">
+<label>Code postal<input name="cp" autocomplete="postal-code"></label>
+<label>Ville<input name="ville" autocomplete="address-level2"></label>
+</div>
+<label>Pays<select name="pays" autocomplete="country-name"><option>France</option><option>Belgique</option><option>Suisse</option><option>Luxembourg</option><option>Canada</option><option>Italie</option><option>Espagne</option><option>Portugal</option><option>Royaume-Uni</option><option>Autre</option></select></label>
+<label>N° de TVA intracommunautaire <span class="opt">(facultatif)</span><input name="tva" placeholder="FR12345678901"></label>
+<div class="ac-act"><button type="submit">Enregistrer</button></div>
+<p class="ac-msg" role="status"></p>
+</form>
+
+<form class="ac-card" id="notifications" novalidate>
+<h2>Préférences</h2>
+<label>Langue des échanges et des documents<select name="langue"><option value="fr">Français</option><option value="en">English</option></select></label>
+<fieldset><legend>Me prévenir par e-mail</legend>
+<label class="ac-sw"><input type="checkbox" name="step"> Chaque nouvelle étape du projet</label>
+<label class="ac-sw"><input type="checkbox" name="doc"> Un document à valider</label>
+<label class="ac-sw"><input type="checkbox" name="msg"> Un nouveau message</label>
+<label class="ac-sw"><input type="checkbox" name="rdv"> Rappel de rendez-vous (24 h avant)</label>
+</fieldset>
+<div class="ac-act"><button type="submit">Enregistrer</button></div>
+<p class="ac-msg" role="status"></p>
+</form>
+
+<form class="ac-card" id="f-pw" novalidate>
+<h2>Mot de passe</h2>
+<label>Mot de passe actuel<input name="old" type="password" autocomplete="current-password"></label>
+<label>Nouveau mot de passe <span class="opt">(8 caractères minimum)</span><input name="new1" type="password" autocomplete="new-password"></label>
+<label>Confirmer le nouveau mot de passe<input name="new2" type="password" autocomplete="new-password"></label>
+<div class="ac-act"><button type="submit">Changer le mot de passe</button></div>
+<p class="ac-msg" role="status"></p>
+</form>
+
+<section class="ac-card" id="donnees">
+<h2>Mes données</h2>
+<p class="ac-note">Vous pouvez récupérer une copie de vos informations, ou demander la suppression de votre compte. Les factures sont conservées 10 ans (obligation légale).</p>
+<div class="ac-act"><button type="button" class="ac-ghost" id="exp">Télécharger mes données</button><button type="button" class="ac-ghost ac-danger" id="del">Supprimer mon compte</button></div>
+<div id="del-box" hidden class="ac-confirm"><p>Votre compte et vos fichiers seront supprimés sous 30 jours. Les projets en cours doivent être terminés ou annulés avant.</p><div class="ac-act"><button type="button" class="ac-danger-b" id="del-ok">Confirmer la demande</button><button type="button" class="ac-ghost" id="del-no">Annuler</button></div></div>
+<p class="ac-msg" role="status"></p>
+</section>
+</div>
+</main>
+<style>
+.ac{max-width:1080px;margin:0 auto;padding:40px 40px 96px}
+.ac-crumb{margin:0 0 8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:#6B5D50}
+.ac-crumb a{color:inherit}
+.ac h1{margin:0 0 10px;font-family:Unbounded,sans-serif;font-weight:300;font-size:48px;line-height:1;text-transform:uppercase}
+.ac-lead{margin:0 0 32px;color:#6B5D50;max-width:620px}
+.ac-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.ac-card{background:#FAF7F2;border:1px solid #DDD3C4;padding:22px 22px 18px;display:flex;flex-direction:column;gap:12px;margin:0}
+.ac-card h2{margin:0 0 4px;font-family:Unbounded,sans-serif;font-weight:400;font-size:18px;text-transform:uppercase}
+.ac-card label{display:flex;flex-direction:column;gap:5px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800}
+.ac-card input,.ac-card select{font:inherit;font-size:15px;letter-spacing:0;text-transform:none;font-weight:400;border:1px solid #CFC3B4;background:#fff;padding:10px 12px;min-height:44px;box-sizing:border-box;width:100%;color:#1B1410}
+.ac-card input:disabled{background:#F2EEE7;color:#4A4038}
+.ac-card input[aria-invalid="true"]{border-color:#9A3B24;background:#FBF1EE}
+.ac-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.opt{font-weight:400;letter-spacing:0;text-transform:none;color:#6B5D50}
+fieldset{border:0;padding:0;margin:4px 0 0;display:flex;flex-direction:column;gap:6px}
+legend{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;margin-bottom:6px}
+.ac-card .ac-sw{flex-direction:row;align-items:center;gap:10px;font-size:14px;letter-spacing:0;text-transform:none;font-weight:400;min-height:32px}
+.ac-card .ac-sw input{width:18px;height:18px;min-height:0;accent-color:#1B1410}
+.ac-note{margin:0;font-size:13px;color:#4A4038}
+.ac-act{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.ac-act button{min-height:44px;padding:0 18px;border:1px solid #1B1410;background:#1B1410;color:#F2EEE7;font:inherit;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;cursor:pointer}
+.ac-act .ac-ghost{background:transparent;color:#1B1410}
+.ac-act .ac-danger{color:#9A3B24;border-color:#9A3B24}
+.ac-act .ac-danger-b{background:#9A3B24;border-color:#9A3B24}
+.ac-confirm{border-left:3px solid #9A3B24;background:#FBF1EE;padding:12px 14px;font-size:13px}
+.ac-confirm p{margin:0 0 8px}
+.ac-msg{margin:0;font-size:13px;min-height:1.2em}
+.ac-msg.ok{color:#3E6B4F}.ac-msg.err{color:#9A3B24}
+@media (max-width:760px){.ac{padding:28px 20px 72px}.ac h1{font-size:32px}.ac-grid,.ac-2{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script>
+(function(){
+var KEY = "xp-account";
+var DEF = {prenom:"Léa", nom:"Martin", nameEdits:0, marque:"Maison Ondine", email:"lea@ondine-exemple.fr", tel:"+33 6 12 34 56 78", web:"@maison.ondine", societe:"Maison Ondine SAS", adresse:"[adresse fictive]", cp:"75011", ville:"Paris", pays:"France", tva:"", langue:"fr"};
+var A = DEF; try { A = Object.assign({}, DEF, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch(e){}
+var P = {}; try { P = JSON.parse(localStorage.getItem("xp-notif") || "{}"); } catch(e){}
+var save = function(){ try { localStorage.setItem(KEY, JSON.stringify(A)); } catch(e){} };
+var $ = function(s, r){ return (r || document).querySelector(s); };
+var msg = function(f, t, ok){ var m = $(".ac-msg", f); m.textContent = t; m.className = "ac-msg " + (ok ? "ok" : "err"); if (ok) setTimeout(function(){ if (m.textContent === t) m.textContent = ""; }, 4000); };
+var bad = function(el, on){ el.setAttribute("aria-invalid", on ? "true" : "false"); return on; };
+function fill(){
+  ["f-id","f-contact","f-fact","notifications"].forEach(function(id){ var f = document.getElementById(id);
+    [].forEach.call(f.elements, function(el){ if (!el.name) return; if (el.type === "checkbox") el.checked = P[el.name] !== false; else if (A[el.name] !== undefined) el.value = A[el.name]; }); });
+  var ini = document.querySelector('header span[aria-hidden]'); if (ini) ini.textContent = (A.prenom[0] + A.nom[0]).toUpperCase();
+  idState(false);
+}
+/* Identité : modifiable une seule fois */
+function idState(editing){
+  var f = $("#f-id"), note = $("#id-note"), act = $("#id-act");
+  f.prenom.disabled = f.nom.disabled = !editing;
+  if (A.nameEdits >= 1) { note.innerHTML = "Votre nom a déjà été modifié une fois. Pour une autre correction, <a href=\"espace-client.html#messages\">écrivez à l’atelier</a>."; act.innerHTML = ""; return; }
+  note.textContent = editing ? "Attention : après l’enregistrement, le prénom et le nom ne pourront plus être modifiés ici." : "Vous pouvez corriger votre prénom et votre nom une seule fois.";
+  act.innerHTML = editing ? '<button type="submit">Enregistrer définitivement</button><button type="button" class="ac-ghost" data-id="cancel">Annuler</button>' : '<button type="button" class="ac-ghost" data-id="edit">Modifier</button>';
+}
+$("#f-id").addEventListener("click", function(e){ var b = e.target.closest("[data-id]"); if (!b) return;
+  if (b.dataset.id === "edit") { idState(true); this.prenom.focus(); }
+  else { this.prenom.value = A.prenom; this.nom.value = A.nom; idState(false); $(".ac-msg", this).textContent = ""; } });
+$("#f-id").addEventListener("submit", function(e){ e.preventDefault(); var f = this;
+  var p = f.prenom.value.trim(), n = f.nom.value.trim(), re = /^[A-Za-zÀ-ÖØ-öø-ÿ' -]{2,40}$/;
+  var e1 = bad(f.prenom, !re.test(p)), e2 = bad(f.nom, !re.test(n));
+  if (e1 || e2) return msg(f, "Prénom et nom : 2 lettres minimum, sans chiffres.", false);
+  if (p === A.prenom && n === A.nom) { idState(false); return msg(f, "Aucun changement.", true); }
+  A.prenom = p; A.nom = n; A.nameEdits = 1; save(); fill(); msg(f, "Nom enregistré. Il est maintenant verrouillé.", true); });
+/* Coordonnées */
+$("#f-contact").addEventListener("submit", function(e){ e.preventDefault(); var f = this;
+  var em = f.email.value.trim(), tel = f.tel.value.trim(), mq = f.marque.value.trim();
+  var errs = [];
+  if (bad(f.marque, mq.length < 2)) errs.push("le nom de la marque");
+  if (bad(f.email, !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(em))) errs.push("l’e-mail");
+  if (bad(f.tel, tel && !/^\+?[0-9 .()-]{8,20}$/.test(tel))) errs.push("le téléphone");
+  if (errs.length) return msg(f, "Vérifiez " + errs.join(", ") + ".", false);
+  var mailChanged = em !== A.email;
+  A.marque = mq; A.email = em; A.tel = tel; A.web = f.web.value.trim(); save();
+  msg(f, mailChanged ? "Enregistré. Un lien de confirmation a été envoyé à " + em + " (démo)." : "Coordonnées enregistrées.", true); });
+/* Facturation */
+$("#f-fact").addEventListener("submit", function(e){ e.preventDefault(); var f = this;
+  var tva = f.tva.value.replace(/\s/g, "").toUpperCase();
+  if (bad(f.tva, tva && !/^[A-Z]{2}[0-9A-Z]{8,12}$/.test(tva))) return msg(f, "Le numéro de TVA doit commencer par le code pays (ex. FR12345678901).", false);
+  if (bad(f.cp, f.cp.value && !/^[0-9A-Za-z -]{3,10}$/.test(f.cp.value))) return msg(f, "Vérifiez le code postal.", false);
+  ["societe","adresse","cp","ville","pays"].forEach(function(k){ A[k] = f[k].value.trim(); }); A.tva = tva; f.tva.value = tva; save();
+  msg(f, "Informations de facturation enregistrées. Elles figureront sur vos prochaines factures.", true); });
+/* Préférences */
+$("#notifications").addEventListener("submit", function(e){ e.preventDefault(); var f = this;
+  A.langue = f.langue.value; ["step","doc","msg","rdv"].forEach(function(k){ P[k] = f[k].checked; });
+  save(); try { localStorage.setItem("xp-notif", JSON.stringify(P)); } catch(_){}
+  msg(f, "Préférences enregistrées.", true); });
+/* Mot de passe */
+$("#f-pw").addEventListener("submit", function(e){ e.preventDefault(); var f = this;
+  if (bad(f.old, !f.old.value)) return msg(f, "Indiquez votre mot de passe actuel.", false);
+  if (bad(f.new1, f.new1.value.length < 8)) return msg(f, "Le nouveau mot de passe doit faire au moins 8 caractères.", false);
+  if (bad(f.new2, f.new1.value !== f.new2.value)) return msg(f, "Les deux nouveaux mots de passe ne sont pas identiques.", false);
+  f.reset(); msg(f, "Mot de passe changé (démo).", true); });
+/* Données */
+$("#exp").addEventListener("click", function(){ var data = {compte:A, notifications:P, exporte_le:new Date().toISOString()};
+  var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], {type:"application/json"}));
+  a.download = "mes-donnees.json"; document.body.appendChild(a); a.click(); a.remove(); msg($("#donnees"), "Fichier « mes-donnees.json » téléchargé.", true); });
+$("#del").addEventListener("click", function(){ $("#del-box").hidden = false; });
+$("#del-no").addEventListener("click", function(){ $("#del-box").hidden = true; });
+$("#del-ok").addEventListener("click", function(){ $("#del-box").hidden = true; msg($("#donnees"), "Demande enregistrée : l’atelier vous confirme la suppression par e-mail (démo).", true); });
+document.addEventListener("input", function(e){ if (e.target.getAttribute && e.target.getAttribute("aria-invalid") === "true") e.target.setAttribute("aria-invalid", "false"); });
+fill();
+})();
+</script>
+
+<section style="background: #1B1410; color: #F2EEE7">
+<div style="max-width: 1280px; margin: 0 auto; padding: 48px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px">
+<p style="margin: 0; font-family: Unbounded, sans-serif; font-size: 16px">[STUDIO]</p>
+<p style="margin: 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #CFC3B4">CGV | Mentions légales | Confidentialité</p>
+</div>
+</section>
+<a href="#haut" aria-label="Revenir en haut de page" class="to-top" style="position: fixed; right: 24px; bottom: 96px; z-index: 55; width: 48px; height: 48px; border-radius: 50%; background: #F2EEE7; color: #1B1410; border: 1px solid #1B1410; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 18px; box-shadow: 0 8px 20px rgba(27,20,16,0.15)">↑</a>
+<div style="position: fixed; left: 0; right: 0; bottom: 0; z-index: 70">
+
+
+<div style="font-family: Manrope, system-ui, sans-serif; color: #1B1410; font-size: 13px; line-height: 1.5">
+<div id="cookie-wrap" hidden>
+<section class="cookie-bar" aria-label="Gestion des cookies" style="background: #FFFFFF; border-top: 1px solid #1B1410; box-shadow: 0 -10px 30px rgba(27,20,16,0.10); position: relative">
+<button type="button" aria-label="Continuer sans accepter" data-action="cookie-refuse" style="position: absolute; top: 4px; right: 8px; width: 44px; height: 44px; border: 0; background: transparent; color: #6B5D50; font: inherit; font-size: 16px; cursor: pointer">✕</button>
+<div style="max-width: 1280px; margin: 0 auto; padding: 22px 64px 22px 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 40px">
+<p style="margin: 0; flex: 1 1 520px; min-width: 0; max-width: 760px">Ce site utilise des cookies nécessaires à son fonctionnement et, avec votre accord, retient vos préférences. La mesure d'audience prévue (Umami) est anonyme et sans cookie. Vous pouvez changer d'avis à tout moment. <a href="confidentialite.html#cookies" style="color: #1B1410; font-weight: 600">Politique de cookies</a></p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" data-action="cookie-settings" style="min-height: 44px; padding: 0 20px; font: inherit; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 800; cursor: pointer; border: 1px solid #1B1410; background: transparent; color: #1B1410; border-color: transparent; text-decoration: underline">Paramétrer</button>
+<button type="button" data-action="cookie-refuse" style="min-height: 44px; padding: 0 20px; font: inherit; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 800; cursor: pointer; border: 1px solid #1B1410; background: #1B1410; color: #F2EEE7">Tout refuser</button>
+<button type="button" data-action="cookie-accept" style="min-height: 44px; padding: 0 20px; font: inherit; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 800; cursor: pointer; border: 1px solid #1B1410; background: #1B1410; color: #F2EEE7">Tout accepter</button>
+</div>
+</div>
+<div id="cookie-settings" hidden>
+<div style="border-top: 1px solid #DDD3C4; background: #F2EEE7">
+<div style="max-width: 1280px; margin: 0 auto; padding: 20px 40px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 16px 32px; align-items: start">
+<div><p style="margin: 0 0 4px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800">Nécessaires</p><p style="margin: 0 0 8px; font-size: 12px; color: #4A3D32">Navigation, demande de devis, espace client. Toujours actifs.</p><span style="font-size: 11px; font-weight: 800; color: #6B5D50">TOUJOURS ACTIFS</span></div>
+<div><p style="margin: 0 0 4px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800">Mesure d'audience</p><p style="margin: 0 0 8px; font-size: 12px; color: #4A3D32">Statistiques anonymes, sans cookie (Umami). Vous pouvez la désactiver.</p><button type="button" role="switch" aria-checked="false" data-action="cookie-toggle" data-key="stats" style="min-height: 44px; padding: 0 20px; font: inherit; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 800; cursor: pointer; border: 1px solid #1B1410; min-width: 72px; background: transparent; color: #1B1410">Non</button></div>
+<div><p style="margin: 0 0 4px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800">Personnalisation</p><p style="margin: 0 0 8px; font-size: 12px; color: #4A3D32">Se souvenir de vos préférences, comme la langue.</p><button type="button" role="switch" aria-checked="false" data-action="cookie-toggle" data-key="perso" style="min-height: 44px; padding: 0 20px; font: inherit; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 800; cursor: pointer; border: 1px solid #1B1410; min-width: 72px; background: transparent; color: #1B1410">Non</button></div>
+<div style="align-self: end"><button type="button" data-action="cookie-save" style="min-height: 44px; padding: 0 20px; font: inherit; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 800; cursor: pointer; border: 1px solid #1B1410; width: 100%; background: #7A5230; border-color: #7A5230; color: #FFFFFF">Enregistrer mes choix</button></div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+
+</div>
+<div style="position: fixed; right: 16px; bottom: 16px; z-index: 50">
+<div class="assistant">
+
+<div style="font-family: Manrope, system-ui, sans-serif; color: #1B1410; font-size: 13px; line-height: 1.5; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; padding: 8px; box-sizing: border-box">
+<div class="as-panel" hidden>
+<section class="panel" aria-label="Assistant IA" style="width: 360px; background: #FFFFFF; border: 1px solid #1B1410; box-shadow: 0 18px 40px rgba(27,20,16,0.18); display: flex; flex-direction: column">
+<div style="background: #1B1410; color: #F2EEE7; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<div>
+<p style="margin: 0; font-family: Unbounded, sans-serif; font-size: 13px; text-transform: uppercase">Assistant [Studio]</p>
+<p style="margin: 2px 0 0; font-size: 11px; color: #CFC3B4">Assistant IA · répond en français et en anglais</p>
+</div>
+<button type="button" aria-label="Fermer l'assistant" data-action="toggle-assistant" style="background: transparent; border: 1px solid #6B5D50; color: #F2EEE7; width: 44px; height: 44px; cursor: pointer; font: inherit; font-size: 16px">✕</button>
+</div>
+<div style="padding: 16px; display: flex; flex-direction: column; gap: 10px; background: #F2EEE7">
+<p style="margin: 0; align-self: flex-start; background: #FFFFFF; border: 1px solid #DDD3C4; padding: 10px 12px; max-width: 85%">Bonjour, je réponds à vos questions sur les offres, les délais et le brief. Pour un devis, Charley vous répond en personne.</p>
+<p style="margin: 0; align-self: flex-end; background: #2E1E14; color: #F2EEE7; padding: 10px 12px; max-width: 85%">Je lance une veste doublée en 5 tailles. Quelle offre me faut-il ?</p>
+<p style="margin: 0; align-self: flex-start; background: #FFFFFF; border: 1px solid #DDD3C4; padding: 10px 12px; max-width: 85%">Pour une veste doublée, c'est l'offre <strong>Atelier</strong> (1 190 € HT) : dessins techniques, barème gradé jusqu'à 6 tailles, nomenclature avec doublure et entoilage, gamme de montage. Livraison sous 15 jours ouvrés.</p>
+<p style="margin: 0; align-self: flex-end; background: #2E1E14; color: #F2EEE7; padding: 10px 12px; max-width: 85%">J'ai déjà un patron, ça change quelque chose ?</p>
+<p style="margin: 0; align-self: flex-start; background: #FFFFFF; border: 1px solid #DDD3C4; padding: 10px 12px; max-width: 85%">Tant mieux : joignez-le au brief (PDF ou DXF). Il servira à vérifier les mesures. Voulez-vous réserver un appel de cadrage avec Charley ?</p>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px">
+<a href="commande.html" style="text-decoration: none; color: #1B1410; border: 1px solid #1B1410; padding: 6px 10px; font-size: 11px; font-weight: 600">Demander un devis Atelier</a>
+<a href="commande.html" style="text-decoration: none; color: #1B1410; border: 1px solid #1B1410; padding: 6px 10px; font-size: 11px; font-weight: 600">Parler à Charley</a>
+<a href="offres.html" style="text-decoration: none; color: #1B1410; border: 1px solid #1B1410; padding: 6px 10px; font-size: 11px; font-weight: 600">Comparer les offres</a>
+</div>
+<a href="https://claude.ai/artifact/RxbGiJUx9sybnyKETnj4VY" target="_blank" rel="noopener" style="align-self: stretch; text-align: center; text-decoration: none; background: #7A5230; color: #F2EEE7; padding: 10px 12px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 800">Essayer l'assistant en vrai (démo IA) ↗</a>
+</div>
+<form style="display: flex; border-top: 1px solid #1B1410">
+<label style="flex: 1; display: flex"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden">Votre message</span><input type="text" placeholder="Écrivez votre question…" style="flex: 1; border: 0; padding: 14px 16px; font: inherit"></label>
+<button type="button" style="background: #1B1410; color: #F2EEE7; border: 0; padding: 0 18px; min-height: 48px; font: inherit; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 800; cursor: pointer">Envoyer</button>
+</form>
+<p style="margin: 0; padding: 8px 16px; font-size: 10px; color: #6B5D50; border-top: 1px solid #DDD3C4">Vous échangez avec une IA. Les prix et délais affichés sont confirmés à la commande.</p>
+</section>
+</div>
+<button type="button" data-action="toggle-assistant" aria-label="Ouvrir l'assistant" style="display: flex; align-items: center; gap: 10px; background: #1B1410; color: #F2EEE7; border: 0; border-radius: 28px; padding: 0 20px 0 16px; height: 56px; font: inherit; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 800; cursor: pointer; box-shadow: 0 10px 24px rgba(27,20,16,0.25)">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F2EEE7" stroke-width="1.6" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path><path d="M8 10h8M8 13h5"></path></svg>
+Une question ?
+</button>
+</div>
+</div>
+</div>
+</div>
+<script src="site.js"></script>
+<script src="xp.js" defer></script>
+</body>
+</html>

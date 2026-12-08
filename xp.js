@@ -139,17 +139,6 @@ if (page === "espace-client.html" && $("#documents")) {
     + '<p class="xp-hint">Téléchargement sécurisé : chaque lien est personnel et expire au bout de 7 jours. Les anciennes versions restent disponibles.</p><p class="xp-hint" id="xp-dl-msg" aria-live="polite"></p>';
   inner.appendChild(blk);
   blk.addEventListener("click", function(e){ var a = e.target.closest("[data-xp-dl]"); if (!a) return; e.preventDefault(); $("#xp-dl-msg").textContent = "Démo : « " + a.getAttribute("data-xp-dl") + " » serait téléchargé avec un lien personnel valable 7 jours."; });
-  var suivi = $("#suivi"), sIn = suivi && (suivi.firstElementChild || suivi);
-  if (sIn) {
-    var nb = document.createElement("details"); nb.className = "xp-notifs";
-    var N = [["8 déc.", "Version 2 des dessins techniques à valider", "new"], ["5 déc.", "Barème de mesures validé", ""], ["4 déc.", "Appel de cadrage confirmé le 1er déc. à 10 h 30", ""], ["28 nov.", "Paiement de l’acompte reçu, projet lancé", ""]];
-    var pref = {}; try { pref = JSON.parse(localStorage.getItem("xp-notif") || "{}"); } catch(e){}
-    var P2 = [["step", "Chaque nouvelle étape"], ["doc", "Document à valider"], ["msg", "Nouveau message"], ["rdv", "Rappel de rendez-vous"]];
-    nb.innerHTML = '<summary class="xp-k">Notifications et e-mails <b class="xp-badge">1</b></summary><div><p class="xp-k">Dernières notifications</p><ul class="xp-nl">' + N.map(function(x){ return '<li class="' + x[2] + '"><span>' + x[0] + '</span>' + esc(x[1]) + (x[2] ? ' <b>Nouveau</b>' : '') + '</li>'; }).join("") + '</ul></div>'
-      + '<div><p class="xp-k">Me prévenir par e-mail</p>' + P2.map(function(p){ var on = pref[p[0]] !== false; return '<label class="xp-sw"><input type="checkbox" data-xp-pref="' + p[0] + '"' + (on ? " checked" : "") + '> ' + p[1] + '</label>'; }).join("") + '<p class="xp-hint">Démo : les e-mails partiront quand le site aura son service d’envoi.</p></div>';
-    sIn.appendChild(nb);
-    nb.addEventListener("change", function(e){ var k = e.target.getAttribute("data-xp-pref"); if (!k) return; pref[k] = e.target.checked; try { localStorage.setItem("xp-notif", JSON.stringify(pref)); } catch(_){} });
-  }
 }
 
 /* ---------- 4. Paiement : signature électronique du devis ---------- */
@@ -216,6 +205,44 @@ if (panel) {
     $$('a[href*="claude.ai/artifact"]', panel).forEach(function(a){ a.remove(); });
   }
 }
+
+/* ---------- 8. Espace client : cloche de notifications + accès au compte ---------- */
+(function(){
+  var out = $$("header a").filter(function(a){ return /Se déconnecter/.test(a.textContent); })[0];
+  if (!out) return;
+  var bar = out.parentNode, ini = $("span[aria-hidden]", bar); bar.classList.add("xp-cbar");
+  var NOTIFS = [
+    ["n4", "Aujourd’hui", "Version 2 des dessins techniques à valider", "espace-client.html#documents"],
+    ["n3", "5 déc.", "Barème de mesures validé", "espace-client.html#suivi"],
+    ["n2", "4 déc.", "Appel de cadrage confirmé", "rendez-vous.html"],
+    ["n1", "2 déc.", "Paiement reçu, projet lancé", "espace-client.html#commande"]
+  ];
+  var read = {}; try { read = JSON.parse(localStorage.getItem("xp-notif-read") || '{"n1":1,"n2":1,"n3":1}'); } catch(e){}
+  var unread = function(){ return NOTIFS.filter(function(n){ return !read[n[0]]; }).length; };
+  var BELL = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 20a1.9 1.9 0 0 0 3.4 0"/></svg>';
+  var USER = '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="9.2" r="3.6" fill="currentColor"/><path d="M5.2 19.2a8.6 8.6 0 0 1 13.6 0A10.4 10.4 0 0 1 12 22.5a10.4 10.4 0 0 1-6.8-3.3z" fill="currentColor"/></svg>';
+  var wrap = document.createElement("div"); wrap.className = "xp-bellw";
+  wrap.innerHTML = '<button type="button" class="xp-ico" id="xp-bell" aria-haspopup="true" aria-expanded="false" aria-controls="xp-bellp">' + BELL + '<b class="xp-dot" id="xp-dot"></b></button>'
+    + '<div class="xp-bellp" id="xp-bellp" role="dialog" aria-label="Notifications" hidden><div class="xp-bh"><strong>Notifications</strong><button type="button" id="xp-readall">Tout marquer comme lu</button></div><ul id="xp-bl"></ul><a class="xp-bf" href="compte.html#notifications">Choisir mes e-mails →</a></div>';
+  bar.insertBefore(wrap, ini || out);
+  if (ini) { try { var ac = JSON.parse(localStorage.getItem("xp-account") || "null"); if (ac && ac.prenom && ac.nom) ini.textContent = (ac.prenom[0] + ac.nom[0]).toUpperCase(); } catch(e){} }
+  if (ini) {
+    var acc = document.createElement("a"); acc.href = "compte.html"; acc.className = "xp-ico xp-acc"; acc.setAttribute("aria-label", "Mon compte et paramètres"); acc.title = "Mon compte";
+    acc.innerHTML = USER; ini.parentNode.insertBefore(acc, ini.nextSibling);
+    if (page === "compte.html") acc.setAttribute("aria-current", "page");
+  }
+  var lab = function(n){ var u = unread(); var b = $("#xp-bell"); b.setAttribute("aria-label", "Notifications" + (u ? ", " + u + " non lue" + (u > 1 ? "s" : "") : "")); var d = $("#xp-dot"); d.textContent = u || ""; d.hidden = !u; };
+  var draw = function(){ $("#xp-bl").innerHTML = NOTIFS.map(function(n){ return '<li class="' + (read[n[0]] ? "" : "new") + '"><a href="' + n[3] + '" data-n="' + n[0] + '"><span>' + esc(n[2]) + '</span><small>' + esc(n[1]) + '</small></a></li>'; }).join(""); lab(); };
+  var save = function(){ try { localStorage.setItem("xp-notif-read", JSON.stringify(read)); } catch(e){} };
+  var panel = $("#xp-bellp"), bell = $("#xp-bell");
+  var close = function(){ panel.hidden = true; bell.setAttribute("aria-expanded", "false"); };
+  bell.addEventListener("click", function(e){ e.stopPropagation(); var o = panel.hidden; panel.hidden = !o; bell.setAttribute("aria-expanded", String(o)); if (o && matchMedia("(max-width:700px)").matches) panel.style.top = Math.round(bell.getBoundingClientRect().bottom + 8) + "px"; else panel.style.top = ""; });
+  document.addEventListener("click", function(e){ if (!panel.hidden && !e.target.closest(".xp-bellw")) close(); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !panel.hidden) { close(); bell.focus(); } });
+  $("#xp-readall").addEventListener("click", function(){ NOTIFS.forEach(function(n){ read[n[0]] = 1; }); save(); draw(); });
+  panel.addEventListener("click", function(e){ var a = e.target.closest("[data-n]"); if (a) { read[a.dataset.n] = 1; save(); lab(); close(); } });
+  draw();
+})();
 
 /* ---------- 7. Liens vers les pages légales ---------- */
 var LEGAL = {"#cgv": "cgv.html", "#confidentialite": "confidentialite.html", "#mentions": "mentions-legales.html", "#cookies": "confidentialite.html#cookies"};

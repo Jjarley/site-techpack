@@ -77,3 +77,23 @@
 details.cmp>summary span{transition:transform 200ms}
 details.cmp[open]>summary span{transform:rotate(45deg)}
 .xp-checks[hidden]{display:none!important}
+/* Espace client : cloche + compte */
+.xp-bellw{position:relative;display:inline-flex}
+.xp-ico{position:relative;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:1px solid transparent;background:transparent;color:#1B1410;cursor:pointer;padding:0;text-decoration:none}
+.xp-ico:hover,.xp-ico[aria-expanded="true"],.xp-ico[aria-current="page"]{border-color:#1B1410}
+.xp-dot{position:absolute;top:3px;right:2px;min-width:17px;height:17px;border-radius:9px;background:#9A3B24;color:#fff;font-size:10px;font-weight:800;letter-spacing:0;display:flex;align-items:center;justify-content:center;padding:0 4px;box-sizing:border-box}
+.xp-dot[hidden]{display:none}
+.xp-bellp{position:absolute;top:calc(100% + 10px);right:-8px;z-index:90;width:min(340px,calc(100vw - 24px));background:#fff;border:1px solid #1B1410;box-shadow:0 18px 40px rgba(27,20,16,.18);text-transform:none;letter-spacing:0;font-size:13px}
+.xp-bellp[hidden]{display:none}
+.xp-bh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #DDD3C4}
+.xp-bh strong{font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.xp-bh button{border:0;background:none;font:inherit;font-size:12px;text-decoration:underline;cursor:pointer;color:#6B5D50;min-height:32px}
+#xp-bl{list-style:none;margin:0;padding:0;max-height:300px;overflow:auto}
+#xp-bl a{display:flex;justify-content:space-between;gap:10px;padding:11px 14px;text-decoration:none;color:#1B1410;border-bottom:1px solid #F0EAE1}
+#xp-bl a:hover{background:#F7F4EE}
+#xp-bl small{color:#6B5D50;white-space:nowrap;font-size:11px}
+#xp-bl li.new a{font-weight:700}
+#xp-bl li.new a span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#9A3B24;margin-right:8px;vertical-align:1px}
+.xp-bf{display:block;padding:11px 14px;font-size:12px;text-decoration:none;color:#7A5230;font-weight:700}
+@media (max-width:700px){.xp-bellp{position:fixed;right:12px;left:12px;width:auto}}
+.xp-cbar>*{white-space:nowrap}@media (max-width:700px){.xp-cbar{gap:10px!important;flex-wrap:wrap}}
