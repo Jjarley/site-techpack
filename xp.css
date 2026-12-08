@@ -65,3 +65,15 @@
 @media (max-width:700px){.lift{overflow:hidden;max-width:100%}}
 @media (max-width:700px){#haut strong[style*="nowrap"]{white-space:normal!important}}
 @media (max-width:700px){html,body{overflow-x:clip}}
+/* Allègement : blocs repliables */
+.xp-notifs{display:block}
+.xp-notifs[open]{display:grid}
+.xp-notifs>summary,.xp-versions>summary{grid-column:1/-1;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0}
+.xp-notifs>summary::-webkit-details-marker,.xp-versions>summary::-webkit-details-marker,details.cmp>summary::-webkit-details-marker{display:none}
+.xp-notifs>summary::after,.xp-versions>summary::after{content:"+";font-size:20px;font-weight:400}
+.xp-notifs[open]>summary::after,.xp-versions[open]>summary::after{content:"−"}
+.xp-versions[open]>summary{margin-bottom:12px}
+.xp-badge{background:#7A5230;color:#fff;padding:1px 7px;font-size:10px;margin-left:8px;letter-spacing:0}
+details.cmp>summary span{transition:transform 200ms}
+details.cmp[open]>summary span{transform:rotate(45deg)}
+.xp-checks[hidden]{display:none!important}

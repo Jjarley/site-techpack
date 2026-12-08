@@ -93,7 +93,9 @@ document.addEventListener("click", function(e){
   }
 });
 var pw = document.getElementById("promo-wrap");
-if (pw) { var seen = false; try { seen = sessionStorage.getItem("promo-vu") === "1"; } catch(err) {} if (!seen) pw.hidden = false; }
+var promoSeen = function(){ try { return sessionStorage.getItem("promo-vu") === "1"; } catch(err) { return false; } };
+/* une seule fenêtre à la fois : l'offre de bienvenue arrive après le choix des cookies */
+if (pw && !promoSeen() && (function(){ try { return localStorage.getItem("cookies-choix"); } catch(e) { return null; } })()) setTimeout(function(){ pw.hidden = false; }, 400);
 document.addEventListener("keydown", function(e){ if (e.key === "Escape" && pw && !pw.hidden) { pw.hidden = true; try { sessionStorage.setItem("promo-vu", "1"); } catch(err) {} } });
 
 var store = { get: function(k){ try { return localStorage.getItem(k); } catch(e) { return null; } }, set: function(k,v){ try { localStorage.setItem(k,v); } catch(e) {} } };
@@ -107,7 +109,7 @@ document.addEventListener("click", function(e){
     var choix = a === "cookie-accept" ? { stats: true, perso: true } : a === "cookie-refuse" ? { stats: false, perso: false } : {
       stats: document.querySelector('[data-key="stats"]').getAttribute("aria-checked") === "true",
       perso: document.querySelector('[data-key="perso"]').getAttribute("aria-checked") === "true" };
-    store.set("cookies-choix", JSON.stringify(choix)); if (cw) cw.hidden = true;
+    store.set("cookies-choix", JSON.stringify(choix)); if (cw) cw.hidden = true; if (pw && !promoSeen()) setTimeout(function(){ pw.hidden = false; }, 200);
   } else if (a === "cookie-settings") {
     var cs = document.getElementById("cookie-settings"); cs.hidden = !cs.hidden;
   } else if (a === "cookie-toggle") {

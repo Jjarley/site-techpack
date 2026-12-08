@@ -46,7 +46,7 @@ if (page === "commande.html" && $("#send-btn")) {
 
   /* Vérification automatique */
   var box = document.createElement("section"); box.className = "xp-checks"; box.setAttribute("aria-live", "polite");
-  box.innerHTML = '<p class="xp-k">Vérification automatique de votre demande</p><ul id="xp-checks"></ul><p class="xp-hint" style="margin:8px 0 0">Ces conseils ne bloquent pas l’envoi. Charley relit chaque demande avant d’envoyer le devis.</p>';
+  box.innerHTML = '<p class="xp-k">Vérification automatique de votre demande</p><ul id="xp-checks"></ul><p class="xp-hint" style="margin:8px 0 0">Ces conseils ne bloquent pas l’envoi.</p>'; box.hidden = true;
   var sb = $("#send-btn"); sb.parentNode.insertBefore(box, sb);
   var TYPOS = { "gmial.com": "gmail.com", "gmai.com": "gmail.com", "gmail.fr": "gmail.com", "gamil.com": "gmail.com", "hotmial.com": "hotmail.com", "hotmail.fe": "hotmail.fr", "outlok.com": "outlook.com", "yaho.fr": "yahoo.fr", "orange.f": "orange.fr", "icloud.fr": "icloud.com" };
   var checks = function(){
@@ -85,9 +85,12 @@ if (page === "commande.html" && $("#send-btn")) {
     if (fi && !kept.length && remark.length < 20) out.push(["info", "Ajoutez un croquis, une photo ou une fiche matière : le devis sera plus précis et plus rapide."]);
     if (kept.length) out.push(["ok", kept.length + " fichier" + (kept.length > 1 ? "s joints et vérifiés." : " joint et vérifié.")]);
     var ic = { ok: "✓", info: "ℹ", warn: "!", bad: "✗" };
+    out = out.filter(function(c){ return c[0] !== "ok"; });
+    if (!out.length) out = [["ok", "Votre demande est complète."]];
+    box.hidden = !touched;
     $("#xp-checks").innerHTML = out.map(function(c){ return '<li class="' + c[0] + '"><span aria-hidden="true">' + ic[c[0]] + '</span><span>' + esc(c[1]) + '</span></li>'; }).join("");
   };
-  var t; var later = function(){ clearTimeout(t); t = setTimeout(checks, 120); };
+  var t, touched = false; var later = function(e){ if (e && e.type !== "click" && e.target && e.target.closest && e.target.closest("form, #commande")) touched = true; if (e && e.type === "click" && e.target.closest && e.target.closest("#send-btn, #size-chips")) touched = true; clearTimeout(t); t = setTimeout(checks, 120); };
   document.addEventListener("input", later); document.addEventListener("change", later); document.addEventListener("click", later);
   checks();
 }
@@ -131,18 +134,18 @@ if (page === "espace-client.html" && $("#documents")) {
     ["Dessins techniques", [["v2", "8 déc. 2026", "Corrections de l’encolure et de la longueur de manche", "En cours de validation"], ["v1", "3 déc. 2026", "Première version", "Corrigée"]]],
     ["Barème de mesures gradé", [["v1", "5 déc. 2026", "Base 38, 5 tailles (34 à 42)", "Validé"]]]
   ];
-  var blk = document.createElement("div"); blk.className = "xp-versions";
-  blk.innerHTML = '<p class="xp-k">Historique des versions</p>' + V.map(function(d){ return '<div class="xp-doc"><p class="xp-dn">' + d[0] + '</p><ol>' + d[1].map(function(v, i){ return '<li' + (i ? ' class="old"' : '') + '><span class="xp-v">' + v[0] + '</span><span>' + v[1] + ' · ' + esc(v[2]) + '</span><span class="xp-st">' + v[3] + '</span><a href="#documents" data-xp-dl="' + d[0] + ' ' + v[0] + '">Télécharger</a></li>'; }).join("") + '</ol></div>'; }).join("")
+  var blk = document.createElement("details"); blk.className = "xp-versions";
+  blk.innerHTML = '<summary class="xp-k">Historique des versions</summary>' + V.map(function(d){ return '<div class="xp-doc"><p class="xp-dn">' + d[0] + '</p><ol>' + d[1].map(function(v, i){ return '<li' + (i ? ' class="old"' : '') + '><span class="xp-v">' + v[0] + '</span><span>' + v[1] + ' · ' + esc(v[2]) + '</span><span class="xp-st">' + v[3] + '</span><a href="#documents" data-xp-dl="' + d[0] + ' ' + v[0] + '">Télécharger</a></li>'; }).join("") + '</ol></div>'; }).join("")
     + '<p class="xp-hint">Téléchargement sécurisé : chaque lien est personnel et expire au bout de 7 jours. Les anciennes versions restent disponibles.</p><p class="xp-hint" id="xp-dl-msg" aria-live="polite"></p>';
   inner.appendChild(blk);
   blk.addEventListener("click", function(e){ var a = e.target.closest("[data-xp-dl]"); if (!a) return; e.preventDefault(); $("#xp-dl-msg").textContent = "Démo : « " + a.getAttribute("data-xp-dl") + " » serait téléchargé avec un lien personnel valable 7 jours."; });
   var suivi = $("#suivi"), sIn = suivi && (suivi.firstElementChild || suivi);
   if (sIn) {
-    var nb = document.createElement("div"); nb.className = "xp-notifs";
+    var nb = document.createElement("details"); nb.className = "xp-notifs";
     var N = [["8 déc.", "Version 2 des dessins techniques à valider", "new"], ["5 déc.", "Barème de mesures validé", ""], ["4 déc.", "Appel de cadrage confirmé le 1er déc. à 10 h 30", ""], ["28 nov.", "Paiement de l’acompte reçu, projet lancé", ""]];
     var pref = {}; try { pref = JSON.parse(localStorage.getItem("xp-notif") || "{}"); } catch(e){}
     var P2 = [["step", "Chaque nouvelle étape"], ["doc", "Document à valider"], ["msg", "Nouveau message"], ["rdv", "Rappel de rendez-vous"]];
-    nb.innerHTML = '<div><p class="xp-k">Notifications</p><ul class="xp-nl">' + N.map(function(x){ return '<li class="' + x[2] + '"><span>' + x[0] + '</span>' + esc(x[1]) + (x[2] ? ' <b>Nouveau</b>' : '') + '</li>'; }).join("") + '</ul></div>'
+    nb.innerHTML = '<summary class="xp-k">Notifications et e-mails <b class="xp-badge">1</b></summary><div><p class="xp-k">Dernières notifications</p><ul class="xp-nl">' + N.map(function(x){ return '<li class="' + x[2] + '"><span>' + x[0] + '</span>' + esc(x[1]) + (x[2] ? ' <b>Nouveau</b>' : '') + '</li>'; }).join("") + '</ul></div>'
       + '<div><p class="xp-k">Me prévenir par e-mail</p>' + P2.map(function(p){ var on = pref[p[0]] !== false; return '<label class="xp-sw"><input type="checkbox" data-xp-pref="' + p[0] + '"' + (on ? " checked" : "") + '> ' + p[1] + '</label>'; }).join("") + '<p class="xp-hint">Démo : les e-mails partiront quand le site aura son service d’envoi.</p></div>';
     sIn.appendChild(nb);
     nb.addEventListener("change", function(e){ var k = e.target.getAttribute("data-xp-pref"); if (!k) return; pref[k] = e.target.checked; try { localStorage.setItem("xp-notif", JSON.stringify(pref)); } catch(_){} });
