@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Demande de devis et contact · [Studio]</title>
 <meta name="robots" content="noindex">
+<meta name="description" content="Demandez votre devis gratuit : offre, pièces, tailles, langue du dossier et fichiers. Réponse sous 48 h ouvrées.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Demande de devis et contact · [Studio]">
+<meta property="og:description" content="Demandez votre devis gratuit : offre, pièces, tailles, langue du dossier et fichiers. Réponse sous 48 h ouvrées.">
+<meta property="og:image" content="images/silhouette-annotee.jpg">
+<link rel="stylesheet" href="xp.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;600&amp;family=Manrope:wght@400;600;800&amp;display=swap" rel="stylesheet">
 <style>
@@ -211,7 +217,7 @@ html{scroll-behavior:smooth}
 <section class="cookie-bar" aria-label="Gestion des cookies" style="background: #FFFFFF; border-top: 1px solid #1B1410; box-shadow: 0 -10px 30px rgba(27,20,16,0.10); position: relative">
 <button type="button" aria-label="Continuer sans accepter" data-action="cookie-refuse" style="position: absolute; top: 4px; right: 8px; width: 44px; height: 44px; border: 0; background: transparent; color: #6B5D50; font: inherit; font-size: 16px; cursor: pointer">✕</button>
 <div style="max-width: 1280px; margin: 0 auto; padding: 22px 64px 22px 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 40px">
-<p style="margin: 0; flex: 1 1 520px; min-width: 0; max-width: 760px">Ce site utilise des cookies nécessaires à son fonctionnement et, avec votre accord, des cookies de mesure d'audience et de personnalisation. Vous pouvez changer d'avis à tout moment. <a href="#cookies" style="color: #1B1410; font-weight: 600">Politique de cookies</a></p>
+<p style="margin: 0; flex: 1 1 520px; min-width: 0; max-width: 760px">Ce site utilise des cookies nécessaires à son fonctionnement et, avec votre accord, retient vos préférences. La mesure d'audience prévue (Umami) est anonyme et sans cookie. Vous pouvez changer d'avis à tout moment. <a href="confidentialite.html#cookies" style="color: #1B1410; font-weight: 600">Politique de cookies</a></p>
 <div style="display: flex; flex-wrap: wrap; gap: 8px">
 <button type="button" data-action="cookie-settings" style="min-height: 44px; padding: 0 20px; font: inherit; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 800; cursor: pointer; border: 1px solid #1B1410; background: transparent; color: #1B1410; border-color: transparent; text-decoration: underline">Paramétrer</button>
 <button type="button" data-action="cookie-refuse" style="min-height: 44px; padding: 0 20px; font: inherit; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 800; cursor: pointer; border: 1px solid #1B1410; background: #1B1410; color: #F2EEE7">Tout refuser</button>
@@ -222,7 +228,7 @@ html{scroll-behavior:smooth}
 <div style="border-top: 1px solid #DDD3C4; background: #F2EEE7">
 <div style="max-width: 1280px; margin: 0 auto; padding: 20px 40px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 16px 32px; align-items: start">
 <div><p style="margin: 0 0 4px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800">Nécessaires</p><p style="margin: 0 0 8px; font-size: 12px; color: #4A3D32">Navigation, demande de devis, espace client. Toujours actifs.</p><span style="font-size: 11px; font-weight: 800; color: #6B5D50">TOUJOURS ACTIFS</span></div>
-<div><p style="margin: 0 0 4px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800">Mesure d'audience</p><p style="margin: 0 0 8px; font-size: 12px; color: #4A3D32">Statistiques anonymes de visite pour améliorer le site.</p><button type="button" role="switch" aria-checked="false" data-action="cookie-toggle" data-key="stats" style="min-height: 44px; padding: 0 20px; font: inherit; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 800; cursor: pointer; border: 1px solid #1B1410; min-width: 72px; background: transparent; color: #1B1410">Non</button></div>
+<div><p style="margin: 0 0 4px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800">Mesure d'audience</p><p style="margin: 0 0 8px; font-size: 12px; color: #4A3D32">Statistiques anonymes, sans cookie (Umami). Vous pouvez la désactiver.</p><button type="button" role="switch" aria-checked="false" data-action="cookie-toggle" data-key="stats" style="min-height: 44px; padding: 0 20px; font: inherit; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 800; cursor: pointer; border: 1px solid #1B1410; min-width: 72px; background: transparent; color: #1B1410">Non</button></div>
 <div><p style="margin: 0 0 4px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800">Personnalisation</p><p style="margin: 0 0 8px; font-size: 12px; color: #4A3D32">Se souvenir de vos préférences, comme la langue.</p><button type="button" role="switch" aria-checked="false" data-action="cookie-toggle" data-key="perso" style="min-height: 44px; padding: 0 20px; font: inherit; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 800; cursor: pointer; border: 1px solid #1B1410; min-width: 72px; background: transparent; color: #1B1410">Non</button></div>
 <div style="align-self: end"><button type="button" data-action="cookie-save" style="min-height: 44px; padding: 0 20px; font: inherit; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 800; cursor: pointer; border: 1px solid #1B1410; width: 100%; background: #7A5230; border-color: #7A5230; color: #FFFFFF">Enregistrer mes choix</button></div>
 </div>
@@ -275,5 +281,6 @@ Une question ?
 </div>
 </div>
 <script src="site.js"></script>
+<script src="xp.js" defer></script>
 </body>
 </html>
