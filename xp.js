@@ -244,6 +244,43 @@ if (panel) {
   draw();
 })();
 
+/* ---------- 9. Vidéo du process (43 s, avec musique) ----------
+   Rien n'est téléchargé avant le clic (preload="none"), jamais de lecture automatique,
+   lecture dans la page sur mobile (playsinline). Les liens [data-video-open] l'ouvrent dans une fenêtre. */
+(function(){
+  function wire(fig){
+    var v = $("video", fig), b = $(".vid-play", fig);
+    if (!v || !b) return;
+    v.removeAttribute("controls"); fig.classList.add("ready");
+    b.addEventListener("click", function(){ fig.classList.add("on"); v.setAttribute("controls", ""); var p = v.play(); if (p && p.catch) p.catch(function(){}); });
+    v.addEventListener("ended", function(){ fig.classList.remove("on"); v.removeAttribute("controls"); try { v.currentTime = 0; v.load(); } catch(e){} });
+  }
+  $$(".vid").forEach(wire);
+  var links = $$("[data-video-open]");
+  if (!links.length) return;
+  var dlg;
+  function build(){
+    dlg = document.createElement("dialog"); dlg.className = "vid-dlg"; dlg.setAttribute("aria-label", "Vidéo : le process en 43 secondes");
+    dlg.innerHTML = '<button type="button" class="vid-x" aria-label="Fermer la vidéo">×</button>' +
+      '<figure class="vid"><div class="vid-box"><video controls preload="none" playsinline poster="images/video-process-poster.jpg">' +
+      '<source src="video/process-720.mp4" media="(max-width: 800px)" type="video/mp4"><source src="video/process-1080.mp4" type="video/mp4"></video></div>' +
+      '<figcaption>Le process en 43 s · avec musique</figcaption></figure>';
+    document.body.appendChild(dlg);
+    var v = $("video", dlg);
+    function shut(){ v.pause(); if (dlg.open) dlg.close(); }
+    $(".vid-x", dlg).addEventListener("click", shut);
+    dlg.addEventListener("click", function(e){ if (e.target === dlg) shut(); });
+    dlg.addEventListener("close", function(){ v.pause(); });
+  }
+  links.forEach(function(a){
+    a.addEventListener("click", function(e){
+      if (!window.HTMLDialogElement) return; // ancien navigateur : le lien mène à la page Le process
+      e.preventDefault(); if (!dlg) build();
+      dlg.showModal(); var p = $("video", dlg).play(); if (p && p.catch) p.catch(function(){});
+    });
+  });
+})();
+
 /* ---------- 7. Liens vers les pages légales ---------- */
 var LEGAL = {"#cgv": "cgv.html", "#confidentialite": "confidentialite.html", "#mentions": "mentions-legales.html", "#cookies": "confidentialite.html#cookies"};
 $$("a[href^='#']").forEach(function(a){ var h = a.getAttribute("href"); if (LEGAL[h]) a.setAttribute("href", LEGAL[h]); });
