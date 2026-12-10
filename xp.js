@@ -281,6 +281,26 @@ if (panel) {
   });
 })();
 
+/* ---------- 10. Animations sobres : apparition douce au défilement ----------
+   Rien n'est caché sans JavaScript ni si « réduire les animations » est activé. */
+(function(){
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var sel = "h2, h3, figure, .zoom, .frame, li, aside, article > div, form > fieldset";
+  var els = $$("section").filter(function(s){ return !/hero|cookie|panel/.test(s.className) && !s.closest(".panel, .cookie-bar, dialog"); })
+    .reduce(function(a, s){ return a.concat($$(sel, s)); }, [])
+    .filter(function(e){ return !e.closest(".panel, .cookie-bar, dialog, nav, header, .rv") && !e.querySelector(".rv"); });
+  var set = new Set(els);
+  els = els.filter(function(e){ for (var p = e.parentElement; p; p = p.parentElement) if (set.has(p)) return false; return true; });
+  if (!els.length) return;
+  document.documentElement.classList.add("os-rv");
+  els.forEach(function(e){
+    e.classList.add("rv");
+    if (e.tagName === "LI") { var i = [].indexOf.call(e.parentNode.children, e); e.style.setProperty("--d", Math.min(i * 70, 420) + "ms"); }
+  });
+  var io = new IntersectionObserver(function(en){ en.forEach(function(x){ if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }); }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
+  els.forEach(function(e){ io.observe(e); });
+})();
+
 /* ---------- 7. Liens vers les pages légales ---------- */
 var LEGAL = {"#cgv": "cgv.html", "#confidentialite": "confidentialite.html", "#mentions": "mentions-legales.html", "#cookies": "confidentialite.html#cookies"};
 $$("a[href^='#']").forEach(function(a){ var h = a.getAttribute("href"); if (LEGAL[h]) a.setAttribute("href", LEGAL[h]); });
