@@ -114,3 +114,6 @@ details.cmp[open]>summary span{transform:rotate(45deg)}
 .vid-dlg .vid-x{position:absolute;top:-52px;right:0;width:44px;height:44px;border-radius:50%;border:1px solid #F2EEE7;background:transparent;color:#F2EEE7;font-size:20px;cursor:pointer}
 .vid-dlg figcaption{color:#CFC3B4}
 @media (max-width:640px){.vid-play{padding:0 20px 0 16px;min-height:48px;font-size:11px}}
+
+/* Méthode (accueil) : description alignée sous le titre sur mobile */
+@media (max-width:640px){.mt-d{padding-left:52px}}
