@@ -54,7 +54,7 @@ Site statique : pas de framework, pas de `npm`, pas d'étape de build. Chaque pa
 
 ## 6. Contenus et chiffres
 
-Prix **confirmés par Charley** (HT) :
+Prix et conditions **confirmés par Charley** (prix HT) :
 
 | Élément | Prix |
 |---|---|
@@ -65,17 +65,18 @@ Prix **confirmés par Charley** (HT) :
 | Taille gradée en plus | 40 € |
 | Corrections supplémentaires | 90 € |
 | Express | + 30 % |
+| Acompte | 50 % à la validation du devis |
+| TVA | 20 % |
 
 - Un prix, un délai, un chiffre ou une coordonnée **non confirmé** s'écrit **entre crochets** (ex. `[X] ans`, `[@compte]`) et se signale dans la PR. Ne jamais inventer un prix, un identifiant Instagram, une adresse, un SIRET ou un chiffre d'activité.
-- Hypothèses encore **non confirmées** à garder comme telles : acompte 50 %, TVA 20 %.
 - Les prix sont écrits en dur dans `site.js` (calcul de l'estimation), `xp.js` et dans la plupart des pages HTML : un changement de prix se fait partout (chercher `300`, `690`, `1190` et `1 190`).
 - Toute nouvelle page ou option qui affiche un prix doit reprendre ce tableau ; si Charley change un prix, mettre à jour le tableau ici dans la même PR.
 
-## 7. Langues (FR / EN)
+## 7. Langue
 
-- Aujourd'hui le site est **en français uniquement** (`lang="fr"`). Le bouton « EN » du menu est un lien `#en` qui ne fait rien encore ; la vidéo n'existe qu'en français.
-- Le site doit devenir bilingue français + anglais. Tant que la méthode n'est pas décidée avec Charley, écrire les nouveaux textes en français et ne pas publier de traduction anglaise sans son accord.
-- Sur les pages juridiques, la version française prévaut.
+- Le site est **en français uniquement** (`lang="fr"`), décision de Charley du 12/12/2026. Une version anglaise pourra venir plus tard, sur sa demande.
+- Écrire tous les textes en français. Ne pas créer de pages ni de traductions en anglais sans demande explicite.
+- Le bouton « EN » du menu est un lien `#en` qui ne fait rien ; la vidéo n'existe qu'en français.
 
 ## 8. À ne jamais faire
 
